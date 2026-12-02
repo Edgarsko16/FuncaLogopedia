@@ -22,6 +22,7 @@ Criterios de trabajo:
 | M-03 | Entorno | `package.json` con herramientas de auditoría y `.gitignore` | — | `package.json`, `package-lock.json`, `.gitignore` | Aplicada (`43cd87f`) |
 | M-04 | Documentación | Archivar la documentación anterior y crear el seguimiento | — | `docs/historico/`, `ESTADO.md`, `docs/*.md` | Aplicada (`43cd87f`) |
 | M-05 | Despliegue | Publicar solo `public/` con `netlify.toml` | TEC-01, TEC-02, TEC-05 | Ver M-05 | Aplicada (`43cd87f`) |
+| M-06 | Funcionamiento | Independencia de conexión para los audios | TEC-06 (H-05) | `public/script.js` | Aplicada, sin commit |
 
 ## M-01 · Mensaje de error del campo «Correo o teléfono»
 
@@ -154,9 +155,56 @@ Además:
 
 **Pendiente.** Confirmar la detección de Netlify Forms en el panel y hacer el envío de prueba con aprobación (TEC-03).
 
+## M-06 · Independencia de conexión para los audios
+
+- **Tarea:** TEC-06 (hallazgo H-05 de [`propuestas-evolucion.md`](propuestas-evolucion.md)).
+- **Afecta a:** Reconocimiento y Memoria auditiva en modo sonidos, que usan `playEverydaySound`, y a Pares mínimos cuando un ejercicio tenga grabación (`audioSrc`; hoy ninguno la tiene).
+
+**Problema.**
+
+- Si `navigator.onLine` era falso, `playEverydaySound` no intentaba cargar los archivos de `sounds/`, aunque son locales, y reproducía una síntesis con osciladores. Sin conexión, la persona oía un ladrido o un timbre sintético en lugar de la grabación real. Son estímulos distintos desde el punto de vista clínico.
+- Si un archivo fallaba, se usaba esa misma síntesis sin avisar. En Pares mínimos, la grabación se sustituía por la voz sintética.
+
+**Solución** (solo JavaScript, porque es lógica de reproducción; sin cambios de HTML, CSS ni estética):
+
+- Se elimina la comprobación de `navigator.onLine`. Los sonidos se cargan siempre desde `sounds/`, con o sin conexión.
+- Se elimina el respaldo sintetizado `playSynthesizedEverydaySound` (unas 100 líneas), que ya no se usa.
+- Una nueva función `playLocalStimulus` reúne la carga de grabaciones locales. Si falla, propaga el error salvo que la persona ya haya cambiado de ejercicio o detenido el audio.
+- Los fallos de carga, de decodificación y de tiempo de espera se marcan como `AudioLoadError`. Ante uno de ellos:
+  - `playCurrentStimulus` muestra «No se ha podido cargar el sonido de este ejercicio y no se ha sustituido por otro. Vuelve a intentarlo o recarga la página.» en la zona de feedback, que ya era `aria-live`;
+  - el estado de audio indica que se puede volver a intentar;
+  - las respuestas siguen deshabilitadas, así que la ronda no cuenta.
+- El reintento vuelve a pedir el archivo, porque la caché descarta las cargas fallidas.
+
+**No cambia:**
+
+- los tonos de Detección y Discriminación;
+- la voz sintética de Identificación, Comprensión, Pares mínimos y Memory;
+- la síntesis provisional de Ling (CLI-02);
+- los niveles, las respuestas y las puntuaciones.
+
+**Verificación (02/12/2026, servidor local, Playwright con Chrome).** Se usó un script de prueba que no forma parte del repositorio. La voz sintética se simuló, por lo que su funcionamiento sin conexión no queda verificado (TEC-07).
+
+| Escenario | Resultado |
+|---|---|
+| Antes de M-06, sin conexión (`navigator.onLine` falso y peticiones externas cortadas) | Reconocimiento y Memoria auditiva no pedían los archivos y sonaban osciladores en su lugar (H-05 reproducido) |
+| Antes de M-06, con fallo de carga | Síntesis sin aviso y respuestas habilitadas |
+| Después, con conexión | Los nueve juegos funcionan: audio, respuestas y feedback. Reconocimiento y Memoria auditiva cargan los archivos locales (`car-horn.mp3`, `dog-bark.mp3`, `water-flowing.mp3`) |
+| Después, sin conexión | Los nueve juegos funcionan igual. Reconocimiento (`motorcycle.wav`) y Memoria auditiva (`water-flowing.mp3`) reproducen las grabaciones; no suena ningún oscilador; ninguna petición sale de `127.0.0.1` |
+| Después, con fallo de carga simulado | Reconocimiento y Memoria auditiva muestran el mensaje de error, el estado «No se pudo reproducir el audio» y 0 respuestas habilitadas; no suena ningún estímulo sustituto. El resto de juegos no se ve afectado |
+| Recuperación | Cuando el archivo vuelve a estar disponible, «Reproducir» lo carga (`water-flowing.mp3`) y la ronda sigue con normalidad |
+| Consola | Sin errores de JavaScript. Solo aparecen los fallos de red provocados a propósito en el escenario de fallo |
+| `node --check` | Sintaxis correcta |
+
+**Pendiente.**
+
+- Comprobar en la preview de Netlify tras el commit y el push, que no están aprobados todavía.
+- Probar en un dispositivo real en modo avión, con la página ya cargada.
 ## Modificaciones propuestas, no aplicadas
 
 - **Apoyos visuales configurables en Detección** (CLI-01). Pendiente de decisión terapéutica.
 - **Grabaciones de voz real para Ling** (CLI-02). Mejora futura.
 - **Información de privacidad del formulario** (LEG-01). A la espera del texto de Funcasor.
+- **Selección de voces locales para la voz sintética** (TEC-07).
+- **Banco unificado de estímulos** (CLI-04, EV-05). Estudio inicial en [`estudio-banco-estimulos.md`](estudio-banco-estimulos.md).
 - **Evolución de la arquitectura.** Ver [`propuestas-evolucion.md`](propuestas-evolucion.md).

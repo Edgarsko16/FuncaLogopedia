@@ -186,6 +186,7 @@ const minimalPairVisuals = {
 };
 
 // `audioSrc` es opcional: cuando se añada una grabación local, sustituirá a la voz sintética.
+// Si la grabación no carga, se muestra el error y no se usa la voz sintética en su lugar (M-06).
 const minimalPairExercises = [
   { id: "mp-01", level: 1, contrast: "/t/–/k/", target: "taza", distractor: "casa", options: ["taza", "casa"] },
   { id: "mp-02", level: 1, contrast: "/m/–/f/", target: "moto", distractor: "foto", options: ["moto", "foto"] },
@@ -1389,7 +1390,7 @@ function playCurrentStimulus(button) {
         }
       }, duration));
     })
-    .catch(() => {
+    .catch((error) => {
       if (renderStamp !== renderVersion) {
         return;
       }
@@ -1397,7 +1398,10 @@ function playCurrentStimulus(button) {
       isStimulusPlaying = false;
       playbackStatus.textContent = "No se pudo reproducir el audio. Puedes intentarlo de nuevo.";
       updateGameControls();
-      setFeedback("No se ha podido reproducir el estímulo. Inténtalo de nuevo.", "retry");
+      // M-06: un fallo de carga se comunica; el estímulo no se cambia por otro.
+      setFeedback(error instanceof AudioLoadError
+        ? "No se ha podido cargar el sonido de este ejercicio y no se ha sustituido por otro. Vuelve a intentarlo o recarga la página."
+        : "No se ha podido reproducir el estímulo. Inténtalo de nuevo.", "retry");
     });
 }
 
@@ -1814,43 +1818,35 @@ async function playMinimalPairStimulus(exercise, playbackVersion) {
     return speak(spokenText);
   }
 
-  try {
-    return await playLocalAudioBuffer(
-      `minimal-pair:${exercise.id}`,
-      exercise.audioSrc,
-      exercise.audioDuration || 8000,
-      playbackVersion
-    );
-  } catch (error) {
-    if (playbackVersion !== renderVersion || !isStimulusPlaying) {
-      return null;
-    }
-    return speak(spokenText);
-  }
+  // M-06: si la grabación falla, no se sustituye por la voz sintética; se informa del error.
+  return playLocalStimulus(
+    `minimal-pair:${exercise.id}`,
+    exercise.audioSrc,
+    exercise.audioDuration || 8000,
+    playbackVersion
+  );
 }
 
-async function playEverydaySound(sound, playbackVersion) {
+// M-06: los sonidos cotidianos se reproducen siempre desde los archivos locales de `sounds/`,
+// con o sin conexión a internet. Si un archivo falla, se informa del error y no se sustituye
+// por otro estímulo distinto.
+function playEverydaySound(sound, playbackVersion) {
   const effect = everydaySoundFiles[sound];
-  if (!effect || !navigator.onLine) {
-    return playSynthesizedEverydaySound(sound);
+  if (!effect) {
+    return Promise.reject(new AudioLoadError(`No hay archivo de audio para «${sound}».`));
   }
+  return playLocalStimulus(sound, effect.src, effect.duration, playbackVersion);
+}
 
-  let fallbackStarted = false;
-  const playFallbackOnce = () => {
-    if (fallbackStarted) {
-      return null;
-    }
-    fallbackStarted = true;
-    return playSynthesizedEverydaySound(sound);
-  };
-
+async function playLocalStimulus(cacheKey, src, maximumDuration, playbackVersion) {
   try {
-    return await playLocalAudioBuffer(sound, effect.src, effect.duration, playbackVersion);
+    return await playLocalAudioBuffer(cacheKey, src, maximumDuration, playbackVersion);
   } catch (error) {
+    // Si la persona ya ha cambiado de ejercicio o ha detenido el audio, el fallo no se muestra.
     if (playbackVersion !== renderVersion || !isStimulusPlaying) {
       return null;
     }
-    return playFallbackOnce();
+    throw error;
   }
 }
 
@@ -1874,6 +1870,14 @@ async function playLocalAudioBuffer(cacheKey, src, maximumDuration, playbackVers
   return Math.ceil(playbackDuration);
 }
 
+// Error de carga o decodificación de un archivo de audio local (M-06).
+class AudioLoadError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "AudioLoadError";
+  }
+}
+
 function loadLocalSound(cacheKey, src, context) {
   if (!soundCache[cacheKey]) {
     soundCache[cacheKey] = new Promise((resolve, reject) => {
@@ -1884,13 +1888,13 @@ function loadLocalSound(cacheKey, src, context) {
       request.addEventListener("load", () => {
         const successfulStatus = request.status === 0 || (request.status >= 200 && request.status < 300);
         if (!successfulStatus || !request.response) {
-          reject(new Error(`No se pudo cargar ${src}`));
+          reject(new AudioLoadError(`No se pudo cargar ${src}`));
           return;
         }
-        context.decodeAudioData(request.response.slice(0)).then(resolve, reject);
+        context.decodeAudioData(request.response.slice(0)).then(resolve, () => reject(new AudioLoadError(`No se pudo decodificar ${src}`)));
       }, { once: true });
-      request.addEventListener("error", () => reject(new Error(`No se pudo cargar ${src}`)), { once: true });
-      request.addEventListener("timeout", () => reject(new Error(`Se agotó el tiempo de carga de ${src}`)), { once: true });
+      request.addEventListener("error", () => reject(new AudioLoadError(`No se pudo cargar ${src}`)), { once: true });
+      request.addEventListener("timeout", () => reject(new AudioLoadError(`Se agotó el tiempo de carga de ${src}`)), { once: true });
       request.send();
     }).catch((error) => {
       delete soundCache[cacheKey];
@@ -1898,108 +1902,6 @@ function loadLocalSound(cacheKey, src, context) {
     });
   }
   return soundCache[cacheKey];
-}
-
-// Respaldo por Web Audio para navegadores que no puedan cargar el archivo local.
-function playSynthesizedEverydaySound(sound) {
-  const now = ensureAudio().currentTime;
-  if (sound === "phone") {
-    // Cadencia de llamada clásica: dos ráfagas claras de timbre.
-    [0, 0.16, 0.32, 0.85, 1.01, 1.17].forEach((offset) => {
-      tone({ frequency: 440, start: now + offset, duration: 0.12, type: "square", volume: 0.11 });
-      tone({ frequency: 620, start: now + offset, duration: 0.12, type: "square", volume: 0.08 });
-    });
-    return 1700;
-  }
-  if (sound === "dog") {
-    // Tres ladridos breves con ataque de ruido y cuerpo grave.
-    [0, 0.42, 0.92].forEach((offset) => {
-      noise({ start: now + offset, duration: 0.16, frequency: 950, volume: 0.34 });
-      tone({ frequency: 185, start: now + offset, duration: 0.18, type: "sawtooth", volume: 0.16 });
-      tone({ frequency: 125, start: now + offset + 0.08, duration: 0.13, type: "square", volume: 0.08 });
-    });
-    return 1500;
-  }
-  if (sound === "car") {
-    // Bocina de coche de dos tonos, repetida dos veces.
-    [0, 0.62].forEach((offset) => {
-      tone({ frequency: 370, start: now + offset, duration: 0.34, type: "square", volume: 0.2 });
-      tone({ frequency: 466, start: now + offset, duration: 0.34, type: "square", volume: 0.15 });
-    });
-    return 1400;
-  }
-  if (sound === "water") {
-    // Flujo continuo con pequeñas gotas agudas.
-    noise({ start: now, duration: 1.7, frequency: 3000, filterType: "highpass", volume: 0.24 });
-    [0.18, 0.52, 0.9, 1.28].forEach((offset, index) => {
-      tone({ frequency: 1250 + index * 110, start: now + offset, duration: 0.05, type: "sine", volume: 0.08 });
-    });
-    return 1900;
-  }
-  if (sound === "rain") {
-    // Lluvia continua con gotas de distinta altura.
-    noise({ start: now, duration: 2.2, frequency: 4200, filterType: "highpass", volume: 0.18 });
-    [0.12, 0.38, 0.7, 1.02, 1.36, 1.72, 2.02].forEach((offset, index) => {
-      tone({ frequency: 1050 + (index % 3) * 240, start: now + offset, duration: 0.035, volume: 0.055 });
-    });
-    return 2400;
-  }
-  if (sound === "applause") {
-    // Ráfagas irregulares de ruido que imitan varias palmadas.
-    [0, 0.16, 0.31, 0.53, 0.72, 0.94, 1.18, 1.37, 1.62].forEach((offset, index) => {
-      noise({ start: now + offset, duration: 0.1, frequency: 1500 + (index % 3) * 350, volume: 0.25 });
-    });
-    return 1900;
-  }
-  if (sound === "birds") {
-    // Trinos breves y agudos en grupos separados.
-    [0, 0.42, 0.9, 1.34].forEach((offset, group) => {
-      [0, 0.07, 0.14].forEach((step, index) => {
-        tone({ frequency: 1450 + group * 130 + index * 160, start: now + offset + step, duration: 0.06, volume: 0.1 });
-      });
-    });
-    return 1800;
-  }
-  if (sound === "clock") {
-    // Tic-tac regular con dos alturas alternas.
-    [0, 0.5, 1, 1.5, 2].forEach((offset, index) => {
-      noise({ start: now + offset, duration: 0.025, frequency: 2600, volume: 0.12 });
-      tone({ frequency: index % 2 ? 900 : 1150, start: now + offset, duration: 0.045, volume: 0.09 });
-    });
-    return 2250;
-  }
-  if (sound === "ambulance") {
-    // Sirena alterna de dos tonos sostenidos.
-    [0, 0.45, 0.9, 1.35, 1.8].forEach((offset, index) => {
-      tone({ frequency: index % 2 ? 690 : 980, start: now + offset, duration: 0.43, type: "sawtooth", volume: 0.12 });
-    });
-    return 2400;
-  }
-  if (sound === "door") {
-    // Tres golpes secos sobre una puerta.
-    [0, 0.32, 0.68].forEach((offset) => {
-      noise({ start: now + offset, duration: 0.07, frequency: 520, volume: 0.3 });
-      tone({ frequency: 120, start: now + offset, duration: 0.13, type: "sine", volume: 0.18 });
-    });
-    return 1200;
-  }
-  if (sound === "motorcycle") {
-    // Motor grave con pequeñas variaciones de revoluciones.
-    [0, 0.28, 0.56, 0.84, 1.12, 1.4, 1.68].forEach((offset, index) => {
-      tone({ frequency: 95 + (index % 3) * 24, start: now + offset, duration: 0.3, type: "sawtooth", volume: 0.16 });
-      tone({ frequency: 190 + (index % 3) * 35, start: now + offset, duration: 0.28, type: "square", volume: 0.055 });
-    });
-    return 2200;
-  }
-  if (sound === "bell") {
-    // Timbre doméstico: secuencia descendente "ding-dong".
-    tone({ frequency: 880, start: now, duration: 0.65, type: "sine", volume: 0.24 });
-    tone({ frequency: 1320, start: now, duration: 0.45, type: "sine", volume: 0.08 });
-    tone({ frequency: 660, start: now + 0.55, duration: 0.8, type: "sine", volume: 0.24 });
-    tone({ frequency: 990, start: now + 0.55, duration: 0.55, type: "sine", volume: 0.07 });
-    return 1650;
-  }
-  return null;
 }
 
 function speak(text) {

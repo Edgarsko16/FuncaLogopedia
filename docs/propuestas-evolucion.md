@@ -92,7 +92,7 @@ Funciones comunes: volumen, ruido de fondo, reinicio por juego, parada del audio
 | H-02 | Siete diccionarios describen elementos solapados (`soundNames`, `targetNames`, `identificationTargets`, `comprehensionTargets`, `minimalPairVisuals`, `auditoryMemorySoundVisuals`, `auditoryMemoryWordVisuals`), con claves en inglés o en español y etiquetas distintas para el mismo concepto («Moto» y «Motocicleta»). | Datos duplicados y posibles incoherencias al ampliar el banco. |
 | H-03 | Hay pictogramas repetidos para palabras distintas: 🍽️ para «mesa» y «plato», 🩹 para «gasa» y «cura», 🍷 para «vino» y «cata». «Mesa» usa 🍽️ en Pares mínimos y Memoria auditiva, pero 🪑 en Identificación. | Ahora no coinciden en un mismo ejercicio, pero un banco ampliado podría presentar dos opciones con el mismo pictograma. Requiere revisión clínica del contenido (relacionado con CLI-03). |
 | H-04 | Lógica específica de cada juego dentro de funciones comunes: `checkAnswer`, el botón de reinicio, `updateGameControls` y los dos manejadores de eventos. | Añadir un juego obliga a modificar el núcleo. |
-| H-05 | `playEverydaySound` usa el respaldo sintetizado cuando `navigator.onLine` es falso, aunque los archivos sean locales. | Sin conexión, los sonidos reales se sustituyen por síntesis. Bloquea un uso PWA fiable. |
+| H-05 | `playEverydaySound` usa el respaldo sintetizado cuando `navigator.onLine` es falso, aunque los archivos sean locales. | Sin conexión, los sonidos reales se sustituyen por síntesis. Bloquea un uso PWA fiable. **Resuelto con M-06 (02/12/2026), TEC-06.** |
 | H-06 | La voz depende de las voces instaladas en cada dispositivo (`speechSynthesis`), y su volumen no pasa por la ganancia maestra de Web Audio. | El estímulo verbal no es homogéneo entre equipos y la relación señal/ruido es aproximada (ya se avisa en la interfaz). |
 | H-07 | La dificultad adaptativa es implícita y no simétrica: en Identificación y Comprensión sube un nivel tras cada acierto y no baja nunca; en Memoria auditiva sube tras 3 aciertos seguidos. | Criterio clínico incrustado en el código, sin parametrizar ni documentar. |
 | H-08 | No hay registro de ensayos ni de tiempos de respuesta, y los marcadores se pierden al recargar. | No es posible hacer seguimiento entre sesiones. |
@@ -186,7 +186,8 @@ public/js/
   - Metadatos de versión, autoría clínica y fecha de validación.
   - Esquema JSON con validación automática en `npm test`: ids únicos, referencias existentes, pictogramas sin colisión dentro de un ejercicio y archivos de audio existentes.
 - **Complejidad:** Media.
-- **Dependencias:** EV-02. Para H-03, revisión clínica (CLI-03).
+- **Dependencias:** EV-02. Para H-03, revisión clínica (CLI-03 y CLI-04).
+- **Estudio inicial (02/12/2026):** [`estudio-banco-estimulos.md`](estudio-banco-estimulos.md), con el inventario de 130 entradas y 90 etiquetas, los hallazgos BE-01 a BE-14, el esquema `public/data/estimulos.json` y la valoración de fotografías WebP locales con licencia verificable.
 - **Riesgos:**
   - Errores de transcripción al migrar los datos: se mitigan con una prueba que compare el banco nuevo con el actual.
   - Carga asíncrona: hay que gestionar el estado de carga y el error.
@@ -267,7 +268,7 @@ public/js/
 - **Propuesta:**
   - `manifest.webmanifest`: nombre, iconos, `display: standalone`, idioma `es` y colores de marca.
   - Service worker con precaché del armazón (HTML, CSS, JS y JSON) y caché bajo demanda de los sonidos, con versión por despliegue y aviso de actualización accesible.
-  - Corregir H-05: comprobar si el archivo está en caché, no si hay conexión.
+  - ~~Corregir H-05~~: resuelto con M-06. Queda pendiente TEC-07 (voces sintéticas locales sin conexión).
   - Página sin conexión.
 - **Complejidad:** Media.
 - **Dependencias:** EV-02 y EV-05. Iconos y nombre aprobados por Funcasor.

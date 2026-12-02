@@ -49,12 +49,14 @@ Estos hallazgos no son incumplimientos de WCAG 2.2 AA. Se mantienen con toda su 
 | TEC-03 | Histórico, `pendientes.md` | Netlify Forms: confirmar el correo receptor, activar la detección de formularios y hacer un envío de prueba tras desplegar. No se hacen envíos reales sin aprobación. Indicio en la preview del PR 6 (02/12/2026): Netlify sirve el formulario sin `data-netlify` ni `netlify-honeypot` y con los campos `form-name` y `bot-field`, lo habitual cuando la detección lo procesa. Falta confirmarlo en el panel y hacer el envío de prueba. | Alta antes de publicar | Abierta | — |
 | TEC-04 | Histórico, `pendientes.md` | Generar imágenes WebP o AVIF y variantes adaptables. | Baja | Abierta | — |
 | TEC-05 | Diagnóstico del 02/12/2026 | `islas-canarias.png` e `islas-canarias-source.png` se publicaban sin usarse. Ahora están sin publicar en `recursos/imagenes-sin-uso/`. Decisión del 02/12/2026: se conservan en `recursos/` sin publicar. | Baja | Resuelta | M-05 |
+| TEC-06 | H-05 (`propuestas-evolucion.md`) | Los sonidos cotidianos se sustituían por síntesis cuando `navigator.onLine` era falso, aunque los archivos fueran locales, y también, sin avisar, cuando un archivo fallaba. | Alta | Resuelta. Verificada en local con y sin conexión y con fallos de carga simulados (02/12/2026). | M-06 |
+| TEC-07 | Estudio de M-06 (02/12/2026) | `speak()` elige la primera voz en español que ofrece el navegador. En Chrome algunas voces («Google español») funcionan en red. Sin conexión, Identificación, Comprensión, Pares mínimos, Memoria auditiva (palabras y números) y Memory podrían no oírse si esa es la voz elegida. Propuesta: priorizar voces con `localService` y avisar si solo hay voces en red. Las pruebas automáticas simulan la voz, así que no lo cubren. | Media | Abierta, pendiente de comprobar en dispositivos reales | — |
 
 ### Legales
 
 | Id | Antes | Descripción | Prioridad | Estado |
 |---|---|---|---|---|
-| LEG-01 | FUN-A11Y-02 | El formulario recoge datos personales sin información básica de privacidad (responsable, finalidad, base jurídica, conservación, derechos) y sin enlace a una política. La casilla dice «Acepto que Funcasor use los datos…», pero no hay información a la que remita. Funcasor debe aportar o confirmar el texto. Cuando se incorpore, se revisará su presentación accesible (criterios 3.3.2 y 2.4.4). | Alta, bloquea la publicación | Abierta, a la espera de Funcasor |
+| LEG-01 | FUN-A11Y-02 | El formulario recoge datos personales sin información básica de privacidad (responsable, finalidad, base jurídica, conservación, derechos) y sin enlace a una política. La casilla dice «Acepto que Funcasor use los datos…», pero no hay información a la que remita. Funcasor debe aportar o confirmar el texto. Cuando se incorpore, se revisará su presentación accesible (criterios 3.3.2 y 2.4.4). Comprobado el 02/12/2026: producción (`main`) no tiene formulario, así que fusionar el PR 6 lo publicaría por primera vez sin esa información. Por eso el PR no se fusiona. | Alta, bloquea la publicación y la fusión del PR 6 | Abierta, a la espera de Funcasor |
 | LEG-02 | Histórico, `pendientes.md` | No mostrar el símbolo de AENOR hasta recibir el archivo autorizado y confirmar el alcance y la vigencia de la certificación. | Media | Abierta |
 
 ### Mejoras clínicas
@@ -64,6 +66,7 @@ Estos hallazgos no son incumplimientos de WCAG 2.2 AA. Se mantienen con toda su 
 | CLI-01 | FUN-A11Y-04 | En Detección, al reproducir aparece «🔊 Hay sonido» o «⏸ No hay sonido» antes de responder. Es un apoyo visual intencionado, pero desvela la respuesta. Propuesta: que sea configurable (por ejemplo, mostrarlo solo después de responder o activarlo a criterio del profesional). Relación con WCAG: los criterios 1.1.1 y 1.2.1 contemplan excepciones para pruebas o ejercicios sensoriales; se documentará la decisión en la auditoría. | Abierta, pendiente del equipo de logopedia |
 | CLI-02 | FUN-A11Y-05 | Los sonidos de Ling son sintéticos y provisionales; la propia web lo indica. Mejora: sustituirlos por grabaciones de voz real con transcripción equivalente. | Abierta, mejora futura |
 | CLI-03 | Histórico, `pendientes.md` | Validar con personas usuarias y con el equipo los textos en lectura fácil y la utilidad de los iconos. | Abierta |
+| CLI-04 | Estudio del banco de estímulos (02/12/2026) | Revisar los hallazgos BE-01 a BE-14 de [`estudio-banco-estimulos.md`](estudio-banco-estimulos.md): «mesa» representada con una silla o un plato, emojis compartidos por palabras distintas, «moto» y «motocicleta», «cama» y «cuna», y pictogramas ambiguos. Decidir además entre emoji, fotografía o pictograma. | Abierta, pendiente del equipo de logopedia |
 
 ## Criterios WCAG 2.2 A y AA
 

@@ -1,7 +1,7 @@
 # Estado del proyecto FUNCAUDIO
 
 Actualizado: 02/12/2026
-Fase: preparación de la auditoría WCAG 2.2 AA terminada y verificada en la preview del PR 6. La auditoría completa no ha empezado.
+Fase: actuaciones previas a la auditoría WCAG 2.2 AA. M-01 a M-05 están publicadas en la preview del PR 6 y M-06 está aplicada en local, sin commit. La auditoría completa no ha empezado.
 
 ## Resumen
 
@@ -14,6 +14,8 @@ Ya están aplicadas las modificaciones M-01 a M-05:
 - las herramientas de auditoría;
 - la reorganización de la documentación;
 - la publicación exclusiva de `public/`.
+
+M-06 (independencia de conexión para los audios) está aplicada y verificada en local, pendiente de commit. El estudio inicial del banco unificado de estímulos está en [`docs/estudio-banco-estimulos.md`](docs/estudio-banco-estimulos.md).
 
 La web funciona con la nueva estructura en local y en la preview de Netlify. Antes de publicar falta, sobre todo, la información de privacidad del formulario (LEG-01).
 
@@ -35,8 +37,10 @@ La web funciona con la nueva estructura en local y en la preview de Netlify. Ant
 | Elemento | Estado |
 |---|---|
 | Rama de trabajo | `integracion-local-remoto` |
-| Pull request | PR 6 hacia `main`: abierto, comprobaciones correctas, sin conflictos. Sin revisión ni fusión. |
+| Pull request | PR 6 hacia `main`: abierto, comprobaciones correctas, sin conflictos. Sin revisión ni fusión. **No se fusiona** mientras falte LEG-01 (ver más abajo). |
 | Cambios M-01 a M-05 | Commit `43cd87f`, subido a `origin/integracion-local-remoto` el 02/12/2026. |
+| Resultados de la preview | Commit `a1441b1` (documentación), subido el 02/12/2026. Netlify: «Deploy Preview ready!» y tres comprobaciones neutrales. |
+| M-06 y estudio de estímulos | En el árbol de trabajo, sin commit, pendientes de aprobación. |
 | `main` local | Desfasado respecto a `origin/main`. No se usa. |
 | `Pruebas-Integracion` | Rama local de respaldo; su rama remota ya no existe. |
 
@@ -111,6 +115,24 @@ Preview del PR 6, commit `43cd87f`: https://deploy-preview-6--funcasor-logopedia
 
 El detalle está en M-05, en [`docs/modificaciones-accesibles.md`](docs/modificaciones-accesibles.md).
 
+## Impacto de fusionar el PR 6 (comprobado el 02/12/2026)
+
+La web de producción (https://funcasor-logopedia.netlify.app) se publica desde `main` y hoy **no tiene formulario**: sus secciones son inicio, islas, rehabilitación y juegos, y `main` no contiene ningún `<form>`. El PR 6 añade el formulario «solicitud-cita», con Netlify Forms y una casilla que remite a un uso de datos sin información de privacidad.
+
+Por tanto, fusionar el PR 6 desplegaría en público, por primera vez, un formulario activo que recoge datos personales sin la información de LEG-01. **No se fusiona** hasta que Funcasor aporte esa información, o hasta que se decida publicar sin el formulario.
+
+Producción mantiene además un problema que el PR 6 corrige: `sounds/README.md` responde 200.
+
+## M-06 · Audios sin depender de la conexión (02/12/2026)
+
+Antes de aplicarla se comprobaron los nueve juegos en local con Playwright: todos funcionaban, sin errores. Después:
+
+- Los sonidos cotidianos se cargan siempre de `sounds/`, con o sin conexión.
+- Si un archivo falla, se avisa y la ronda no cuenta; ya no se sustituye en silencio por un sonido sintético.
+- Los nueve juegos funcionan con conexión y sin ella, y el reintento recupera el audio.
+
+El detalle está en M-06, en [`docs/modificaciones-accesibles.md`](docs/modificaciones-accesibles.md). Queda abierta TEC-07: las voces sintéticas que funcionan en red podrían no oírse sin conexión.
+
 ## Pendientes
 
 El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/seguimiento-wcag22.md).
@@ -126,6 +148,8 @@ El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/segui
 - TEC-03: Netlify Forms (confirmar receptor y detección en el panel, y envío de prueba con aprobación).
 - TEC-04: imágenes WebP o AVIF.
 - TEC-05: resuelta; las imágenes no usadas se conservan en `recursos/` y el registro de licencias en `docs/licencias/`.
+- TEC-06: resuelta con M-06 (sustitución de los sonidos sin conexión).
+- TEC-07: voces sintéticas sin conexión; pendiente de comprobar en dispositivos reales.
 
 **Legales** (las debe aportar o confirmar Funcasor; no se redacta contenido legal propio)
 
@@ -137,12 +161,14 @@ El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/segui
 - CLI-01: apoyos visuales configurables en Detección.
 - CLI-02: grabaciones de voz real para Ling.
 - CLI-03: validación de textos e iconos con personas usuarias.
+- CLI-04: revisión clínica del banco de estímulos (BE-01 a BE-14) y elección entre emoji, fotografía o pictograma.
 
 ## Decisiones pendientes
 
-1. Aprobar la fusión del PR 6 (no autorizada todavía).
-2. Aprobar el envío de prueba del formulario (TEC-03).
-3. Decisiones clínicas CLI-01 y CLI-02 con el equipo de logopedia.
+1. Aprobar el commit y el push de M-06 y del estudio de estímulos a `integracion-local-remoto`.
+2. Fusión del PR 6: bloqueada por LEG-01.
+3. Aprobar el envío de prueba del formulario (TEC-03).
+4. Decisiones clínicas CLI-01, CLI-02 y CLI-04 con el equipo de logopedia.
 
 ## Próximo paso: auditoría WCAG 2.2 AA
 
@@ -154,6 +180,6 @@ El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/segui
 
 **Finalidad decidida el 02/12/2026:** entrenamiento y rehabilitación auditiva, con resultados temporales de las actividades, sin evaluación diagnóstica y sin almacenar datos personales en esta fase.
 
-El estudio técnico, aprobado el 02/12/2026, está en [`docs/propuestas-evolucion.md`](docs/propuestas-evolucion.md). Sus propuestas EV-01 a EV-11 quedan como fases futuras del documento maestro v2.0. No hay nada implementado.
+Los ocho juegos nuevos no se implementan todavía. El estudio técnico, aprobado el 02/12/2026, está en [`docs/propuestas-evolucion.md`](docs/propuestas-evolucion.md). Sus propuestas EV-01 a EV-11 quedan como fases futuras del documento maestro v2.0. No hay nada implementado.
 
 Documentación anterior: [`docs/historico/`](docs/historico/LEEME.md).
