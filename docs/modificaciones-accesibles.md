@@ -17,11 +17,11 @@ Criterios de trabajo:
 
 | Id | Tipo | Descripción | Relacionado | Archivos | Estado |
 |---|---|---|---|---|---|
-| M-01 | Accesibilidad | Asociar el mensaje de error al campo «Correo o teléfono» | FUN-A11Y-01 | `public/index.html` | Aplicada, sin commit |
-| M-02 | Entorno | Servidor estático local y `launch.json` con rutas relativas | TEC-02 | `tools/serve.mjs`, `.claude/launch.json` | Aplicada, sin commit |
-| M-03 | Entorno | `package.json` con herramientas de auditoría y `.gitignore` | — | `package.json`, `package-lock.json`, `.gitignore` | Aplicada, sin commit |
-| M-04 | Documentación | Archivar la documentación anterior y crear el seguimiento | — | `docs/historico/`, `ESTADO.md`, `docs/*.md` | Aplicada, sin commit |
-| M-05 | Despliegue | Publicar solo `public/` con `netlify.toml` | TEC-01, TEC-02, TEC-05 | Ver M-05 | Aplicada, sin commit |
+| M-01 | Accesibilidad | Asociar el mensaje de error al campo «Correo o teléfono» | FUN-A11Y-01 | `public/index.html` | Aplicada (`43cd87f`) |
+| M-02 | Entorno | Servidor estático local y `launch.json` con rutas relativas | TEC-02 | `tools/serve.mjs`, `.claude/launch.json` | Aplicada (`43cd87f`) |
+| M-03 | Entorno | `package.json` con herramientas de auditoría y `.gitignore` | — | `package.json`, `package-lock.json`, `.gitignore` | Aplicada (`43cd87f`) |
+| M-04 | Documentación | Archivar la documentación anterior y crear el seguimiento | — | `docs/historico/`, `ESTADO.md`, `docs/*.md` | Aplicada (`43cd87f`) |
+| M-05 | Despliegue | Publicar solo `public/` con `netlify.toml` | TEC-01, TEC-02, TEC-05 | Ver M-05 | Aplicada (`43cd87f`) |
 
 ## M-01 · Mensaje de error del campo «Correo o teléfono»
 
@@ -104,7 +104,7 @@ No hay cambios visuales: el contenedor mantiene la clase `field-error`.
 
 ## M-05 · Publicación exclusiva de `public/`
 
-- **Tareas:** TEC-01 (resuelta en local) y TEC-05 (imágenes no usadas fuera del sitio).
+- **Tareas:** TEC-01 (resuelta y verificada en la preview) y TEC-05 (imágenes no usadas conservadas fuera del sitio).
 
 **Cambios.** Todos los movimientos se hacen con `git mv`, para conservar el historial.
 
@@ -138,7 +138,21 @@ Además:
 | Formulario | Validación correcta y atributos de Netlify Forms intactos, sin envíos reales |
 | Rutas internas | Devuelven 404: `docs/`, `ESTADO.md`, `tools/`, `package.json`, `package-lock.json`, `netlify.toml`, `.claude/`, `.gitignore`, `.git/`, `node_modules/`, `recursos/`, las imágenes no usadas y `sounds/README.md` |
 
-**Pendiente.** Validar en la preview de Netlify, tras el push aprobado, que solo se publica `public/` y que Netlify Forms sigue detectando el formulario (TEC-01 y TEC-03).
+**Verificación en la preview de Netlify (02/12/2026, PR 6, commit `43cd87f`).** URL: https://deploy-preview-6--funcasor-logopedia.netlify.app
+
+| Comprobación | Resultado |
+|---|---|
+| Recursos públicos | `/`, CSS, JS, `robots.txt`, `sitemap.xml`, 3 imágenes y 12 sonidos responden 200 con su tipo MIME |
+| Sonidos | Los 12 se descargan y se decodifican en el navegador |
+| Juegos | Los nueve funcionan igual que en local, incluida una ronda de Detección con tono. Al cambiar de juego el audio se detiene y las fases siguen sincronizadas; el ruido de fondo funciona |
+| Formulario | Sin envíos reales (envío interceptado). Vacío: bloqueado, foco en «Nombre», 6 campos con `aria-invalid` y mensaje en «Correo o teléfono». Valor «abc»: bloqueado, foco en el campo y mensaje de formato. Valor válido: la página no bloquea el envío. Ninguna referencia `aria-describedby` huérfana |
+| Netlify Forms | El HTML servido ya no lleva `data-netlify` ni `netlify-honeypot` y mantiene `form-name` y `bot-field`: es lo habitual cuando la detección procesa el formulario. Falta confirmarlo en el panel y con un envío de prueba (TEC-03) |
+| Metadatos | Título, `og:image` absoluta y JSON-LD con 3 entidades |
+| Rutas internas | Devuelven 404: `docs/` (incluidos `historico/` y `licencias/`), `ESTADO.md`, `package.json`, `package-lock.json`, `tools/serve.mjs`, `netlify.toml`, `.claude/launch.json`, `.gitignore`, `node_modules/`, `recursos/` y sus imágenes, `sounds/README.md`, `/public/index.html` y `.git/config` |
+| Consola y red | Sin errores de consola ni peticiones fallidas. La única petición externa es la barra de herramientas que Netlify inyecta en las previews (`app.netlify.com/cdp`), que no forma parte del sitio |
+| PR 6 | Abierto, sin conflictos. Estado combinado correcto («Deploy Preview ready!»); las comprobaciones de Netlify de reglas de redirección, cabeceras y páginas cambiadas terminan como neutrales, sin reglas que procesar |
+
+**Pendiente.** Confirmar la detección de Netlify Forms en el panel y hacer el envío de prueba con aprobación (TEC-03).
 
 ## Modificaciones propuestas, no aplicadas
 

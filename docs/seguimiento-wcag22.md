@@ -44,11 +44,11 @@ Estos hallazgos no son incumplimientos de WCAG 2.2 AA. Se mantienen con toda su 
 
 | Id | Antes | Descripción | Prioridad | Estado | Modificación |
 |---|---|---|---|---|---|
-| TEC-01 | FUN-A11Y-03 | Netlify publicaba la carpeta raíz, así que la documentación interna y los archivos de desarrollo eran públicos. Comprobado: `/docs/pendientes.md` devolvía 200 en la preview del PR 6; `.claude/` devolvía 404. | Alta, bloquea la publicación | Resuelta en local (todas las rutas internas devuelven 404). Pendiente de validar en la preview de Netlify tras el push. | M-05 |
+| TEC-01 | FUN-A11Y-03 | Netlify publicaba la carpeta raíz, así que la documentación interna y los archivos de desarrollo eran públicos. Comprobado: `/docs/pendientes.md` devolvía 200 en la preview del PR 6; `.claude/` devolvía 404. | Alta, bloquea la publicación | Resuelta. Verificada en local y en la preview del PR 6 (commit `43cd87f`, 02/12/2026): todas las rutas internas devuelven 404. | M-05 |
 | TEC-02 | — (diagnóstico del 02/12/2026) | `.claude/launch.json` apuntaba a rutas temporales e inexistentes de otra sesión y versionaba rutas personales absolutas. | Media | Resuelta | M-02, M-05 |
-| TEC-03 | Histórico, `pendientes.md` | Netlify Forms: confirmar el correo receptor, activar la detección de formularios y hacer un envío de prueba tras desplegar. No se hacen envíos reales sin aprobación. | Alta antes de publicar | Abierta | — |
+| TEC-03 | Histórico, `pendientes.md` | Netlify Forms: confirmar el correo receptor, activar la detección de formularios y hacer un envío de prueba tras desplegar. No se hacen envíos reales sin aprobación. Indicio en la preview del PR 6 (02/12/2026): Netlify sirve el formulario sin `data-netlify` ni `netlify-honeypot` y con los campos `form-name` y `bot-field`, lo habitual cuando la detección lo procesa. Falta confirmarlo en el panel y hacer el envío de prueba. | Alta antes de publicar | Abierta | — |
 | TEC-04 | Histórico, `pendientes.md` | Generar imágenes WebP o AVIF y variantes adaptables. | Baja | Abierta | — |
-| TEC-05 | Diagnóstico del 02/12/2026 | `islas-canarias.png` e `islas-canarias-source.png` se publicaban sin usarse. Ahora están sin publicar en `recursos/imagenes-sin-uso/`. Falta decidir si se conservan como fuente o se eliminan. | Baja | Pendiente de decisión | M-05 |
+| TEC-05 | Diagnóstico del 02/12/2026 | `islas-canarias.png` e `islas-canarias-source.png` se publicaban sin usarse. Ahora están sin publicar en `recursos/imagenes-sin-uso/`. Decisión del 02/12/2026: se conservan en `recursos/` sin publicar. | Baja | Resuelta | M-05 |
 
 ### Legales
 
@@ -160,7 +160,7 @@ Hay 55 criterios aplicables. El 4.1.1 Procesamiento queda obsoleto en WCAG 2.2. 
 **2. Preview de Netlify:**
 
 - Repetir las pruebas automáticas.
-- Confirmar TEC-01 (rutas internas no accesibles).
+- ~~Confirmar TEC-01 (rutas internas no accesibles).~~ Hecho el 02/12/2026.
 - Comprobar que el entorno publicado coincide con el local.
 
 **3. Validación final:** NVDA con Chrome o Firefox, incluida la verificación de FUN-A11Y-01.

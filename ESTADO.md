@@ -1,7 +1,7 @@
 # Estado del proyecto FUNCAUDIO
 
 Actualizado: 02/12/2026
-Fase: preparación de la auditoría WCAG 2.2 AA. El entorno está listo, pero la auditoría completa no ha empezado.
+Fase: preparación de la auditoría WCAG 2.2 AA terminada y verificada en la preview del PR 6. La auditoría completa no ha empezado.
 
 ## Resumen
 
@@ -15,7 +15,7 @@ Ya están aplicadas las modificaciones M-01 a M-05:
 - la reorganización de la documentación;
 - la publicación exclusiva de `public/`.
 
-La web funciona en local con la nueva estructura. Antes de publicar falta, sobre todo, la información de privacidad del formulario (LEG-01).
+La web funciona con la nueva estructura en local y en la preview de Netlify. Antes de publicar falta, sobre todo, la información de privacidad del formulario (LEG-01).
 
 ## Estructura del repositorio
 
@@ -35,8 +35,8 @@ La web funciona en local con la nueva estructura. Antes de publicar falta, sobre
 | Elemento | Estado |
 |---|---|
 | Rama de trabajo | `integracion-local-remoto` |
-| Pull request | PR 6 hacia `main`: abierto, comprobaciones correctas, sin conflictos. Sin revisión. |
-| Cambios M-01 a M-05 | En el árbol de trabajo, sin commit, pendientes de aprobación. |
+| Pull request | PR 6 hacia `main`: abierto, comprobaciones correctas, sin conflictos. Sin revisión ni fusión. |
+| Cambios M-01 a M-05 | Commit `43cd87f`, subido a `origin/integracion-local-remoto` el 02/12/2026. |
 | `main` local | Desfasado respecto a `origin/main`. No se usa. |
 | `Pruebas-Integracion` | Rama local de respaldo; su rama remota ya no existe. |
 
@@ -97,7 +97,19 @@ Además:
 - `netlify.toml`, `.claude/`, `.gitignore`, `.git/` y `node_modules/`;
 - `recursos/` y las imágenes no usadas.
 
-Los intentos de salir de la carpeta con `../` también fallan (404/403). Falta confirmarlo en la preview de Netlify tras el push.
+Los intentos de salir de la carpeta con `../` también fallan (404/403).
+
+## Verificación en la preview de Netlify (02/12/2026)
+
+Preview del PR 6, commit `43cd87f`: https://deploy-preview-6--funcasor-logopedia.netlify.app
+
+- Juegos y recursos: los nueve juegos, las 3 imágenes y los 12 sonidos funcionan igual que en local.
+- Formulario: la validación funciona; se interceptó el envío, así que no se hizo ningún envío real. Netlify sirve el formulario ya procesado por su detección (sin `data-netlify`, con `form-name` y `bot-field`); falta el envío de prueba (TEC-03).
+- Exposición: todas las rutas internas devuelven 404 (TEC-01 resuelta).
+- Consola y red: sin errores ni peticiones fallidas. La barra de Netlify inyectada en la preview es la única petición externa.
+- PR 6: estado combinado correcto, tres comprobaciones neutrales de Netlify (sin reglas de redirección ni cabeceras) y sin conflictos.
+
+El detalle está en M-05, en [`docs/modificaciones-accesibles.md`](docs/modificaciones-accesibles.md).
 
 ## Pendientes
 
@@ -110,10 +122,10 @@ El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/segui
 
 **Técnicas**
 
-- TEC-01: exposición pública de documentación. Resuelta en local con M-05; pendiente de validar en la preview.
-- TEC-03: Netlify Forms (receptor, detección de formularios y envío de prueba tras desplegar).
+- TEC-01: exposición pública de documentación. Resuelta con M-05 y verificada en la preview.
+- TEC-03: Netlify Forms (confirmar receptor y detección en el panel, y envío de prueba con aprobación).
 - TEC-04: imágenes WebP o AVIF.
-- TEC-05: decidir el destino de las imágenes no usadas.
+- TEC-05: resuelta; las imágenes no usadas se conservan en `recursos/` y el registro de licencias en `docs/licencias/`.
 
 **Legales** (las debe aportar o confirmar Funcasor; no se redacta contenido legal propio)
 
@@ -128,8 +140,8 @@ El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/segui
 
 ## Decisiones pendientes
 
-1. Aprobar el commit de M-01 a M-05 y el push a `integracion-local-remoto`, que actualiza la preview del PR 6.
-2. Decidir el destino definitivo de las imágenes no usadas (TEC-05).
+1. Aprobar la fusión del PR 6 (no autorizada todavía).
+2. Aprobar el envío de prueba del formulario (TEC-03).
 3. Decisiones clínicas CLI-01 y CLI-02 con el equipo de logopedia.
 
 ## Próximo paso: auditoría WCAG 2.2 AA
