@@ -1,0 +1,27 @@
+# Dependencias
+node_modules/
+
+# Resultados de Playwright y auditorías generadas
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+reports/
+
+# Netlify local
+.netlify/
+
+# Configuración local de Claude Code (la compartida, launch.json, sí se versiona)
+.claude/settings.local.json
+
+# Registros y temporales
+npm-debug.log*
+*.log
+*.tmp
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
