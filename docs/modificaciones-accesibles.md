@@ -284,10 +284,19 @@ Las imágenes pendientes no se publican: esperan en `recursos/estimulos-pendient
 | Lógica clínica | Las 26 estructuras de datos de `script.js` (ejercicios, niveles, opciones, respuestas y puntuaciones) son idénticas a las de `54fe943`. De 108 funciones solo cambian las 7 de pintado |
 | Regresiones visuales | Capturas de los nueve juegos antes y después, a 1280 y 390 px: sin desbordamiento horizontal ni errores de consola. Solo crece la altura donde una foto sustituye a un emoji. Se corrigió la alineación de Ling |
 
+**Verificación en la preview de Netlify (06/12/2026, PR 6, commit `e7fd9d9`, despliegue `6b15ee5eb739abbe7ec532fc`).** URL: https://deploy-preview-6--funcasor-logopedia.netlify.app
+
+| Comprobación | Resultado |
+|---|---|
+| Archivos servidos | 65 de 66 idénticos byte a byte al commit: `styles.css`, `script.js`, `estimulos-datos.js`, `robots.txt`, `sitemap.xml` y las 60 imágenes. No se sirve una versión antigua (TEC-08 no se repite) |
+| Créditos | `creditos.html` solo difiere por las URL limpias de Netlify (`/#juegos`); el enlace del pie se reescribe a `/creditos`, que responde 200 |
+| Exposición | `recursos/`, `datos/`, `docs/`, `tools/`, `ESTADO.md` y las imágenes pendientes devuelven 404 |
+| Nueve juegos | Correctos con conexión, sin conexión y con fallo de audio; ninguna imagen rota; sin errores salvo los dos sonidos forzados a fallar |
+| Red | Las únicas peticiones externas son las de la barra que Netlify inyecta en las previews |
+
 **Pendiente.**
 
 - Validación clínica de las 60 imágenes y decisiones sobre las 9 pendientes y los conceptos sin imagen (CLI-04).
-- Comprobar en la preview de Netlify después del push, comparando los archivos servidos con los del commit (TEC-08).
 - Fotos propias o ilustraciones para los conceptos sin candidata (cana, codo, lata, pelo, velo y foto).
 
 ## Modificaciones propuestas, no aplicadas

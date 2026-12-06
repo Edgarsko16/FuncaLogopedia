@@ -49,7 +49,7 @@ La web funciona con la nueva estructura en local y en la preview de Netlify. Ant
 | Resultados de la preview | Commit `a1441b1` (documentación), subido el 02/12/2026. Netlify: «Deploy Preview ready!» y tres comprobaciones neutrales. |
 | M-06 y estudio de estímulos | Commit `5563eb5`, subido el 02/12/2026. |
 | M-07 y trabajo de M-08 del 02/12/2026 | Commit `54fe943`, subido el 06/12/2026. |
-| M-08 completa | Aprobada el 06/12/2026. Commit independiente de M-08 subido a `origin/integracion-local-remoto`; el hash y la verificación de la preview se registran en el commit de documentación siguiente. |
+| M-08 completa | Aprobada el 06/12/2026. Commit independiente `e7fd9d9`, subido a `origin/integracion-local-remoto`. Netlify: despliegue `6b15ee5eb739abbe7ec532fc`, «Deploy Preview ready!», verificado el 06/12/2026 (ver M-08). |
 | `main` local | Desfasado respecto a `origin/main`. No se usa. |
 | `Pruebas-Integracion` | Rama de respaldo de otro equipo; no existe en este. |
 
@@ -177,6 +177,11 @@ Se retomó desde el punto de parada del 02/12/2026. El material de `recursos/m08
   - las 26 estructuras de datos de los juegos (ejercicios, niveles, respuestas y puntuaciones) son idénticas a las de `54fe943`;
   - las capturas antes y después, a 1280 y 390 px, no muestran regresiones; se corrigió la alineación de las etiquetas en Ling;
   - `recursos/`, `datos/`, `docs/` y `tools/` no se publican (404).
+- **Preview de Netlify (commit `e7fd9d9`, despliegue `6b15ee5eb739abbe7ec532fc`):** https://deploy-preview-6--funcasor-logopedia.netlify.app
+  - 65 de 66 archivos servidos son idénticos byte a byte a los del commit: `styles.css`, `script.js`, `estimulos-datos.js`, `robots.txt`, `sitemap.xml` y las 60 imágenes. No se repite TEC-08;
+  - `creditos.html` solo cambia por las URL limpias de Netlify (`/#juegos`); el enlace del pie se sirve como `/creditos` y responde 200;
+  - las rutas internas (`recursos/`, `datos/`, `docs/`, `tools/`, `ESTADO.md`, imágenes pendientes) devuelven 404;
+  - la batería de los nueve juegos contra la preview pasa con conexión, sin conexión y con fallo de audio, sin imágenes rotas ni errores salvo los dos sonidos forzados a fallar. Las únicas peticiones externas son las de la barra que Netlify inyecta en las previews.
 - **Corrección de herramientas:** `pick.mjs` fallaba con rutas con espacios y podía vaciar la selección. `commons-lib.mjs` recogía mal la autoría.
 
 ### Punto de partida para M-09
