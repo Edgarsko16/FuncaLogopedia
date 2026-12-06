@@ -2,7 +2,7 @@
 
 Proyecto: FUNCAUDIO (Servicio de Logopedia de Funcasor)
 Nivel objetivo: WCAG 2.2 AA
-Actualizado: 02/12/2026
+Actualizado: 06/12/2026
 Estado: preparación. La auditoría completa no ha empezado, y este documento no acredita conformidad.
 
 ## Cómo se usa
@@ -47,11 +47,11 @@ Estos hallazgos no son incumplimientos de WCAG 2.2 AA. Se mantienen con toda su 
 | TEC-01 | FUN-A11Y-03 | Netlify publicaba la carpeta raíz, así que la documentación interna y los archivos de desarrollo eran públicos. Comprobado: `/docs/pendientes.md` devolvía 200 en la preview del PR 6; `.claude/` devolvía 404. | Alta, bloquea la publicación | Resuelta. Verificada en local y en la preview del PR 6 (commit `43cd87f`, 02/12/2026): todas las rutas internas devuelven 404. | M-05 |
 | TEC-02 | — (diagnóstico del 02/12/2026) | `.claude/launch.json` apuntaba a rutas temporales e inexistentes de otra sesión y versionaba rutas personales absolutas. | Media | Resuelta | M-02, M-05 |
 | TEC-03 | Histórico, `pendientes.md` | Netlify Forms: confirmar el correo receptor, activar la detección de formularios y hacer un envío de prueba tras desplegar. No se hacen envíos reales sin aprobación. Indicio en la preview del PR 6 (02/12/2026): Netlify sirve el formulario sin `data-netlify` ni `netlify-honeypot` y con los campos `form-name` y `bot-field`, lo habitual cuando la detección lo procesa. Falta confirmarlo en el panel y hacer el envío de prueba. | Alta antes de publicar | Abierta | — |
-| TEC-04 | Histórico, `pendientes.md` | Generar imágenes WebP o AVIF y variantes adaptables. | Baja | Abierta | — |
+| TEC-04 | Histórico, `pendientes.md` | Generar imágenes WebP o AVIF y variantes adaptables. Las 60 imágenes de estímulos ya son WebP de 480 px (M-08). Falta el logotipo y las imágenes de la portada. | Baja | En curso | M-08 |
 | TEC-05 | Diagnóstico del 02/12/2026 | `islas-canarias.png` e `islas-canarias-source.png` se publicaban sin usarse. Ahora están sin publicar en `recursos/imagenes-sin-uso/`. Decisión del 02/12/2026: se conservan en `recursos/` sin publicar. | Baja | Resuelta | M-05 |
 | TEC-06 | H-05 (`propuestas-evolucion.md`) | Los sonidos cotidianos se sustituían por síntesis cuando `navigator.onLine` era falso, aunque los archivos fueran locales, y también, sin avisar, cuando un archivo fallaba. | Alta | Resuelta. Verificada en local con y sin conexión y con fallos de carga simulados (02/12/2026). | M-06 |
 | TEC-07 | Estudio de M-06 (02/12/2026) | `speak()` elige la primera voz en español que ofrece el navegador. En Chrome algunas voces («Google español») funcionan en red. Sin conexión, Identificación, Comprensión, Pares mínimos, Memoria auditiva (palabras y números) y Memory podrían no oírse si esa es la voz elegida. Propuesta: priorizar voces con `localService` y avisar si solo hay voces en red. Las pruebas automáticas simulan la voz, así que no lo cubren. | Media | Abierta, pendiente de comprobar en dispositivos reales | — |
-| TEC-08 | Verificación de M-06 (02/12/2026) | El despliegue de la preview del PR 6 para el commit `5563eb5` sirve el `script.js` anterior (idéntico al de `a1441b1`), aunque Netlify lo marca como correcto. Hay que volver a desplegar y comprobar que la preview incluye M-06. | Media | Abierta | — |
+| TEC-08 | Verificación de M-06 (02/12/2026) | El despliegue de la preview del PR 6 para el commit `5563eb5` sirve el `script.js` anterior (idéntico al de `a1441b1`), aunque Netlify lo marca como correcto. Hay que volver a desplegar y comprobar que la preview incluye M-06. | Media | Resuelta el 02/12/2026 (reintento sin caché). Se repite la comprobación tras cada push | — |
 
 ### Legales
 
@@ -67,7 +67,7 @@ Estos hallazgos no son incumplimientos de WCAG 2.2 AA. Se mantienen con toda su 
 | CLI-01 | FUN-A11Y-04 | En Detección, al reproducir aparece «🔊 Hay sonido» o «⏸ No hay sonido» antes de responder. Es un apoyo visual intencionado, pero desvela la respuesta. Propuesta: que sea configurable (por ejemplo, mostrarlo solo después de responder o activarlo a criterio del profesional). Relación con WCAG: los criterios 1.1.1 y 1.2.1 contemplan excepciones para pruebas o ejercicios sensoriales; se documentará la decisión en la auditoría. | Abierta, pendiente del equipo de logopedia |
 | CLI-02 | FUN-A11Y-05 | Los sonidos de Ling son sintéticos y provisionales; la propia web lo indica. Mejora: sustituirlos por grabaciones de voz real con transcripción equivalente. | Abierta, mejora futura |
 | CLI-03 | Histórico, `pendientes.md` | Validar con personas usuarias y con el equipo los textos en lectura fácil y la utilidad de los iconos. | Abierta |
-| CLI-04 | Estudio del banco de estímulos (02/12/2026) | Revisar los hallazgos BE-01 a BE-14 de [`estudio-banco-estimulos.md`](estudio-banco-estimulos.md): «mesa» representada con una silla o un plato, emojis compartidos por palabras distintas, «moto» y «motocicleta», «cama» y «cuna», y pictogramas ambiguos. Decidir además entre emoji, fotografía o pictograma. Propuesta de implementación (M-07 y M-08) y muestra de 12 imágenes en [`propuesta-m07-m08.md`](propuesta-m07-m08.md), pendientes de validación clínica. | Abierta, pendiente del equipo de logopedia |
+| CLI-04 | Estudio del banco de estímulos (02/12/2026) | Revisar los hallazgos BE-01 a BE-14 de [`estudio-banco-estimulos.md`](estudio-banco-estimulos.md): «mesa» representada con una silla o un plato, emojis compartidos por palabras distintas, «moto» y «motocicleta», «cama» y «cuna», y pictogramas ambiguos. Decidir además entre emoji, fotografía o pictograma. M-07 y M-08 aplicadas; M-08 cerrada técnicamente el 06/12/2026. 60 imágenes en los juegos (revisión técnica apta), 9 pendientes y 21 conceptos sin imagen. Ninguna está validada clínicamente. Revisión en `recursos/revision-estimulos/` (ver M-08 en [`modificaciones-accesibles.md`](modificaciones-accesibles.md)). | Abierta, pendiente del equipo de logopedia |
 
 ## Criterios WCAG 2.2 A y AA
 

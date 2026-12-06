@@ -1,0 +1,73 @@
+[
+ {
+  "id": "pajaro",
+  "queries": [
+   "incategory:\"Passer domesticus\"",
+   "incategory:\"Erithacus rubecula\"",
+   "sparrow perched branch"
+  ]
+ },
+ {
+  "id": "codo",
+  "queries": [
+   "incategory:\"Elbows\"",
+   "elbow"
+  ]
+ },
+ {
+  "id": "gasa",
+  "queries": [
+   "incategory:\"Gauze\"",
+   "gauze pads"
+  ]
+ },
+ {
+  "id": "aplausos",
+  "ilustracion": true,
+  "queries": [
+   "incategory:\"Clapping hands emoji\"",
+   "clapping hands",
+   "applause svg"
+  ]
+ },
+ {
+  "id": "tapa",
+  "queries": [
+   "incategory:\"Lids\"",
+   "saucepan lid",
+   "lid of pot"
+  ]
+ },
+ {
+  "id": "timbre",
+  "queries": [
+   "incategory:\"Doorbell buttons\"",
+   "doorbell",
+   "door bell push button"
+  ]
+ },
+ {
+  "id": "velo",
+  "ilustracion": true,
+  "queries": [
+   "incategory:\"Veils\"",
+   "bridal veil",
+   "veil svg"
+  ]
+ },
+ {
+  "id": "libro",
+  "queries": [
+   "incategory:\"Books on white background\"",
+   "closed hardcover book",
+   "red book closed"
+  ]
+ },
+ {
+  "id": "lata",
+  "queries": [
+   "incategory:\"Tin cans\"",
+   "food can tin isolated"
+  ]
+ }
+]

@@ -1,7 +1,7 @@
 # Estado del proyecto FUNCAUDIO
 
-Actualizado: 02/12/2026
-Fase: actuaciones previas a la auditoría WCAG 2.2 AA. M-01 a M-06 están en la rama `integracion-local-remoto` (PR 6). M-07 y M-08 están aprobadas (02/12/2026): M-07 está implementada y verificada en local, sin commit; M-08 está a medias, en la búsqueda de imágenes, y detenida al cerrar la sesión. La auditoría completa no ha empezado.
+Actualizado: 06/12/2026
+Fase: actuaciones previas a la auditoría WCAG 2.2 AA. M-01 a M-07 están en la rama `integracion-local-remoto` (PR 6). M-08 (imágenes en los juegos) está aprobada por el responsable y cerrada técnicamente el 06/12/2026; su validación clínica sigue pendiente (CLI-04). M-09 (diseño visual) no ha empezado. La auditoría completa tampoco.
 
 ## Resumen
 
@@ -26,7 +26,12 @@ La web funciona con la nueva estructura en local y en la preview de Netlify. Ant
 | `public/` | Web: `index.html`, `styles.css`, `script.js`, `images/`, `sounds/`, `robots.txt`, `sitemap.xml` | Sí, es lo único que publica Netlify |
 | `docs/` | Seguimiento WCAG, registro de modificaciones, licencias y documentación histórica | No |
 | `recursos/imagenes-sin-uso/` | `islas-canarias.png` e `islas-canarias-source.png`, conservadas sin publicar | No |
-| `recursos/muestra-estimulos/` | Muestra de 12 imágenes WebP para M-08, con su registro de autoría y una página de revisión | No |
+| `public/images/estimulos/`, `public/creditos.html` | 60 imágenes de estímulos (WebP) y su página de créditos (M-08) | Sí |
+| `datos/estimulos.json` | Banco unificado de estímulos, fuente única (M-07) | No |
+| `recursos/revision-estimulos/` | Página interna de revisión visual de los 90 conceptos (M-08) | No |
+| `recursos/estimulos-pendientes/` | 9 imágenes importadas pendientes de decisión | No |
+| `recursos/m08-trabajo/` | Consultas, candidatas, selección, decisiones y registro de importación de M-08 | No |
+| `recursos/muestra-estimulos/` | Muestra inicial de 12 imágenes (02/12/2026), conservada como referencia | No |
 | `tools/estimulos/` | Búsqueda e importación de imágenes de Wikimedia Commons, con verificación de licencia (metodología de EnLogopedia) | No |
 | `tools/serve.mjs` | Servidor estático local | No |
 | `netlify.toml` | Configuración de despliegue (`publish = "public"`) | No |
@@ -43,9 +48,10 @@ La web funciona con la nueva estructura en local y en la preview de Netlify. Ant
 | Cambios M-01 a M-05 | Commit `43cd87f`, subido a `origin/integracion-local-remoto` el 02/12/2026. |
 | Resultados de la preview | Commit `a1441b1` (documentación), subido el 02/12/2026. Netlify: «Deploy Preview ready!» y tres comprobaciones neutrales. |
 | M-06 y estudio de estímulos | Commit `5563eb5`, subido el 02/12/2026. |
-| Propuesta M-07/M-08 y muestra | En el árbol de trabajo, sin commit: `docs/propuesta-m07-m08.md`, `docs/banco-estimulos/`, `tools/estimulos/`, `tools/inventario-estimulos.mjs`, `recursos/muestra-estimulos/` y `sharp` 0.35.6 como dependencia de desarrollo. |
+| M-07 y trabajo de M-08 del 02/12/2026 | Commit `54fe943`, subido el 06/12/2026. |
+| M-08 completa | Aprobada el 06/12/2026. Commit independiente de M-08 subido a `origin/integracion-local-remoto`; el hash y la verificación de la preview se registran en el commit de documentación siguiente. |
 | `main` local | Desfasado respecto a `origin/main`. No se usa. |
-| `Pruebas-Integracion` | Rama local de respaldo; su rama remota ya no existe. |
+| `Pruebas-Integracion` | Rama de respaldo de otro equipo; no existe en este. |
 
 ## Entorno local
 
@@ -147,75 +153,54 @@ El detalle está en M-06, en [`docs/modificaciones-accesibles.md`](docs/modifica
 
 No se ha cambiado la lógica clínica, los niveles ni las puntuaciones, y la web publicada no usa todavía ninguna imagen nueva.
 
-## Sesión del 02/12/2026: punto de parada (M-07 y M-08)
+## M-08 · Imágenes en los juegos (cerrada técnicamente el 06/12/2026)
 
-**Aprobado por el responsable del proyecto:** M-07 y M-08 completas, con estas condiciones:
+Se retomó desde el punto de parada del 02/12/2026. El material de `recursos/m08-trabajo/` llegó con el commit `54fe943`, y el registro de EnLogopedia se leyó de su repositorio privado en GitHub, porque la copia local no estaba en este equipo. El detalle está en M-07 y M-08, en [`docs/modificaciones-accesibles.md`](docs/modificaciones-accesibles.md); el procedimiento, en [`docs/banco-estimulos/README.md`](docs/banco-estimulos/README.md).
 
-- reutilizar las fotos de EnLogopedia cuando representen bien el concepto y su licencia sea compatible;
-- completar el resto en Wikimedia Commons con la misma metodología;
-- priorizar las fotografías sobre los emojis y usar ilustraciones cuando sea clínicamente más adecuado;
-- conservar los iconos decorativos;
-- dejar como pendientes, sin validarlos, los conceptos ambiguos;
-- crear una página de revisión visual y una sección pública de créditos;
-- trabajar solo con recursos locales;
-- verificar los nueve juegos tras cada modificación;
-- no cambiar la dificultad, las puntuaciones ni la lógica clínica.
+- **Búsqueda terminada:** se completaron las tandas 3 y 4 y se añadió una tanda 5 con los conceptos sin candidata, incluido «pájaro» en singular, que no se había buscado.
+- **Imágenes:** 69 importadas (25 de EnLogopedia), todas con la licencia comprobada de nuevo en Commons. Están en WebP de 480 px y la autoría se ha revisado; se corrigieron 11 autorías mal recogidas de Commons.
+- **Revisión técnica:**
+  - 60 aptas, que se muestran en los juegos (1.364 KB en total, 23 KB de media);
+  - 9 pendientes, que siguen con el emoji y no se publican: manzana, agua, bata, carta, copa, palo, pata, pila y gasa;
+  - 21 sin imagen: los 16 conceptos pendientes de revisión clínica y 5 sin candidata válida (cana, codo, lata, pelo y velo).
+- **Validación clínica:** ninguna imagen está validada. La decide el equipo de logopedia (CLI-04).
+- **Integración:** en los seis puntos de pintado. La imagen es decorativa (`alt` vacío) dentro del botón, se muestra entera sobre fondo blanco y, si no carga, vuelve el emoji. Los iconos decorativos se mantienen.
+- **Créditos:** `public/creditos.html`, con 52 imágenes de atribución obligatoria y 8 de dominio público o CC0, enlazada desde el pie.
+- **Revisión visual:** `recursos/revision-estimulos/`. Para verla: `node tools/serve.mjs . 5174` y abrir `http://127.0.0.1:5174/recursos/revision-estimulos/`.
+- **Verificación de cierre:**
+  - los nueve juegos funcionan con conexión, sin conexión y con fallo de audio, sin errores, sin peticiones externas y sin imágenes rotas;
+  - las 60 imágenes se cargan sin conexión desde el servidor local;
+  - si fallan todas, vuelve el emoji en cada juego;
+  - no hay saltos de diseño (CLS 0);
+  - las 69 licencias coinciden con Commons;
+  - los créditos tienen las 60 filas con su autoría y licencia;
+  - las 26 estructuras de datos de los juegos (ejercicios, niveles, respuestas y puntuaciones) son idénticas a las de `54fe943`;
+  - las capturas antes y después, a 1280 y 390 px, no muestran regresiones; se corrigió la alineación de las etiquetas en Ling;
+  - `recursos/`, `datos/`, `docs/` y `tools/` no se publican (404).
+- **Corrección de herramientas:** `pick.mjs` fallaba con rutas con espacios y podía vaciar la selección. `commons-lib.mjs` recogía mal la autoría.
 
-**Nada de esta sesión tiene commit.** Antes del commit y del push, el responsable quiere revisar el resultado visual completo. El PR 6 sigue abierto y sin fusionar (LEG-01), y no se ha publicado nada en producción.
+### Punto de partida para M-09
 
-### Hecho
+M-09 es la modernización del diseño visual. Todavía no ha empezado, ni se empieza sin una nueva indicación del responsable.
 
-- **M-07 implementada, sin commit.**
-  - `datos/estimulos.json` es la fuente única: 90 conceptos (84 estímulos y 6 apoyos de Ling), 127 usos y los créditos de los 12 audios. Ningún concepto tiene todavía imagen (`revisionTecnica: sin-imagen`) y todos tienen `validacionClinica: pendiente`.
-  - `tools/estimulos/generar-banco.mjs` valida el banco y genera `public/estimulos-datos.js`, `docs/banco-estimulos/inventario-conceptos.csv` y `docs/licencias/imagenes-estimulos.csv`. Cuando haya imágenes `apta`, también generará `public/creditos.html`. Para solo validar, se usa `--comprobar`.
-  - En `public/script.js`, el adaptador (`stimulusVisual`, `stimulusVisuals` y `stimulusAudio`) sustituye las seis estructuras de etiquetas y emojis y las rutas de audio. `public/index.html` carga `estimulos-datos.js` antes de `script.js`.
-  - Verificación:
-    - las estructuras que ve el navegador son idénticas a las de antes de M-07, incluido el orden de las claves;
-    - los nueve juegos funcionan con conexión, sin conexión y con fallo de audio, sin errores ni peticiones externas;
-    - el reintento recupera el audio.
-- **TEC-08 resuelta** (ver arriba).
-- **M-08, búsqueda en curso:**
-  - De las 104 fotos de EnLogopedia (registro en `EnLogopedia APP/assets/images/registro.json`), unas 24 encajan. El barco no sirve porque es un velero (BE-10). Ya hay 6 importadas en la muestra: perro, taza, mesa, cama, barco y moto.
-  - 21 conceptos tienen candidata elegida en Commons tras revisar las hojas de contactos. Están en `recursos/m08-trabajo/seleccion-m08.json` y todavía **no están importados**: agua, ambulancia, barco (barca pesquera, que resuelve BE-10), bata, boca, búho, carta, casa, copa, costa, cura, masa, mata, pájaros, palo, pasa, pata, pesa, peso, pila y pito.
-  - Candidatas que conviene revisar antes de importarlas:
-    - pata: la foto muestra una malformación de la almohadilla;
-    - palo: la imagen es muy alargada;
-    - carta: el sobre lleva texto en alemán;
-    - bata: salen varias batas;
-    - pila: se ve la marca.
-  - Sin candidata válida en la primera ronda: capa, codo, gasa, aplausos, lata, libro, lluvia, mapa y pelo. En pelo, las candidatas tenían desnudos y se descartaron.
-
-### Detenido a petición del responsable
-
-- La tanda 3 de Commons (`conceptos-b3.json`) quedó a medias: hay candidatas de capa, codo, gasa, aplausos, puerta, rama, rata, serpiente, taco, tapa, timbre y toro en `candidatas-b3.json`, pero no hay hojas de contactos ni revisión.
-- La tanda 4 (`conceptos-b4.json`) no llegó a empezar.
-- No hay ningún proceso en marcha.
-
-### Material de trabajo guardado (`recursos/m08-trabajo/`, no se publica)
-
-- `seleccion-m08.json`: selección provisional con el formato de `commons-importar.mjs`.
-- `conceptos-b1.json` a `conceptos-b4.json`: consultas de cada tanda.
-- `candidatas-b1.json` a `candidatas-b3.json`: metadatos y licencias de las candidatas.
-- `pick.mjs`: añade elecciones a la selección.
-- `juegos.cjs`: batería de los nueve juegos con Playwright (`node recursos/m08-trabajo/juegos.cjs <ruta-proyecto> online|offline|fallo`, con el servidor local en el puerto 5173).
-
-Las hojas de contactos (PNG) se quedaron en la carpeta temporal. Se regeneran con `commons-buscar.mjs`, que reanuda desde `candidates.json`.
-
-### Cómo retomar
-
-1. **Terminar la tanda 3.** Copiar `candidatas-b3.json` como `candidates.json` en una carpeta de trabajo y ejecutar `node tools/estimulos/commons-buscar.mjs recursos/m08-trabajo/conceptos-b3.json <carpeta>`. Después, revisar las hojas y lanzar la tanda 4.
-2. **Añadir las fotos de EnLogopedia** a la selección, con `procedencia: "enlogopedia"` y el `title` de su registro. Encajan: gato, pato, pez, llama, foca, fresa, manzana (cesta: revisar), pera, pan, luna, flor, llave (llavero), reloj, pelota, coche, bota, plato, ratón y avión, además de las 6 de la muestra. Motocicleta puede usar la misma foto que moto: BE-03 es una decisión sobre la palabra, no sobre la imagen.
-3. **Importar** a `public/images/estimulos/<categoria>/<id>.webp` con `commons-importar.mjs`, que vuelve a comprobar la licencia. Después, rellenar `imagen` y los créditos en `datos/estimulos.json`, con `revisionTecnica: apta` solo si la imagen representa bien el concepto.
-4. **Dejar sin imagen y pendientes de revisión clínica:** bala, presa, saco, cloro, cata, plaga, coro, cota, paga, pisa, prisa, basta, pena y foto (BE-07, 08, 09, 11, 12 y 13), además de silencio y «¡qué rico!» si no hay una ilustración adecuada. Nunca se marca `validada` de forma automática.
-5. **Integrar en los seis puntos de pintado** (Identificación, Comprensión, Pares mínimos, Memoria auditiva con su chip, Ling y Memory):
-   - `<img class="stimulus-image" alt="">` dentro del `span` decorativo actual;
-   - si la imagen no carga, vuelve el emoji;
-   - CSS mínimo `.stimulus-image`;
-   - el dorso 🔊 de las cartas y los iconos del menú se mantienen.
-6. **Generar** `public/creditos.html` y añadir un enlace en el pie. **Crear la página de revisión visual** de todos los estímulos, con su origen, su estado y su licencia.
-7. **Verificar los nueve juegos** (online, offline y fallo; sin imágenes rotas ni peticiones externas).
-8. **Actualizar la documentación v2.0:** modificaciones, seguimiento, propuesta M-07/M-08, `docs/banco-estimulos/README.md` y la nota de que `tools/inventario-estimulos.mjs` queda sustituido por el banco.
-9. **Enseñar el resultado visual** al responsable antes de cualquier commit o push.
+- **Alcance:**
+  - tarjetas de los juegos, tipografía, jerarquía visual, botones, espacios y presentación de las fotografías;
+  - navegación, feedback y microinteracciones;
+  - escritorio, tableta y móvil.
+- **Referencias:** motionsites.ai, cta.gallery, fontshare.com, footer.design, studio.motionsites.ai y 60fps.design.
+- **Condiciones:**
+  - HTML, CSS y JavaScript nativos, sin frameworks;
+  - WCAG 2.2 AA: foco visible, teclado, contraste y `prefers-reduced-motion`;
+  - sin animaciones que distraigan durante los ejercicios auditivos;
+  - sin cambios en la lógica, los niveles ni las puntuaciones.
+- **Base técnica:**
+  - Los estilos están en `public/styles.css`, con sus variables en `:root`.
+  - Las imágenes de los estímulos usan `.stimulus-image` y la variable `--stimulus-size` en cada contenedor (`.target-symbol`, `.minimal-pair-symbol`, `.auditory-memory-symbol`, `.ling-symbol` y `.memory-card-symbol`).
+  - El pintado está en las 7 funciones de `public/script.js` que llaman a `stimulusMedia`.
+- **Verificación:**
+  - la batería `recursos/m08-trabajo/juegos.cjs` en sus tres modos, después de cada cambio;
+  - capturas comparativas antes y después, a 1280 y 390 px.
+- **Pendiente heredado:** las 9 imágenes en espera y los 21 conceptos sin imagen siguen con emoji (CLI-04). El diseño debe funcionar con emoji y con imagen en un mismo ejercicio.
 
 ## Pendientes
 
@@ -230,7 +215,7 @@ El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/segui
 
 - TEC-01: exposición pública de documentación. Resuelta con M-05 y verificada en la preview.
 - TEC-03: Netlify Forms (confirmar receptor y detección en el panel, y envío de prueba con aprobación).
-- TEC-04: imágenes WebP o AVIF.
+- TEC-04: imágenes WebP o AVIF. Hecho para los estímulos (M-08); falta el logotipo y la portada.
 - TEC-05: resuelta; las imágenes no usadas se conservan en `recursos/` y el registro de licencias en `docs/licencias/`.
 - TEC-06: resuelta con M-06 (sustitución de los sonidos sin conexión).
 - TEC-07: voces sintéticas sin conexión; pendiente de comprobar en dispositivos reales.
@@ -246,11 +231,11 @@ El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/segui
 - CLI-01: apoyos visuales configurables en Detección.
 - CLI-02: grabaciones de voz real para Ling.
 - CLI-03: validación de textos e iconos con personas usuarias.
-- CLI-04: revisión clínica del banco de estímulos (BE-01 a BE-14), elección entre emoji, fotografía o pictograma, y validación de las 12 imágenes de la muestra.
+- CLI-04: revisión clínica del banco de estímulos (BE-01 a BE-14) y validación de las 60 imágenes de los juegos y de las 9 pendientes, con la página `recursos/revision-estimulos/`.
 
 ## Decisiones pendientes
 
-1. Revisar el resultado visual de M-07 y M-08 cuando esté completo, y aprobar su commit y push a `integracion-local-remoto`.
+1. Indicar cuándo empieza M-09 (diseño visual).
 2. Fusión del PR 6: bloqueada por LEG-01.
 3. Aprobar el envío de prueba del formulario (TEC-03).
 4. Decisiones clínicas CLI-01, CLI-02 y CLI-04 con el equipo de logopedia.

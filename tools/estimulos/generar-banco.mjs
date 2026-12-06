@@ -58,8 +58,13 @@ for (const [id, c] of Object.entries(bank.conceptos)) {
   if (!ESTADOS_CLI.includes(c.validacionClinica?.estado)) errors.push(`${id}: validación clínica no válida`);
   if (c.revisionTecnica?.estado === "apta" && !c.imagen) errors.push(`${id}: marcado como apto sin imagen`);
   if (c.imagen) {
-    const file = path.join(ROOT, "public", c.imagen.src);
-    if (!(await exists(file))) errors.push(`${id}: no existe public/${c.imagen.src}`);
+    // Solo se publican las imágenes aptas; las pendientes esperan en recursos/ (TEC-05).
+    const publicFile = path.join(ROOT, "public", c.imagen.src);
+    const pendingFile = path.join(ROOT, c.imagen.src.replace(/^images\/estimulos\//, "recursos/estimulos-pendientes/"));
+    const isApt = c.revisionTecnica?.estado === "apta";
+    const file = isApt ? publicFile : pendingFile;
+    if (!(await exists(file))) errors.push(`${id}: no existe ${path.relative(ROOT, file).replace(/\\/g, "/")}`);
+    if (!isApt && (await exists(publicFile))) errors.push(`${id}: imagen no apta publicada en public/${c.imagen.src}`);
     if (!c.imagen.ancho || !c.imagen.alto) errors.push(`${id}: imagen sin dimensiones`);
     const credit = bank.creditos[c.imagen.credito];
     if (!credit) errors.push(`${id}: imagen sin crédito registrado (${c.imagen.credito})`);

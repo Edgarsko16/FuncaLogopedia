@@ -11,16 +11,34 @@ window.FUNCAUDIO_ESTIMULOS = {
   "ambulancia": {
    "etiqueta": "Ambulancia",
    "emoji": "🚑",
+   "imagen": {
+    "src": "images/estimulos/transporte/ambulancia.webp",
+    "ancho": 480,
+    "alto": 344,
+    "tipo": "foto"
+   },
    "audio": "sounds/ambulance.wav"
   },
   "aplausos": {
    "etiqueta": "Aplausos",
    "emoji": "👏",
+   "imagen": {
+    "src": "images/estimulos/acciones/aplausos.webp",
+    "ancho": 480,
+    "alto": 480,
+    "tipo": "ilustracion"
+   },
    "audio": "sounds/applause.wav"
   },
   "avion": {
    "etiqueta": "Avión",
-   "emoji": "✈️"
+   "emoji": "✈️",
+   "imagen": {
+    "src": "images/estimulos/ling/avion.webp",
+    "ancho": 480,
+    "alto": 306,
+    "tipo": "foto"
+   }
   },
   "bala": {
    "etiqueta": "Bala",
@@ -28,7 +46,13 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "barco": {
    "etiqueta": "Barco",
-   "emoji": "⛵"
+   "emoji": "⛵",
+   "imagen": {
+    "src": "images/estimulos/transporte/barco.webp",
+    "ancho": 480,
+    "alto": 378,
+    "tipo": "foto"
+   }
   },
   "basta": {
    "etiqueta": "Basta",
@@ -40,23 +64,53 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "beso": {
    "etiqueta": "Beso",
-   "emoji": "💋"
+   "emoji": "💋",
+   "imagen": {
+    "src": "images/estimulos/cuerpo/beso.webp",
+    "ancho": 480,
+    "alto": 480,
+    "tipo": "ilustracion"
+   }
   },
   "boca": {
    "etiqueta": "Boca",
-   "emoji": "👄"
+   "emoji": "👄",
+   "imagen": {
+    "src": "images/estimulos/cuerpo/boca.webp",
+    "ancho": 480,
+    "alto": 320,
+    "tipo": "foto"
+   }
   },
   "bota": {
    "etiqueta": "Bota",
-   "emoji": "👢"
+   "emoji": "👢",
+   "imagen": {
+    "src": "images/estimulos/ropa/bota.webp",
+    "ancho": 480,
+    "alto": 409,
+    "tipo": "foto"
+   }
   },
   "buho": {
    "etiqueta": "Búho",
-   "emoji": "🦉"
+   "emoji": "🦉",
+   "imagen": {
+    "src": "images/estimulos/ling/buho.webp",
+    "ancho": 445,
+    "alto": 480,
+    "tipo": "foto"
+   }
   },
   "cama": {
    "etiqueta": "Cama",
-   "emoji": "🛌"
+   "emoji": "🛌",
+   "imagen": {
+    "src": "images/estimulos/casa/cama.webp",
+    "ancho": 480,
+    "alto": 320,
+    "tipo": "foto"
+   }
   },
   "cana": {
    "etiqueta": "Cana",
@@ -64,7 +118,13 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "capa": {
    "etiqueta": "Capa",
-   "emoji": "🦸"
+   "emoji": "🦸",
+   "imagen": {
+    "src": "images/estimulos/ropa/capa.webp",
+    "ancho": 342,
+    "alto": 480,
+    "tipo": "foto"
+   }
   },
   "carta": {
    "etiqueta": "Carta",
@@ -72,7 +132,13 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "casa": {
    "etiqueta": "Casa",
-   "emoji": "🏠"
+   "emoji": "🏠",
+   "imagen": {
+    "src": "images/estimulos/casa/casa.webp",
+    "ancho": 480,
+    "alto": 319,
+    "tipo": "foto"
+   }
   },
   "cata": {
    "etiqueta": "Cata",
@@ -85,6 +151,12 @@ window.FUNCAUDIO_ESTIMULOS = {
   "coche": {
    "etiqueta": "Coche",
    "emoji": "🚗",
+   "imagen": {
+    "src": "images/estimulos/transporte/coche.webp",
+    "ancho": 480,
+    "alto": 236,
+    "tipo": "foto"
+   },
    "audio": "sounds/car-horn.mp3"
   },
   "codo": {
@@ -101,7 +173,13 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "costa": {
    "etiqueta": "Costa",
-   "emoji": "🏖️"
+   "emoji": "🏖️",
+   "imagen": {
+    "src": "images/estimulos/naturaleza/costa.webp",
+    "ancho": 480,
+    "alto": 319,
+    "tipo": "foto"
+   }
   },
   "cota": {
    "etiqueta": "Cota",
@@ -109,23 +187,53 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "cuna": {
    "etiqueta": "Cuna",
-   "emoji": "🛏️"
+   "emoji": "🛏️",
+   "imagen": {
+    "src": "images/estimulos/casa/cuna.webp",
+    "ancho": 480,
+    "alto": 360,
+    "tipo": "foto"
+   }
   },
   "cura": {
    "etiqueta": "Cura",
-   "emoji": "🩹"
+   "emoji": "🩹",
+   "imagen": {
+    "src": "images/estimulos/objetos/cura.webp",
+    "ancho": 360,
+    "alto": 480,
+    "tipo": "foto"
+   }
   },
   "fila": {
    "etiqueta": "Fila",
-   "emoji": "🚶‍♀️🚶"
+   "emoji": "🚶‍♀️🚶",
+   "imagen": {
+    "src": "images/estimulos/acciones/fila.webp",
+    "ancho": 339,
+    "alto": 480,
+    "tipo": "ilustracion"
+   }
   },
   "flor": {
    "etiqueta": "Flor",
-   "emoji": "🌸"
+   "emoji": "🌸",
+   "imagen": {
+    "src": "images/estimulos/naturaleza/flor.webp",
+    "ancho": 480,
+    "alto": 437,
+    "tipo": "foto"
+   }
   },
   "foca": {
    "etiqueta": "Foca",
-   "emoji": "🦭"
+   "emoji": "🦭",
+   "imagen": {
+    "src": "images/estimulos/animales/foca.webp",
+    "ancho": 480,
+    "alto": 320,
+    "tipo": "foto"
+   }
   },
   "foto": {
    "etiqueta": "Foto",
@@ -133,7 +241,13 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "fresa": {
    "etiqueta": "Fresa",
-   "emoji": "🍓"
+   "emoji": "🍓",
+   "imagen": {
+    "src": "images/estimulos/alimentos/fresa.webp",
+    "ancho": 480,
+    "alto": 321,
+    "tipo": "foto"
+   }
   },
   "gasa": {
    "etiqueta": "Gasa",
@@ -141,7 +255,13 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "gato": {
    "etiqueta": "Gato",
-   "emoji": "🐈"
+   "emoji": "🐈",
+   "imagen": {
+    "src": "images/estimulos/animales/gato.webp",
+    "ancho": 480,
+    "alto": 320,
+    "tipo": "foto"
+   }
   },
   "lata": {
    "etiqueta": "Lata",
@@ -149,24 +269,54 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "libro": {
    "etiqueta": "Libro",
-   "emoji": "📘"
+   "emoji": "📘",
+   "imagen": {
+    "src": "images/estimulos/casa/libro.webp",
+    "ancho": 320,
+    "alto": 480,
+    "tipo": "foto"
+   }
   },
   "llama": {
    "etiqueta": "Llama",
-   "emoji": "🦙"
+   "emoji": "🦙",
+   "imagen": {
+    "src": "images/estimulos/animales/llama.webp",
+    "ancho": 480,
+    "alto": 319,
+    "tipo": "foto"
+   }
   },
   "llave": {
    "etiqueta": "Llave",
-   "emoji": "🔑"
+   "emoji": "🔑",
+   "imagen": {
+    "src": "images/estimulos/casa/llave.webp",
+    "ancho": 480,
+    "alto": 393,
+    "tipo": "foto"
+   }
   },
   "lluvia": {
    "etiqueta": "Lluvia",
    "emoji": "🌧️",
+   "imagen": {
+    "src": "images/estimulos/naturaleza/lluvia.webp",
+    "ancho": 480,
+    "alto": 343,
+    "tipo": "foto"
+   },
    "audio": "sounds/rain.wav"
   },
   "luna": {
    "etiqueta": "Luna",
-   "emoji": "🌙"
+   "emoji": "🌙",
+   "imagen": {
+    "src": "images/estimulos/naturaleza/luna.webp",
+    "ancho": 480,
+    "alto": 384,
+    "tipo": "foto"
+   }
   },
   "manzana": {
    "etiqueta": "Manzana",
@@ -174,27 +324,63 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "mapa": {
    "etiqueta": "Mapa",
-   "emoji": "🗺️"
+   "emoji": "🗺️",
+   "imagen": {
+    "src": "images/estimulos/objetos/mapa.webp",
+    "ancho": 480,
+    "alto": 333,
+    "tipo": "foto"
+   }
   },
   "masa": {
    "etiqueta": "Masa",
-   "emoji": "🍞"
+   "emoji": "🍞",
+   "imagen": {
+    "src": "images/estimulos/alimentos/masa.webp",
+    "ancho": 360,
+    "alto": 480,
+    "tipo": "foto"
+   }
   },
   "mata": {
    "etiqueta": "Mata",
-   "emoji": "🌱"
+   "emoji": "🌱",
+   "imagen": {
+    "src": "images/estimulos/naturaleza/mata.webp",
+    "ancho": 480,
+    "alto": 360,
+    "tipo": "foto"
+   }
   },
   "mesa": {
    "etiqueta": "Mesa",
-   "emoji": "🍽️"
+   "emoji": "🍽️",
+   "imagen": {
+    "src": "images/estimulos/casa/mesa.webp",
+    "ancho": 360,
+    "alto": 480,
+    "tipo": "foto"
+   }
   },
   "moto": {
    "etiqueta": "Moto",
-   "emoji": "🏍️"
+   "emoji": "🏍️",
+   "imagen": {
+    "src": "images/estimulos/transporte/moto.webp",
+    "ancho": 480,
+    "alto": 343,
+    "tipo": "foto"
+   }
   },
   "motocicleta": {
    "etiqueta": "Motocicleta",
    "emoji": "🏍️",
+   "imagen": {
+    "src": "images/estimulos/transporte/motocicleta.webp",
+    "ancho": 480,
+    "alto": 343,
+    "tipo": "foto"
+   },
    "audio": "sounds/motorcycle.wav"
   },
   "paga": {
@@ -203,16 +389,34 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "pajaro": {
    "etiqueta": "Pájaro",
-   "emoji": "🐦"
+   "emoji": "🐦",
+   "imagen": {
+    "src": "images/estimulos/animales/pajaro.webp",
+    "ancho": 480,
+    "alto": 320,
+    "tipo": "foto"
+   }
   },
   "pajaros": {
    "etiqueta": "Pájaros",
    "emoji": "🐦",
+   "imagen": {
+    "src": "images/estimulos/animales/pajaros.webp",
+    "ancho": 480,
+    "alto": 398,
+    "tipo": "foto"
+   },
    "audio": "sounds/birds.wav"
   },
   "pala": {
    "etiqueta": "Pala",
-   "emoji": "⛏️"
+   "emoji": "⛏️",
+   "imagen": {
+    "src": "images/estimulos/objetos/pala.webp",
+    "ancho": 406,
+    "alto": 480,
+    "tipo": "foto"
+   }
   },
   "palo": {
    "etiqueta": "Palo",
@@ -220,11 +424,23 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "pan": {
    "etiqueta": "Pan",
-   "emoji": "🍞"
+   "emoji": "🍞",
+   "imagen": {
+    "src": "images/estimulos/alimentos/pan.webp",
+    "ancho": 480,
+    "alto": 223,
+    "tipo": "foto"
+   }
   },
   "pasa": {
    "etiqueta": "Pasa",
-   "emoji": "🍇"
+   "emoji": "🍇",
+   "imagen": {
+    "src": "images/estimulos/alimentos/pasa.webp",
+    "ancho": 480,
+    "alto": 369,
+    "tipo": "foto"
+   }
   },
   "pata": {
    "etiqueta": "Pata",
@@ -232,7 +448,13 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "pato": {
    "etiqueta": "Pato",
-   "emoji": "🦆"
+   "emoji": "🦆",
+   "imagen": {
+    "src": "images/estimulos/animales/pato.webp",
+    "ancho": 480,
+    "alto": 322,
+    "tipo": "foto"
+   }
   },
   "pelo": {
    "etiqueta": "Pelo",
@@ -240,7 +462,13 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "pelota": {
    "etiqueta": "Pelota",
-   "emoji": "⚽"
+   "emoji": "⚽",
+   "imagen": {
+    "src": "images/estimulos/objetos/pelota.webp",
+    "ancho": 224,
+    "alto": 480,
+    "tipo": "foto"
+   }
   },
   "pena": {
    "etiqueta": "Pena",
@@ -248,24 +476,54 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "pera": {
    "etiqueta": "Pera",
-   "emoji": "🍐"
+   "emoji": "🍐",
+   "imagen": {
+    "src": "images/estimulos/alimentos/pera.webp",
+    "ancho": 480,
+    "alto": 426,
+    "tipo": "foto"
+   }
   },
   "perro": {
    "etiqueta": "Perro",
    "emoji": "🐕",
+   "imagen": {
+    "src": "images/estimulos/animales/perro.webp",
+    "ancho": 480,
+    "alto": 320,
+    "tipo": "foto"
+   },
    "audio": "sounds/dog-bark.mp3"
   },
   "pesa": {
    "etiqueta": "Pesa",
-   "emoji": "🏋️"
+   "emoji": "🏋️",
+   "imagen": {
+    "src": "images/estimulos/objetos/pesa.webp",
+    "ancho": 480,
+    "alto": 351,
+    "tipo": "foto"
+   }
   },
   "peso": {
    "etiqueta": "Peso",
-   "emoji": "⚖️"
+   "emoji": "⚖️",
+   "imagen": {
+    "src": "images/estimulos/objetos/peso.webp",
+    "ancho": 320,
+    "alto": 480,
+    "tipo": "foto"
+   }
   },
   "pez": {
    "etiqueta": "Pez",
-   "emoji": "🐟"
+   "emoji": "🐟",
+   "imagen": {
+    "src": "images/estimulos/animales/pez.webp",
+    "ancho": 480,
+    "alto": 283,
+    "tipo": "foto"
+   }
   },
   "pila": {
    "etiqueta": "Pila",
@@ -273,7 +531,13 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "pino": {
    "etiqueta": "Pino",
-   "emoji": "🌲"
+   "emoji": "🌲",
+   "imagen": {
+    "src": "images/estimulos/naturaleza/pino.webp",
+    "ancho": 480,
+    "alto": 321,
+    "tipo": "foto"
+   }
   },
   "pisa": {
    "etiqueta": "Pisa",
@@ -281,7 +545,13 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "pito": {
    "etiqueta": "Pito",
-   "emoji": "📯"
+   "emoji": "📯",
+   "imagen": {
+    "src": "images/estimulos/objetos/pito.webp",
+    "ancho": 480,
+    "alto": 367,
+    "tipo": "foto"
+   }
   },
   "plaga": {
    "etiqueta": "Plaga",
@@ -289,7 +559,13 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "plato": {
    "etiqueta": "Plato",
-   "emoji": "🍽️"
+   "emoji": "🍽️",
+   "imagen": {
+    "src": "images/estimulos/alimentos/plato.webp",
+    "ancho": 476,
+    "alto": 480,
+    "tipo": "foto"
+   }
   },
   "presa": {
    "etiqueta": "Presa",
@@ -302,6 +578,12 @@ window.FUNCAUDIO_ESTIMULOS = {
   "puerta": {
    "etiqueta": "Puerta",
    "emoji": "🚪",
+   "imagen": {
+    "src": "images/estimulos/casa/puerta.webp",
+    "ancho": 343,
+    "alto": 480,
+    "tipo": "foto"
+   },
    "audio": "sounds/door.wav"
   },
   "que-rico": {
@@ -310,19 +592,43 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "rama": {
    "etiqueta": "Rama",
-   "emoji": "🌿"
+   "emoji": "🌿",
+   "imagen": {
+    "src": "images/estimulos/naturaleza/rama.webp",
+    "ancho": 480,
+    "alto": 336,
+    "tipo": "foto"
+   }
   },
   "rata": {
    "etiqueta": "Rata",
-   "emoji": "🐀"
+   "emoji": "🐀",
+   "imagen": {
+    "src": "images/estimulos/animales/rata.webp",
+    "ancho": 480,
+    "alto": 320,
+    "tipo": "foto"
+   }
   },
   "raton": {
    "etiqueta": "Ratón",
-   "emoji": "🐭"
+   "emoji": "🐭",
+   "imagen": {
+    "src": "images/estimulos/ling/raton.webp",
+    "ancho": 480,
+    "alto": 254,
+    "tipo": "foto"
+   }
   },
   "reloj": {
    "etiqueta": "Reloj",
    "emoji": "🕒",
+   "imagen": {
+    "src": "images/estimulos/casa/reloj.webp",
+    "ancho": 480,
+    "alto": 427,
+    "tipo": "foto"
+   },
    "audio": "sounds/clock.wav"
   },
   "saco": {
@@ -331,7 +637,13 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "serpiente": {
    "etiqueta": "Serpiente",
-   "emoji": "🐍"
+   "emoji": "🐍",
+   "imagen": {
+    "src": "images/estimulos/ling/serpiente.webp",
+    "ancho": 480,
+    "alto": 360,
+    "tipo": "foto"
+   }
   },
   "silencio": {
    "etiqueta": "Silencio",
@@ -339,33 +651,75 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "sopa": {
    "etiqueta": "Sopa",
-   "emoji": "🍲"
+   "emoji": "🍲",
+   "imagen": {
+    "src": "images/estimulos/alimentos/sopa.webp",
+    "ancho": 480,
+    "alto": 348,
+    "tipo": "foto"
+   }
   },
   "taco": {
    "etiqueta": "Taco",
-   "emoji": "🌮"
+   "emoji": "🌮",
+   "imagen": {
+    "src": "images/estimulos/alimentos/taco.webp",
+    "ancho": 480,
+    "alto": 360,
+    "tipo": "foto"
+   }
   },
   "tapa": {
    "etiqueta": "Tapa",
-   "emoji": "🫙"
+   "emoji": "🫙",
+   "imagen": {
+    "src": "images/estimulos/casa/tapa.webp",
+    "ancho": 480,
+    "alto": 480,
+    "tipo": "foto"
+   }
   },
   "taza": {
    "etiqueta": "Taza",
-   "emoji": "☕"
+   "emoji": "☕",
+   "imagen": {
+    "src": "images/estimulos/alimentos/taza.webp",
+    "ancho": 480,
+    "alto": 339,
+    "tipo": "foto"
+   }
   },
   "telefono": {
    "etiqueta": "Teléfono",
    "emoji": "☎️",
+   "imagen": {
+    "src": "images/estimulos/casa/telefono.webp",
+    "ancho": 298,
+    "alto": 480,
+    "tipo": "foto"
+   },
    "audio": "sounds/telephone-ring.mp3"
   },
   "timbre": {
    "etiqueta": "Timbre",
    "emoji": "🔔",
+   "imagen": {
+    "src": "images/estimulos/casa/timbre.webp",
+    "ancho": 480,
+    "alto": 419,
+    "tipo": "foto"
+   },
    "audio": "sounds/doorbell.mp3"
   },
   "toro": {
    "etiqueta": "Toro",
-   "emoji": "🐂"
+   "emoji": "🐂",
+   "imagen": {
+    "src": "images/estimulos/animales/toro.webp",
+    "ancho": 480,
+    "alto": 320,
+    "tipo": "foto"
+   }
   },
   "velo": {
    "etiqueta": "Velo",
@@ -373,7 +727,13 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "vino": {
    "etiqueta": "Vino",
-   "emoji": "🍷"
+   "emoji": "🍷",
+   "imagen": {
+    "src": "images/estimulos/alimentos/vino.webp",
+    "ancho": 320,
+    "alto": 480,
+    "tipo": "foto"
+   }
   }
  },
  "usos": {

@@ -187,5 +187,158 @@
   "procedencia": "busqueda-commons",
   "title": "File:Ca 1930s British Acme whistle by J Hudson and Co.jpg",
   "observaciones": "Silbato metálico."
+ },
+ {
+  "id": "capa",
+  "etiqueta": "Capa",
+  "categoria": "ropa",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Cape MET 1982.135.2 F.jpg",
+  "observaciones": "Capa roja larga sobre maniquí, pieza de museo (CC0)."
+ },
+ {
+  "id": "puerta",
+  "etiqueta": "Puerta",
+  "categoria": "casa",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Wooden door in Yazd.jpg",
+  "observaciones": "Puerta de madera de dos hojas en un muro liso."
+ },
+ {
+  "id": "rama",
+  "etiqueta": "Rama",
+  "categoria": "naturaleza",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Air Olive 1.JPG",
+  "observaciones": "Rama de olivo con hojas y aceitunas sobre cielo azul."
+ },
+ {
+  "id": "rata",
+  "etiqueta": "Rata",
+  "categoria": "animales",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Brown rat (Rattus norvegicus) Drenthe 2.jpg",
+  "observaciones": "Rata parda junto al agua, cuerpo entero."
+ },
+ {
+  "id": "serpiente",
+  "etiqueta": "Serpiente",
+  "categoria": "ling",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Natrix natrix (Karl L).jpg",
+  "observaciones": "Culebra enroscada en la hierba (apoyo de Ling)."
+ },
+ {
+  "id": "taco",
+  "etiqueta": "Taco",
+  "categoria": "alimentos",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Taco de carne (lomo) con queso en barra, tomate en cubitos y salsa picante.jpg",
+  "observaciones": "Tacos de carne con tomate en un plato."
+ },
+ {
+  "id": "toro",
+  "etiqueta": "Toro",
+  "categoria": "animales",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Sungai-Sungai Sabah Bull-01.jpg",
+  "observaciones": "Toro marrón de perfil, cuerpo entero."
+ },
+ {
+  "id": "vino",
+  "etiqueta": "Vino",
+  "categoria": "alimentos",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:St. Magdalener Classico Bottle Glass Wine Tasting Maretsch.jpg",
+  "observaciones": "Botella de vino tinto con una copa; etiqueta pequeña."
+ },
+ {
+  "id": "beso",
+  "etiqueta": "Beso",
+  "categoria": "cuerpo",
+  "tipo": "ilustracion",
+  "procedencia": "busqueda-commons",
+  "title": "File:PEO-couple kiss-5.svg",
+  "observaciones": "Ilustración tipo emoji de dos caras besándose."
+ },
+ {
+  "id": "lluvia",
+  "etiqueta": "Lluvia",
+  "categoria": "naturaleza",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Moody Raindrops In Dark Blue Puddle (2387754376).jpg",
+  "observaciones": "Gotas de lluvia sobre un charco."
+ },
+ {
+  "id": "mapa",
+  "etiqueta": "Mapa",
+  "categoria": "objetos",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:1877 Vuillemin Folding Pocket Map of Paris, France - Geographicus - Paris-vuillemin-1877.jpg",
+  "observaciones": "Plano de ciudad en color, desplegado (dominio público)."
+ },
+ {
+  "id": "pajaro",
+  "etiqueta": "Pájaro",
+  "categoria": "animales",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:House Sparrow (Passer domesticus), Wildwood by the Lake, Morpeth, Ontario, 2025-07-06.jpg",
+  "observaciones": "Gorrión posado, un solo pájaro (BE-04)."
+ },
+ {
+  "id": "gasa",
+  "etiqueta": "Gasa",
+  "categoria": "objetos",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Alginat Wundauflage gezupft.jpg",
+  "observaciones": "Gasa blanca sobre fondo claro."
+ },
+ {
+  "id": "aplausos",
+  "etiqueta": "Aplausos",
+  "categoria": "acciones",
+  "tipo": "ilustracion",
+  "procedencia": "busqueda-commons",
+  "title": "File:Twemoji12 1f44f-1f3fd.svg",
+  "observaciones": "Ilustración de manos aplaudiendo."
+ },
+ {
+  "id": "tapa",
+  "etiqueta": "Tapa",
+  "categoria": "casa",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Glass lid.JPG",
+  "observaciones": "Tapa de cristal de una cazuela."
+ },
+ {
+  "id": "timbre",
+  "etiqueta": "Timbre",
+  "categoria": "casa",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Doorbell misplaced (2574417351).jpg",
+  "observaciones": "Pulsador de timbre de latón en la pared."
+ },
+ {
+  "id": "libro",
+  "etiqueta": "Libro",
+  "categoria": "casa",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Du Seuil binding 02.jpg",
+  "observaciones": "Libro antiguo cerrado sobre fondo blanco."
  }
 ]

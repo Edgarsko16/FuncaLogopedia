@@ -23,7 +23,27 @@ export async function readJson(file, fallback) {
     throw error;
   }
 }
-export const strip = (html = "") => String(html).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+const decode = (text) => text.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (match, entity) => {
+  if (entity[0] === "#") {
+    const hex = entity[1].toLowerCase() === "x";
+    return String.fromCodePoint(hex ? parseInt(entity.slice(2), 16) : Number(entity.slice(1)));
+  }
+  return ENTITIES[entity.toLowerCase()] ?? match;
+});
+export const strip = (html = "") => decode(String(html).replace(/<[^>]*>/g, "")).replace(/\s+/g, " ").trim();
+
+/**
+ * Autoría utilizable para la atribución. Commons a veces deja en «Artist» un enlace,
+ * «Own work» o nada; en ese caso se usa el campo «Attribution» de la licencia y, si
+ * tampoco existe, la persona que subió el archivo. Conviene revisarla siempre a mano.
+ */
+export function authorFrom(meta, uploader) {
+  const artist = strip(meta.Artist?.value);
+  const unusable = !artist || /^own work\.?$/i.test(artist) || /^https?:\/\//i.test(artist);
+  if (!unusable) return artist;
+  return strip(meta.Attribution?.value) || (uploader ? `${uploader} (Wikimedia Commons)` : "") || strip(meta.Credit?.value) || "Autor no indicado";
+}
 
 export async function apiGet(params) {
   const url = `${API}?${new URLSearchParams({ format: "json", formatversion: "2", ...params })}`;
@@ -49,7 +69,7 @@ export async function fetchBuffer(url) {
 
 /** Metadatos y licencia vigentes de un archivo de Commons. */
 export async function fileInfo(title, width = 800) {
-  const data = await apiGet({ action: "query", titles: title, prop: "imageinfo", iiprop: "url|size|mime|extmetadata", iiurlwidth: String(width) });
+  const data = await apiGet({ action: "query", titles: title, prop: "imageinfo", iiprop: "url|size|mime|user|extmetadata", iiurlwidth: String(width) });
   const ii = data?.query?.pages?.[0]?.imageinfo?.[0];
   if (!ii) throw new Error(`No existe en Commons: ${title}`);
   const m = ii.extmetadata ?? {};
@@ -64,7 +84,7 @@ export async function fileInfo(title, width = 800) {
     license,
     licenseShortName: strip(m.LicenseShortName?.value) || license,
     licenseUrl,
-    artist: strip(m.Artist?.value) || strip(m.Credit?.value) || "Autor no indicado",
+    artist: authorFrom(m, ii.user),
     restrictions: strip(m.Restrictions?.value),
     allowed: ALLOWED_LICENSES.some((re) => re.test(license))
   };

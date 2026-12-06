@@ -1,7 +1,7 @@
 # Registro de modificaciones
 
 Proyecto: FUNCAUDIO (Servicio de Logopedia de Funcasor)
-Actualizado: 02/12/2026
+Actualizado: 06/12/2026
 
 Cada modificación se identifica como `M-XX`, con numeración correlativa que no se reutiliza. Se enlaza con las incidencias `FUN-A11Y-XX` y con las tareas `TEC`, `LEG` y `CLI` de [`seguimiento-wcag22.md`](seguimiento-wcag22.md).
 
@@ -23,8 +23,8 @@ Criterios de trabajo:
 | M-04 | Documentación | Archivar la documentación anterior y crear el seguimiento | — | `docs/historico/`, `ESTADO.md`, `docs/*.md` | Aplicada (`43cd87f`) |
 | M-05 | Despliegue | Publicar solo `public/` con `netlify.toml` | TEC-01, TEC-02, TEC-05 | Ver M-05 | Aplicada (`43cd87f`) |
 | M-06 | Funcionamiento | Independencia de conexión para los audios | TEC-06 (H-05) | `public/script.js` | Aplicada (`5563eb5`) |
-| M-07 | Contenido | Banco común de estímulos en JSON | CLI-04, EV-05 | Ver la propuesta | Propuesta |
-| M-08 | Contenido | Fotografías e ilustraciones en lugar de los emojis terapéuticos | CLI-04, BE-01 a BE-14 | Ver la propuesta | Propuesta, con muestra |
+| M-07 | Contenido | Banco común de estímulos en JSON | CLI-04, EV-05 | Ver M-07 | Aplicada (`54fe943`) |
+| M-08 | Contenido | Fotografías e ilustraciones en lugar de los emojis terapéuticos | CLI-04, TEC-04, BE-01 a BE-14 | Ver M-08 | Aplicada y cerrada técnicamente (06/12/2026); CLI-04 pendiente |
 
 ## M-01 · Mensaje de error del campo «Correo o teléfono»
 
@@ -202,11 +202,98 @@ Además:
 
 - Comprobar en la preview de Netlify. El 02/12/2026 el despliegue del commit `5563eb5` figura como correcto («Deploy Preview ready!»), pero sirve un `script.js` idéntico byte a byte al del commit anterior (`a1441b1`), sin M-06; la comprobación «Pages changed» indica «All files already uploaded». Hay que volver a desplegar («Retry deploy» en Netlify, o un nuevo push aprobado) y repetir la verificación (TEC-08).
 - Probar en un dispositivo real en modo avión, con la página ya cargada.
+## M-07 · Banco común de estímulos
+
+- **Tareas:** CLI-04 y EV-05. Propuesta y esquema en [`propuesta-m07-m08.md`](propuesta-m07-m08.md).
+- **Commit:** `54fe943` (subido el 06/12/2026 desde la sesión del 02/12/2026).
+
+**Qué hace.**
+
+- `datos/estimulos.json` es la fuente única de los estímulos: 90 conceptos (84 estímulos y 6 apoyos de Ling), 127 usos en los juegos y los créditos de los 12 audios.
+- `tools/estimulos/generar-banco.mjs` valida el banco y genera `public/estimulos-datos.js`, el inventario (`docs/banco-estimulos/inventario-conceptos.csv`) y el registro de licencias (`docs/licencias/imagenes-estimulos.csv`). Con `--comprobar`, solo valida.
+- En `public/script.js`, un adaptador (`stimulusVisual`, `stimulusVisuals` y `stimulusAudio`) sustituye las seis estructuras de etiquetas, emojis y rutas de audio. Los ejercicios, niveles, opciones, respuestas y puntuaciones siguen en `script.js`.
+- Sustituye a `tools/inventario-estimulos.mjs`, que se conserva solo como referencia del inventario inicial.
+
+**Verificación (02/12/2026, consolidada el 06/12/2026).** Las estructuras que ve el navegador son idénticas a las anteriores, incluido el orden de las claves. Antes de empezar M-08 se repitió la batería de los nueve juegos con conexión, sin conexión y con fallo de audio: sin errores ni peticiones externas, y el reintento recupera el audio.
+
+## M-08 · Fotografías e ilustraciones de los estímulos
+
+- **Tareas:** CLI-04, TEC-04 (imágenes WebP) y hallazgos BE-01 a BE-14.
+- **Afecta a:** Identificación, Comprensión, Pares mínimos, Memoria auditiva (opciones y selección), Sonidos de Ling y Memory.
+- **Archivos:** `public/script.js`, `public/styles.css`, `public/index.html` (enlace a los créditos), `public/creditos.html` (generado), `public/estimulos-datos.js` (generado), `public/images/estimulos/` (60 imágenes), `datos/estimulos.json`, `tools/estimulos/` y `recursos/`.
+
+**Imágenes.**
+
+- **Origen:** 25 fotos reutilizadas de EnLogopedia (su registro se leyó del repositorio privado en GitHub, porque la copia local no está en este equipo) y el resto, búsquedas en Wikimedia Commons por tandas, con revisión humana de cada hoja de contactos. Las tandas 3 y 4 se terminaron y se añadió una tanda 5 con los conceptos sin candidata, incluido «pájaro» en singular, que no se había buscado.
+- **Licencias:** solo CC0, dominio público, CC BY y CC BY-SA. `commons-importar.mjs` vuelve a consultar la licencia en Commons al importar: las 69 imágenes importadas la superaron.
+- **Formato:** WebP de 480 px como máximo, fondo blanco, calidad 76. Las 60 imágenes publicadas pesan 1.364 KB en total (23 KB de media). Solo se descargan las de la pantalla en curso.
+- **Autoría:** los metadatos de Commons traían enlaces, «Own work» y entidades HTML en lugar del autor. `commons-lib.mjs` decodifica las entidades y, si el autor no sirve, usa el campo de atribución o la persona que subió el archivo. Además, 11 autorías se corrigieron a mano tras consultarlas (`autor` en `recursos/m08-trabajo/decisiones-m08.json`).
+
+**Revisión técnica** (no es validación clínica; ninguna imagen está validada por el equipo de logopedia):
+
+| Estado | Conceptos | Qué ve la persona |
+|---|---|---|
+| Apta (60) | Se ven bien, representan el concepto y su licencia está verificada | La imagen |
+| Pendiente (9) | manzana (cesta con muchas manzanas), agua (vaso visto desde arriba), bata (varias batas), carta (texto en alemán), copa (ocupa poco espacio), palo (demasiado alargado), pata (almohadilla con malformación), pila (marca visible) y gasa (es un apósito de alginato) | El emoji |
+| Sin imagen (21) | Pendientes de revisión clínica: bala, presa, saco, cloro, cata, plaga, coro, cota, paga, pisa, prisa, basta, pena, foto, silencio y «¡qué rico!». Sin candidata válida tras las tandas: cana, codo, lata, pelo y velo | El emoji |
+
+Las imágenes pendientes no se publican: esperan en `recursos/estimulos-pendientes/` (TEC-05), y `generar-banco.mjs` da error si una imagen no apta aparece en `public/`.
+
+**Hallazgos resueltos con imagen:** BE-01 (mesa), BE-05 (cama y cuna), BE-06 (pala), BE-10 (barca de pesca sin velas en lugar del velero de EnLogopedia), BE-04 (pájaro y pájaros con fotos distintas) y BE-02 en todos los conceptos con imagen. BE-03 sigue abierta: moto y motocicleta usan la misma foto porque la decisión es sobre la palabra.
+
+**Integración.**
+
+- Una función `stimulusMedia` pinta `<img class="stimulus-image" alt="">` dentro del `span` decorativo (`aria-hidden`) que antes tenía el emoji. El nombre accesible del botón no cambia.
+- Si la imagen no carga, un gestor de errores la sustituye por el emoji (`data-fallback`).
+- `width` y `height` reservan el espacio, para que no haya saltos. La imagen se muestra entera (`object-fit: contain`) sobre fondo blanco: el recorte cuadrado cortaba el pez, el pan, el ratón, la pila o el palo.
+- El emoji y la imagen ocupan la misma caja (`min-height` igual al tamaño de la imagen). Sin ello, en Sonidos de Ling las etiquetas de las tarjetas con emoji quedaban más arriba que las de las tarjetas con foto.
+- Se mantienen los iconos decorativos: menú de juegos, estado de Detección y dorso 🔊 de Memory.
+
+**Créditos y revisión.**
+
+- `public/creditos.html`, generada por `generar-banco.mjs`, lista las 60 imágenes publicadas: 52 con atribución obligatoria y 8 de dominio público o CC0. Se enlaza desde el pie («Créditos de las imágenes»). La tabla se desplaza dentro de una región enfocable en pantallas estrechas.
+- `recursos/revision-estimulos/index.html` (interna, no se publica), generada por `tools/estimulos/revision-html.mjs`, muestra los 90 conceptos con emoji, imagen, juegos, revisión técnica, validación clínica, origen, autoría y licencia. Para verla: `node tools/serve.mjs . 5174` y abrir `http://127.0.0.1:5174/recursos/revision-estimulos/` (configuración `funcaudio-revision` de la vista previa).
+
+**Herramientas nuevas o corregidas.**
+
+- `tools/estimulos/incorporar-importacion.mjs`: pasa una importación al banco, con la revisión técnica de cada imagen. Nunca cambia la validación clínica.
+- `tools/estimulos/revision-html.mjs`: página de revisión visual.
+- `tools/estimulos/verificar-licencias.mjs`: vuelve a consultar en Commons la licencia de todas las imágenes del banco y la compara con la registrada. No modifica nada.
+- `recursos/m08-trabajo/pick.mjs`: no encontraba `seleccion-m08.json` cuando la ruta tenía espacios («Proyecto Funcasor»). Al no encontrarlo, partía de una lista vacía y la habría sobrescrito. Ahora usa `fileURLToPath` y se detiene si falta el archivo.
+
+**No cambia:** la lógica de los juegos, los niveles, las opciones, las respuestas, las puntuaciones ni los audios.
+
+**Verificación de cierre (06/12/2026, servidor local, Playwright con Chrome).** Batería de `recursos/m08-trabajo/juegos.cjs`, más pruebas específicas de imágenes y capturas comparativas con la versión del commit `54fe943`.
+
+| Escenario | Resultado |
+|---|---|
+| Con conexión | Los nueve juegos funcionan: audio, respuestas y feedback. 18 imágenes pintadas en la batería, ninguna rota |
+| Sin conexión | Igual; ninguna petición sale de `127.0.0.1` |
+| Fallo de audio | Mensaje de error y ronda sin contar, como en M-06; el reintento recupera el audio. Los dos únicos errores de consola son los sonidos forzados a fallar |
+| Imágenes | Todas con `alt` vacío; ninguna rota; Ling mantiene el emoji en silencio y «¡qué rico!» |
+| Imagen que falla | Se sustituye por el emoji (probado cambiando la ruta de una imagen de Identificación) |
+| Banco | `generar-banco.mjs`: banco válido, sin opciones repetidas en ningún ejercicio (BE-02) |
+| Exposición | `recursos/`, `datos/`, `tools/` y `docs/` devuelven 404 en el servidor que sirve `public/` |
+| Página de revisión | 69 imágenes, ninguna rota |
+| Las 60 imágenes, sin conexión | 60 de 60 se cargan y se decodifican desde el servidor local; ninguna petición externa |
+| Memory | Las imágenes aparecen al girar las cartas |
+| Fallo de carga de todas las imágenes | Identificación, Comprensión, Ling, Pares mínimos y Memoria auditiva muestran el emoji; ningún símbolo vacío y ningún error de JavaScript |
+| Saltos de diseño (CLS) | 0 al pintar Identificación, Comprensión y Pares mínimos |
+| Licencias | `verificar-licencias.mjs`: las 69 licencias coinciden con el registro y siguen admitidas |
+| Atribuciones y créditos | 60 filas en `creditos.html`, 52 con atribución obligatoria; cada fila tiene la autoría, el archivo original y la licencia del banco. Ninguna autoría es un enlace, «Own work» ni una entidad HTML |
+| Lógica clínica | Las 26 estructuras de datos de `script.js` (ejercicios, niveles, opciones, respuestas y puntuaciones) son idénticas a las de `54fe943`. De 108 funciones solo cambian las 7 de pintado |
+| Regresiones visuales | Capturas de los nueve juegos antes y después, a 1280 y 390 px: sin desbordamiento horizontal ni errores de consola. Solo crece la altura donde una foto sustituye a un emoji. Se corrigió la alineación de Ling |
+
+**Pendiente.**
+
+- Validación clínica de las 60 imágenes y decisiones sobre las 9 pendientes y los conceptos sin imagen (CLI-04).
+- Comprobar en la preview de Netlify después del push, comparando los archivos servidos con los del commit (TEC-08).
+- Fotos propias o ilustraciones para los conceptos sin candidata (cana, codo, lata, pelo, velo y foto).
+
 ## Modificaciones propuestas, no aplicadas
 
 - **Apoyos visuales configurables en Detección** (CLI-01). Pendiente de decisión terapéutica.
 - **Grabaciones de voz real para Ling** (CLI-02). Mejora futura.
 - **Información de privacidad del formulario** (LEG-01). A la espera del texto de Funcasor.
 - **Selección de voces locales para la voz sintética** (TEC-07).
-- **M-07 y M-08: banco unificado de estímulos e imágenes** (CLI-04, EV-05). Estudio en [`estudio-banco-estimulos.md`](estudio-banco-estimulos.md) y propuesta de implementación con muestra en [`propuesta-m07-m08.md`](propuesta-m07-m08.md).
 - **Evolución de la arquitectura.** Ver [`propuestas-evolucion.md`](propuestas-evolucion.md).

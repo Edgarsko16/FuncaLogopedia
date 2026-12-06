@@ -1,12 +1,16 @@
 // node pick.mjs <dirLote> '{"id":[indice,"observación"]}'  → añade a seleccion-m08.json
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 const [dir, picksJson] = process.argv.slice(2);
-const root = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1"));
+// fileURLToPath decodifica los espacios de la ruta («Proyecto Funcasor»); sin ello, la
+// selección no se encontraba y se habría sobrescrito con una lista vacía.
+const root = path.dirname(fileURLToPath(import.meta.url));
 const bank = JSON.parse(fs.readFileSync("datos/estimulos.json", "utf8").replace(/^\uFEFF/, ""));
 const cand = JSON.parse(fs.readFileSync(path.join(dir, "candidates.json"), "utf8"));
 const selFile = path.join(root, "seleccion-m08.json");
-const sel = fs.existsSync(selFile) ? JSON.parse(fs.readFileSync(selFile, "utf8")) : [];
+if (!fs.existsSync(selFile)) throw new Error(`No existe ${selFile}`);
+const sel = JSON.parse(fs.readFileSync(selFile, "utf8"));
 for (const [id, [i, obs]] of Object.entries(JSON.parse(picksJson))) {
   const c = cand[id][i], k = bank.conceptos[id];
   if (!k) throw new Error("concepto desconocido " + id);

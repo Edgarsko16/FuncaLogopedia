@@ -1,0 +1,1532 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Revisión de estímulos</title>
+  <style>
+    :root { --ink: #17212d; --muted: #4d5966; --line: #d6dee5; --ok: #17736f; --warn: #9a5b0f; --none: #5d6978; --focus: #b82266; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); background: #f4f7f8; line-height: 1.5; }
+    main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 64px; }
+    a { color: #2f5bb6; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .review-summary { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; list-style: none; }
+    .review-summary li { padding: 10px 16px; border-radius: 10px; background: #fff; border: 1px solid var(--line); }
+    .review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; padding: 0; list-style: none; }
+    .review-card { padding: 14px; border: 1px solid var(--line); border-top: 6px solid var(--none); border-radius: 12px; background: #fff; }
+    .review-card--apta { border-top-color: var(--ok); }
+    .review-card--pendiente { border-top-color: var(--warn); }
+    .review-card h3 { margin: 0 0 10px; font-size: 1.05rem; display: flex; justify-content: space-between; gap: 8px; }
+    .review-card code { font-size: 0.8rem; color: var(--muted); }
+    .review-compare { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; align-items: end; text-align: center; }
+    .review-emoji { display: grid; place-items: center; height: 120px; font-size: 3rem; }
+    .review-image { display: block; width: 100%; max-width: 160px; height: auto; aspect-ratio: 1; object-fit: contain; margin: 0 auto; border-radius: 10px; background: #fff; border: 1px solid var(--line); }
+    .review-placeholder { display: grid; place-items: center; height: 120px; border: 2px dashed var(--line); border-radius: 10px; color: var(--muted); }
+    .review-caption { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--muted); }
+    .review-meta { margin: 12px 0 0; font-size: 0.85rem; }
+    .review-meta div { display: grid; grid-template-columns: 9.5em 1fr; gap: 6px; padding: 3px 0; border-top: 1px solid #edf1f4; }
+    .review-meta dt { color: var(--muted); }
+    .review-meta dd { margin: 0; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Revisión visual del banco de estímulos</h1>
+    <p>Página interna de FUNCAUDIO (M-08), no se publica. Generada el 06/12/2026 desde <code>datos/estimulos.json</code> con <code>tools/estimulos/revision-html.mjs</code>.</p>
+    <p>La imagen se muestra entera sobre fondo blanco, igual que en los juegos. Ninguna imagen está validada clínicamente: la validación es del equipo de logopedia (CLI-04).</p>
+    <ul class="review-summary">
+      <li><strong>90</strong> conceptos</li>
+      <li><strong>60</strong> en los juegos (1364 KB en total)</li>
+      <li><strong>9</strong> con imagen pendiente</li>
+      <li><strong>21</strong> sin imagen</li>
+    </ul>
+    <section aria-labelledby="g-apta">
+      <h2 id="g-apta">En los juegos (revisión técnica apta) (60)</h2>
+      <p>Se muestran en los juegos. La validación clínica sigue pendiente del equipo de logopedia.</p>
+      <ul class="review-grid">
+      <li class="review-card review-card--apta">
+        <h3>Ambulancia <code>ambulancia</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🚑</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/transporte/ambulancia.webp" width="480" height="344" alt="Foto de «Ambulancia»" loading="lazy" decoding="async"><span class="review-caption">Foto · 33 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Memoria (sonidos) y Reconocimiento</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Jamshid Nurkulov</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Chevrolet_Damas_in_the_ambulance_service._Bukhara,_Uzbekistan.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Ambulancia blanca tipo furgoneta; rótulos en turco poco visibles.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Aplausos <code>aplausos</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">👏</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/acciones/aplausos.webp" width="480" height="480" alt="Ilustración de «Aplausos»" loading="lazy" decoding="async"><span class="review-caption">Ilustración · 7 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Memoria (sonidos) y Reconocimiento</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Twitter, Inc. and other contributors (Twemoji)</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Twemoji12_1f44f-1f3fd.svg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Ilustración de manos aplaudiendo.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Avión <code>avion</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">✈️</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/ling/avion.webp" width="480" height="306" alt="Foto de «Avión»" loading="lazy" decoding="async"><span class="review-caption">Foto · 4 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Ling</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Sixflashphoto</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:N626TM_MEDEVAC_Flight_to_KCMH.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Avión pequeño blanco volando en el cielo azul.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Barco <code>barco</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">⛵</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/transporte/barco.webp" width="480" height="378" alt="Foto de «Barco»" loading="lazy" decoding="async"><span class="review-caption">Foto · 37 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos, Identificación, Comprensión, Memoria (palabras) y Memory</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta · Barca de pesca sin velas: resuelve BE-10.</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-10</dd></div>
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Jebulon</dd></div>
+          <div><dt>Licencia</dt><dd><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Blue_fishing_boat_harbour_Eretria_Euboea_Greece.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Barca de pesca azul en el puerto, sin velas. Resuelve BE-10.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Beso <code>beso</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">💋</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/cuerpo/beso.webp" width="480" height="480" alt="Ilustración de «Beso»" loading="lazy" decoding="async"><span class="review-caption">Ilustración · 10 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Phantom Open Emoji maintainers and contributors</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:PEO-couple_kiss-5.svg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Ilustración tipo emoji de dos caras besándose.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Boca <code>boca</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">👄</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/cuerpo/boca.webp" width="480" height="320" alt="Foto de «Boca»" loading="lazy" decoding="async"><span class="review-caption">Foto · 6 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Sharon &amp; Nikki McCutcheon</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Pink_Pout_(16795048267).jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Labios en primer plano, sin persona identificable.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Bota <code>bota</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">👢</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/ropa/bota.webp" width="480" height="409" alt="Foto de «Bota»" loading="lazy" decoding="async"><span class="review-caption">Foto · 11 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos, Identificación</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Turun museokeskus</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Pair_of_female_red_leather_boots_%E2%80%93_Turku_Museum_Centre,_Finland.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Par de botas de media caña de cuero marrón rojizo con tacón (pieza de museo).</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Búho <code>buho</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🦉</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/ling/buho.webp" width="445" height="480" alt="Foto de «Búho»" loading="lazy" decoding="async"><span class="review-caption">Foto · 30 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Ling</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Ігор Червоненко</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%B2%D0%B0_%D1%81%D1%96%D1%80%D0%B0.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Cárabo posado en un tronco (apoyo de Ling).</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Cama <code>cama</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🛌</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/casa/cama.webp" width="480" height="320" alt="Foto de «Cama»" loading="lazy" decoding="async"><span class="review-caption">Foto · 31 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta · Resuelve BE-05 junto con cuna.</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-05</dd></div>
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Marek Ślusarczyk (Tupungato)</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:44_Made_bed_with_richly_decorated_pillows_and_ornate_bedspread.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Con cuna, resuelve BE-05.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Capa <code>capa</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🦸</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/ropa/capa.webp" width="342" height="480" alt="Foto de «Capa»" loading="lazy" decoding="async"><span class="review-caption">Foto · 16 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-14</dd></div>
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Metropolitan Museum of Art</dd></div>
+          <div><dt>Licencia</dt><dd><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Cape_MET_1982.135.2_F.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Capa roja larga sobre maniquí, pieza de museo (CC0).</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Casa <code>casa</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🏠</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/casa/casa.webp" width="480" height="319" alt="Foto de «Casa»" loading="lazy" decoding="async"><span class="review-caption">Foto · 26 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos, Identificación, Memoria (palabras) y Memory</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Wilfredo Rodríguez (Wilfredor)</dd></div>
+          <div><dt>Licencia</dt><dd><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Isolated_white_house_in_dry_grassland_at_El_D%C3%A1til,_Margarita_Island,_Venezuela.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Casa blanca de una planta con palmeras.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Coche <code>coche</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🚗</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/transporte/coche.webp" width="480" height="236" alt="Foto de «Coche»" loading="lazy" decoding="async"><span class="review-caption">Foto · 24 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Identificación, Comprensión, Memoria (sonidos) y Reconocimiento, Memoria (palabras) y Memory</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Petar Milošević</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Fiat_500_in_Emilia-Romagna.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Coche rojo pequeño aparcado de perfil en una calle. Sin logotipos legibles a este tamaño.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Costa <code>costa</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🏖️</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/naturaleza/costa.webp" width="480" height="319" alt="Foto de «Costa»" loading="lazy" decoding="async"><span class="review-caption">Foto · 25 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Vyacheslav Argenberg</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B8%D1%81%D1%8C%D1%8F_%D0%B1%D1%83%D1%85%D1%82%D0%B0,_%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0,_%D0%9A%D1%80%D1%8B%D0%BC,_Crimea.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Costa rocosa con el mar en calma.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Cuna <code>cuna</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🛏️</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/casa/cuna.webp" width="480" height="360" alt="Foto de «Cuna»" loading="lazy" decoding="async"><span class="review-caption">Foto · 64 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta · Resuelve BE-05 junto con cama.</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-05</dd></div>
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Xosema</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:A_cradle_-_Una_cuna_-_Un_berce.JPG">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Cuna blanca de barrotes. Con cama, resuelve BE-05. Fondo de exterior.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Cura <code>cura</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🩹</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/objetos/cura.webp" width="360" height="480" alt="Foto de «Cura»" loading="lazy" decoding="async"><span class="review-caption">Foto · 4 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-02</dd></div>
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Frank C. Müller, Baden-Baden</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Heftpflaster_Cosmopor_E_04_(fcm).jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Tirita blanca sobre fondo neutro.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Fila <code>fila</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🚶‍♀️🚶</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/acciones/fila.webp" width="339" height="480" alt="Ilustración de «Fila»" loading="lazy" decoding="async"><span class="review-caption">Ilustración · 9 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Smasongarrison (Wikimedia Commons)</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://commons.wikimedia.org/wiki/Commons:Licensing#Public_domain">Public domain</a> · <a href="https://commons.wikimedia.org/wiki/File:Foremost_in_queue.svg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Ilustración de personas en fila (BE-13: concepto poco fotografiable).</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Flor <code>flor</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🌸</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/naturaleza/flor.webp" width="480" height="437" alt="Foto de «Flor»" loading="lazy" decoding="async"><span class="review-caption">Foto · 17 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Memoria (palabras) y Memory</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Derek Ramsey (Ram-Man). Coatribución: Chanticleer Garden</dd></div>
+          <div><dt>Licencia</dt><dd><a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Leucanthemum_vulgare_%27Filigran%27_Flower_2200px.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Margarita blanca con el centro amarillo.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Foca <code>foca</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🦭</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/animales/foca.webp" width="480" height="320" alt="Foto de «Foca»" loading="lazy" decoding="async"><span class="review-caption">Foto · 25 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Charles J. Sharp</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Common_seal_(Phoca_vitulina).jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Foca tumbada sobre una roca junto al mar.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Fresa <code>fresa</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🍓</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/alimentos/fresa.webp" width="480" height="321" alt="Foto de «Fresa»" loading="lazy" decoding="async"><span class="review-caption">Foto · 14 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Identificación</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Dllu</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Big_strawberry_small_strawberry.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Una fresa grande y otra pequeña sobre fondo blanco.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Gato <code>gato</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🐈</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/animales/gato.webp" width="480" height="320" alt="Foto de «Gato»" loading="lazy" decoding="async"><span class="review-caption">Foto · 18 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos, Identificación, Memoria (palabras) y Memory</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Von.grzanka</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Gato atigrado caminando sobre la nieve; cuerpo entero.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Libro <code>libro</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">📘</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/casa/libro.webp" width="320" height="480" alt="Foto de «Libro»" loading="lazy" decoding="async"><span class="review-caption">Foto · 11 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Memoria (palabras) y Memory</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Coyau</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Du_Seuil_binding_02.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Libro antiguo cerrado sobre fondo blanco.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Llama <code>llama</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🦙</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/animales/llama.webp" width="480" height="319" alt="Foto de «Llama»" loading="lazy" decoding="async"><span class="review-caption">Foto · 15 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Alexandre Buisse (Nattfodd)</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Llama_on_Machu_Picchu.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Cabeza y cuello de una llama blanca y negra con montañas al fondo.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Llave <code>llave</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🔑</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/casa/llave.webp" width="480" height="393" alt="Foto de «Llave»" loading="lazy" decoding="async"><span class="review-caption">Foto · 54 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Memoria (palabras) y Memory</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Pittigrilli</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Various_keys_on_keyring.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Varias llaves en un llavero sobre fondo oscuro.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Lluvia <code>lluvia</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🌧️</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/naturaleza/lluvia.webp" width="480" height="343" alt="Foto de «Lluvia»" loading="lazy" decoding="async"><span class="review-caption">Foto · 39 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Memoria (sonidos) y Reconocimiento</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Pink Sherbet Photography from USA</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Moody_Raindrops_In_Dark_Blue_Puddle_(2387754376).jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Gotas de lluvia sobre un charco.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Luna <code>luna</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🌙</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/naturaleza/luna.webp" width="480" height="384" alt="Foto de «Luna»" loading="lazy" decoding="async"><span class="review-caption">Foto · 4 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos, Memoria (palabras) y Memory</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Paramanu Sarkar</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Harvest_Moon_in_Kolkata_September_2026_by_Paramanu_Sarkar.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Luna llena sobre fondo negro.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Mapa <code>mapa</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🗺️</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/objetos/mapa.webp" width="480" height="333" alt="Foto de «Mapa»" loading="lazy" decoding="async"><span class="review-caption">Foto · 50 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>A. Vuillemin (1877); archivo aportado por Geographicus Rare Antique Maps</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://commons.wikimedia.org/wiki/Commons:Licensing#Public_domain">Public domain</a> · <a href="https://commons.wikimedia.org/wiki/File:1877_Vuillemin_Folding_Pocket_Map_of_Paris,_France_-_Geographicus_-_Paris-vuillemin-1877.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Plano de ciudad en color, desplegado (dominio público).</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Masa <code>masa</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🍞</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/alimentos/masa.webp" width="360" height="480" alt="Foto de «Masa»" loading="lazy" decoding="async"><span class="review-caption">Foto · 21 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-02</dd></div>
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Tərxan Paşazadə</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:X%C9%99r%C9%99k_%C3%A7%C3%B6r%C9%99yi_%C3%BC%C3%A7%C3%BCn_k%C3%BCnd%C9%99.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Bola de masa de pan sobre un paño.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Mata <code>mata</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🌱</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/naturaleza/mata.webp" width="480" height="360" alt="Foto de «Mata»" loading="lazy" decoding="async"><span class="review-caption">Foto · 49 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-14</dd></div>
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>David Howard</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Acer_bush_on_Gurney_Drive,_Hampstead_Garden_Suburb_-_geograph.org.uk_-_6823560.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Mata de hojas rojas en un jardín.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Mesa <code>mesa</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🍽️</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/casa/mesa.webp" width="360" height="480" alt="Foto de «Mesa»" loading="lazy" decoding="async"><span class="review-caption">Foto · 21 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos, Identificación, Memoria (palabras) y Memory</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta · Resuelve BE-01.</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-01, BE-02</dd></div>
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Vaibhavratnaparkhi</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Dining_table_brown.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Resuelve BE-01: muestra una mesa, no una silla ni un plato.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Moto <code>moto</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🏍️</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/transporte/moto.webp" width="480" height="343" alt="Foto de «Moto»" loading="lazy" decoding="async"><span class="review-caption">Foto · 43 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos, Identificación, Memoria (palabras) y Memory</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-03</dd></div>
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Chris Woodrich</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Honda_CMX500_Rebel_parked_at_Hogs_for_Hospice,_Leamington,_Ontario,_2025-08-02.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Logotipo del fabricante visible de forma incidental. La etiqueta moto o motocicleta sigue pendiente (BE-03).</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Motocicleta <code>motocicleta</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🏍️</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/transporte/motocicleta.webp" width="480" height="343" alt="Foto de «Motocicleta»" loading="lazy" decoding="async"><span class="review-caption">Foto · 43 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Comprensión, Memoria (sonidos) y Reconocimiento</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta · Misma foto que moto. BE-03 (moto o motocicleta) es una decisión sobre la palabra.</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-03</dd></div>
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Chris Woodrich</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Honda_CMX500_Rebel_parked_at_Hogs_for_Hospice,_Leamington,_Ontario,_2025-08-02.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Moto verde aparcada de perfil. El logotipo del fabricante aparece de forma incidental. Misma foto que moto: BE-03 es una decisión sobre la palabra, no sobre la imagen.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Pájaro <code>pajaro</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🐦</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/animales/pajaro.webp" width="480" height="320" alt="Foto de «Pájaro»" loading="lazy" decoding="async"><span class="review-caption">Foto · 8 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Identificación, Comprensión</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta · Un solo pájaro, distinto de «pájaros» (BE-02 y BE-04).</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-02, BE-04</dd></div>
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Crisco 1492</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:House_Sparrow_(Passer_domesticus),_Wildwood_by_the_Lake,_Morpeth,_Ontario,_2025-07-06.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Gorrión posado, un solo pájaro (BE-04).</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Pájaros <code>pajaros</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🐦</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/animales/pajaros.webp" width="480" height="398" alt="Foto de «Pájaros»" loading="lazy" decoding="async"><span class="review-caption">Foto · 82 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Memoria (sonidos) y Reconocimiento</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta · Varios pájaros, ligado al sonido birds.wav (BE-04).</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-02, BE-04</dd></div>
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Peulle</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Three_House_sparrows_in_Norway.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Tres gorriones en el suelo: varios pájaros (BE-04).</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Pala <code>pala</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">⛏️</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/objetos/pala.webp" width="406" height="480" alt="Foto de «Pala»" loading="lazy" decoding="async"><span class="review-caption">Foto · 4 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta · Resuelve BE-06.</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-06</dd></div>
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Amada44</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Black_Diamond_Avalanche_shovel_-_0877.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Pala sobre fondo blanco. Resuelve BE-06 (antes, un pico).</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Pan <code>pan</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🍞</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/alimentos/pan.webp" width="480" height="223" alt="Foto de «Pan»" loading="lazy" decoding="async"><span class="review-caption">Foto · 8 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Memoria (palabras) y Memory</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-02</dd></div>
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Dmitry Makeev</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Breads_of_Moskovskaya_Oblast._img_008.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Barra de pan sobre fondo blanco.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Pasa <code>pasa</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🍇</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/alimentos/pasa.webp" width="480" height="369" alt="Foto de «Pasa»" loading="lazy" decoding="async"><span class="review-caption">Foto · 18 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Jacek Halicki</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:2023_Rodzynki_(1).jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Pasas en un plato blanco.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Pato <code>pato</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🦆</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/animales/pato.webp" width="480" height="322" alt="Foto de «Pato»" loading="lazy" decoding="async"><span class="review-caption">Foto · 23 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos, Identificación, Memoria (palabras) y Memory</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Acarpentier</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Male_mallard_duck_2.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Pato macho (ánade real) de pie en la orilla: cabeza verde y pico amarillo.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Pelota <code>pelota</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">⚽</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/objetos/pelota.webp" width="224" height="480" alt="Foto de «Pelota»" loading="lazy" decoding="async"><span class="review-caption">Foto · 17 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Identificación, Memoria (palabras) y Memory</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Eshma P</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Toy_ball.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Pelota pequeña roja y blanca sobre la hierba.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Pera <code>pera</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🍐</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/alimentos/pera.webp" width="480" height="426" alt="Foto de «Pera»" loading="lazy" decoding="async"><span class="review-caption">Foto · 8 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Rhododendrites</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:D%27anjou_pear.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Pera verde.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Perro <code>perro</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🐕</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/animales/perro.webp" width="480" height="320" alt="Foto de «Perro»" loading="lazy" decoding="async"><span class="review-caption">Foto · 20 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Identificación, Comprensión, Memoria (sonidos) y Reconocimiento, Memoria (palabras) y Memory</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Dktue</dd></div>
+          <div><dt>Licencia</dt><dd><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Portrait_of_a_labrador_retriever.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Labrador marrón de perfil.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Pesa <code>pesa</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🏋️</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/objetos/pesa.webp" width="480" height="351" alt="Foto de «Pesa»" loading="lazy" decoding="async"><span class="review-caption">Foto · 34 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Singlespeedfahrer</dd></div>
+          <div><dt>Licencia</dt><dd><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Kurzhanteln_2_x_15_kg_2v2.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Dos mancuernas con discos.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Peso <code>peso</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">⚖️</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/objetos/peso.webp" width="320" height="480" alt="Foto de «Peso»" loading="lazy" decoding="async"><span class="review-caption">Foto · 16 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Berthold Werner</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Weighing_scale_BW_2012-01-14_16-44-55_5-01_5-07.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Báscula de cocina antigua con peras.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Pez <code>pez</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🐟</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/animales/pez.webp" width="480" height="283" alt="Foto de «Pez»" loading="lazy" decoding="async"><span class="review-caption">Foto · 16 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Identificación, Comprensión, Memoria (palabras) y Memory</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>George Chernilevsky</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://commons.wikimedia.org/wiki/Commons:Licensing#Public_domain">Public domain</a> · <a href="https://commons.wikimedia.org/wiki/File:Carassius_wild_golden_fish_2013_G1.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Pez de colores naranja sobre fondo claro.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Pino <code>pino</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🌲</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/naturaleza/pino.webp" width="480" height="321" alt="Foto de «Pino»" loading="lazy" decoding="async"><span class="review-caption">Foto · 25 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Flocci Nivis</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:20250708_Mirador_de_Chirche_04.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Pino canario (Pinus canariensis) aislado: referencia cercana para las personas usuarias de Canarias.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Pito <code>pito</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">📯</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/objetos/pito.webp" width="480" height="367" alt="Foto de «Pito»" loading="lazy" decoding="async"><span class="review-caption">Foto · 13 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-14</dd></div>
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>R. Henrik Nilsson</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Ca_1930s_British_Acme_whistle_by_J_Hudson_and_Co.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Silbato metálico.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Plato <code>plato</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🍽️</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/alimentos/plato.webp" width="476" height="480" alt="Foto de «Plato»" loading="lazy" decoding="async"><span class="review-caption">Foto · 19 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-02</dd></div>
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Haydn Blackey</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:The_way_we_like_our_plates_at_the_end_of_dinner-_Dinner_on_New_Year%27s_Day_2024_-_The_Eighth_Day_of_Christmas_-_53435741068.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Plato de barro con un tenedor y un cuchillo encima.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Puerta <code>puerta</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🚪</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/casa/puerta.webp" width="343" height="480" alt="Foto de «Puerta»" loading="lazy" decoding="async"><span class="review-caption">Foto · 27 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Identificación, Comprensión, Memoria (sonidos) y Reconocimiento, Memoria (palabras) y Memory</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Bernard Gagnon</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Wooden_door_in_Yazd.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Puerta de madera de dos hojas en un muro liso.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Rama <code>rama</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🌿</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/naturaleza/rama.webp" width="480" height="336" alt="Foto de «Rama»" loading="lazy" decoding="async"><span class="review-caption">Foto · 13 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-14</dd></div>
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Ввласенко</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Air_Olive_1.JPG">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Rama de olivo con hojas y aceitunas sobre cielo azul.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Rata <code>rata</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🐀</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/animales/rata.webp" width="480" height="320" alt="Foto de «Rata»" loading="lazy" decoding="async"><span class="review-caption">Foto · 17 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Charles J. Sharp</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Brown_rat_(Rattus_norvegicus)_Drenthe_2.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Rata parda junto al agua, cuerpo entero.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Ratón <code>raton</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🐭</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/ling/raton.webp" width="480" height="254" alt="Foto de «Ratón»" loading="lazy" decoding="async"><span class="review-caption">Foto · 6 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Ling</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>George Shuklin</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/1.0">CC BY-SA 1.0</a> · <a href="https://commons.wikimedia.org/wiki/File:%D0%9C%D1%8B%D1%88%D1%8C_2.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Ratón sobre fondo blanco.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Reloj <code>reloj</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🕒</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/casa/reloj.webp" width="480" height="427" alt="Foto de «Reloj»" loading="lazy" decoding="async"><span class="review-caption">Foto · 12 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Identificación, Comprensión, Memoria (sonidos) y Reconocimiento, Memoria (palabras) y Memory</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Petar Milošević</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Matthew_Norman_carriage_clock.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Reloj de sobremesa sobre fondo negro, con una pequeña llave al lado.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Serpiente <code>serpiente</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🐍</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/ling/serpiente.webp" width="480" height="360" alt="Foto de «Serpiente»" loading="lazy" decoding="async"><span class="review-caption">Foto · 42 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Ling</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Karl Larsaeus</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by/2.5">CC BY 2.5</a> · <a href="https://commons.wikimedia.org/wiki/File:Natrix_natrix_(Karl_L).jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Culebra enroscada en la hierba (apoyo de Ling).</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Sopa <code>sopa</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🍲</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/alimentos/sopa.webp" width="480" height="348" alt="Foto de «Sopa»" loading="lazy" decoding="async"><span class="review-caption">Foto · 25 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Horacio Cambeiro</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Traditional_Vegetable_Soup_from_Argentina.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Plato de sopa de verduras con cubiertos.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Taco <code>taco</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🌮</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/alimentos/taco.webp" width="480" height="360" alt="Foto de «Taco»" loading="lazy" decoding="async"><span class="review-caption">Foto · 29 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Horacio Cambeiro</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Taco_de_carne_(lomo)_con_queso_en_barra,_tomate_en_cubitos_y_salsa_picante.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Tacos de carne con tomate en un plato.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Tapa <code>tapa</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🫙</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/casa/tapa.webp" width="480" height="480" alt="Foto de «Tapa»" loading="lazy" decoding="async"><span class="review-caption">Foto · 11 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-14</dd></div>
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Pogrebnoj-Alexandroff</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Glass_lid.JPG">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Tapa de cristal de una cazuela.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Taza <code>taza</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">☕</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/alimentos/taza.webp" width="480" height="339" alt="Foto de «Taza»" loading="lazy" decoding="async"><span class="review-caption">Foto · 13 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos, Identificación, Memoria (palabras) y Memory</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>Petar Milošević</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Cup_of_coffee_(Serbian_cuisine,_Grand_kava).jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Taza con platillo vista desde arriba.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Teléfono <code>telefono</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">☎️</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/casa/telefono.webp" width="298" height="480" alt="Foto de «Teléfono»" loading="lazy" decoding="async"><span class="review-caption">Foto · 16 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Identificación, Comprensión, Memoria (sonidos) y Reconocimiento</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Friedrich Haag</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:004_2018_07_18_Telefone.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Teléfono fijo con cable sobre fondo blanco. Marca pequeña visible.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Timbre <code>timbre</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🔔</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/casa/timbre.webp" width="480" height="419" alt="Foto de «Timbre»" loading="lazy" decoding="async"><span class="review-caption">Foto · 42 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Memoria (sonidos) y Reconocimiento</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Neosnaps</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Doorbell_misplaced_(2574417351).jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Pulsador de timbre de latón en la pared.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Toro <code>toro</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🐂</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/animales/toro.webp" width="480" height="320" alt="Foto de «Toro»" loading="lazy" decoding="async"><span class="review-caption">Foto · 31 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>CEphoto, Uwe Aranas</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Sungai-Sungai_Sabah_Bull-01.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Toro marrón de perfil, cuerpo entero.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--apta">
+        <h3>Vino <code>vino</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🍷</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../public/images/estimulos/alimentos/vino.webp" width="320" height="480" alt="Foto de «Vino»" loading="lazy" decoding="async"><span class="review-caption">Foto · 9 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>apta</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-02</dd></div>
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>ChrisCrea</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:St._Magdalener_Classico_Bottle_Glass_Wine_Tasting_Maretsch.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Botella de vino tinto con una copa; etiqueta pequeña.</dd></div>
+        </dl>
+      </li>
+      </ul>
+    </section>
+    <section aria-labelledby="g-pendiente">
+      <h2 id="g-pendiente">Con imagen, pendientes de decisión (9)</h2>
+      <p>Hay imagen importada, pero conviene revisarla o hace falta una decisión clínica. Los juegos siguen mostrando el emoji.</p>
+      <ul class="review-grid">
+      <li class="review-card review-card--pendiente">
+        <h3>Agua <code>agua</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">💧</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../recursos/estimulos-pendientes/naturaleza/agua.webp" width="480" height="480" alt="Foto de «Agua»" loading="lazy" decoding="async"><span class="review-caption">Foto · 29 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Memoria (sonidos) y Reconocimiento</dd></div>
+          <div><dt>Revisión técnica</dt><dd>pendiente · Vaso visto desde arriba: se lee como un círculo azul más que como agua.</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>W.carter</dd></div>
+          <div><dt>Licencia</dt><dd><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Blue_glass_with_carbonated_water.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Vaso de agua visto desde arriba.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--pendiente">
+        <h3>Bata <code>bata</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🥼</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../recursos/estimulos-pendientes/ropa/bata.webp" width="480" height="360" alt="Foto de «Bata»" loading="lazy" decoding="async"><span class="review-caption">Foto · 13 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>pendiente · Salen varias batas en maniquíes; mejor una sola bata.</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Pi. from Leiden, Holland</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Lab_coats.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Varias batas blancas de laboratorio en perchas.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--pendiente">
+        <h3>Carta <code>carta</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">✉️</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../recursos/estimulos-pendientes/objetos/carta.webp" width="480" height="471" alt="Foto de «Carta»" loading="lazy" decoding="async"><span class="review-caption">Foto · 24 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>pendiente · El sobre lleva texto impreso en alemán bien visible.</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Dietmar Rabich</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Sprechender_Brief_--_2015_--_6004.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Sobre de papel marrón con texto impreso en alemán.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--pendiente">
+        <h3>Copa <code>copa</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🏆</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../recursos/estimulos-pendientes/alimentos/copa.webp" width="339" height="480" alt="Foto de «Copa»" loading="lazy" decoding="async"><span class="review-caption">Foto · 16 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>pendiente · La copa ocupa poca parte de la imagen; el poste y el viñedo distraen.</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-14</dd></div>
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Friedrich Haag</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:2020_10_10_017_Tour_de_Vin.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Copa de vino vacía sobre un poste en un viñedo. Distinta del vino (botella).</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--pendiente">
+        <h3>Gasa <code>gasa</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🩹</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../recursos/estimulos-pendientes/objetos/gasa.webp" width="480" height="440" alt="Foto de «Gasa»" loading="lazy" decoding="async"><span class="review-caption">Foto · 17 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>pendiente · Es un apósito de alginato, no una gasa propiamente dicha.</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-02</dd></div>
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Korrupt</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Alginat_Wundauflage_gezupft.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Gasa blanca sobre fondo claro.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--pendiente">
+        <h3>Manzana <code>manzana</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🍎</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../recursos/estimulos-pendientes/alimentos/manzana.webp" width="480" height="418" alt="Foto de «Manzana»" loading="lazy" decoding="async"><span class="review-caption">Foto · 75 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>pendiente · Cesta con muchas manzanas: representa «manzanas» más que «manzana». Buscar una sola manzana.</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Reutilizada de EnLogopedia</dd></div>
+          <div><dt>Autoría</dt><dd>George Chernilevsky</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://commons.wikimedia.org/wiki/Commons:Licensing#Public_domain">Public domain</a> · <a href="https://commons.wikimedia.org/wiki/File:Apples_in_basket_2018_G1.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Reutilizada de EnLogopedia. Cesta de mimbre llena de manzanas rojas sobre la hierba.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--pendiente">
+        <h3>Palo <code>palo</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🪵</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../recursos/estimulos-pendientes/naturaleza/palo.webp" width="480" height="51" alt="Foto de «Palo»" loading="lazy" decoding="async"><span class="review-caption">Foto · 2 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>pendiente · Imagen muy alargada: a tamaño de juego el palo es una línea poco reconocible.</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-14</dd></div>
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>Metropolitan Museum of Art</dd></div>
+          <div><dt>Licencia</dt><dd><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Walking_stick_MET_27.3.45.jpeg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Un palo de madera fino sobre fondo claro.</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--pendiente">
+        <h3>Pata <code>pata</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🐾</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../recursos/estimulos-pendientes/cuerpo/pata.webp" width="480" height="216" alt="Foto de «Pata»" loading="lazy" decoding="async"><span class="review-caption">Foto · 14 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>pendiente · La almohadilla muestra una malformación: no es adecuada como estímulo.</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-14</dd></div>
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>KarærinGodess</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Cloven_paw_-_Dog.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Pata de perro en primer plano (BE-14).</dd></div>
+        </dl>
+      </li>
+      <li class="review-card review-card--pendiente">
+        <h3>Pila <code>pila</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🔋</span><span class="review-caption">Emoji</span></div>
+          <div><img class="review-image" src="../../recursos/estimulos-pendientes/casa/pila.webp" width="179" height="480" alt="Foto de «Pila»" loading="lazy" decoding="async"><span class="review-caption">Foto · 7 KB</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>pendiente · Se ve la marca del fabricante.</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          <div><dt>Origen</dt><dd>Búsqueda en Wikimedia Commons</dd></div>
+          <div><dt>Autoría</dt><dd>D-Kuru</dd></div>
+          <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:AA_VARTA_battery-side_PNr%C2%B00783.jpg">archivo original</a></dd></div>
+          <div><dt>Notas</dt><dd>Pila AA; se ve parte de la marca.</dd></div>
+        </dl>
+      </li>
+      </ul>
+    </section>
+    <section aria-labelledby="g-sin-imagen">
+      <h2 id="g-sin-imagen">Sin imagen (21)</h2>
+      <p>Sin candidata válida o pendientes de revisión clínica antes de buscarla. Los juegos siguen mostrando el emoji.</p>
+      <ul class="review-grid">
+      <li class="review-card review-card--sin-imagen">
+        <h3>¡qué rico! <code>que-rico</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">😋</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Ling</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Bala <code>bala</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🔫</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-07</dd></div>
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Basta <code>basta</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">✋</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-13</dd></div>
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Cana <code>cana</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">👩‍🦳</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Cata <code>cata</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🍷</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-02</dd></div>
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Cloro <code>cloro</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🧴</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-12</dd></div>
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Codo <code>codo</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">💪</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-14</dd></div>
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Coro <code>coro</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🎶</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-12</dd></div>
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Cota <code>cota</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">📏</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-12</dd></div>
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Foto <code>foto</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🖼️</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos, Identificación</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-09</dd></div>
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Lata <code>lata</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🥫</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Paga <code>paga</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">💶</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-12</dd></div>
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Pelo <code>pelo</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">💇</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-14</dd></div>
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Pena <code>pena</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">😢</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-13</dd></div>
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Pisa <code>pisa</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">👣</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-13</dd></div>
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Plaga <code>plaga</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🐜</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-12</dd></div>
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Presa <code>presa</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🔒</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-08</dd></div>
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Prisa <code>prisa</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🏃</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-13</dd></div>
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Saco <code>saco</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🧥</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-11</dd></div>
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Silencio <code>silencio</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">🤫</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Ling</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          
+          
+        </dl>
+      </li>
+      <li class="review-card review-card--sin-imagen">
+        <h3>Velo <code>velo</code></h3>
+        <div class="review-compare">
+          <div><span class="review-emoji" aria-hidden="true">👰</span><span class="review-caption">Emoji</span></div>
+          <div><span class="review-placeholder">Sin imagen</span><span class="review-caption">&nbsp;</span></div>
+        </div>
+        <dl class="review-meta">
+          <div><dt>Juegos</dt><dd>Pares mínimos</dd></div>
+          <div><dt>Revisión técnica</dt><dd>sin-imagen</dd></div>
+          <div><dt>Validación clínica</dt><dd>pendiente</dd></div>
+          <div><dt>Hallazgos</dt><dd>BE-14</dd></div>
+          
+        </dl>
+      </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

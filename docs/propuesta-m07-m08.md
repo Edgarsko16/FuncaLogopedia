@@ -2,7 +2,7 @@
 
 Proyecto: FUNCAUDIO (Servicio de Logopedia de Funcasor)
 Fecha: 02/12/2026
-Estado: propuesta pendiente de aprobación. Solo se ha preparado una muestra de 12 imágenes fuera de la web publicada.
+Estado: aprobada el 02/12/2026 e implementada. M-07 en el commit `54fe943`; M-08 completada en local el 06/12/2026 (ver M-07 y M-08 en [`modificaciones-accesibles.md`](modificaciones-accesibles.md)). Este documento se conserva como propuesta original: la decisión final sobre qué imágenes se muestran es la revisión técnica `apta`, a la espera de la validación clínica (CLI-04).
 
 Parte de:
 

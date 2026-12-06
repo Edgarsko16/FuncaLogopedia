@@ -125,6 +125,25 @@ function stimulusVisuals(structure, extra = {}) {
   );
 }
 
+// M-08: contenido del apoyo visual. Si el concepto tiene imagen apta, una <img> decorativa
+// (alt vacío: el nombre accesible ya está en el botón); si no, el emoji de siempre.
+// Si la imagen no carga, el gestor de errores de más abajo restaura el emoji.
+const escapeAttribute = (value) => String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+function stimulusMedia(visual) {
+  if (!visual?.image) {
+    return visual?.symbol ?? "";
+  }
+  const { src, ancho, alto, tipo } = visual.image;
+  return `<img class="stimulus-image stimulus-image--${tipo === "ilustracion" ? "illustration" : "photo"}" src="${escapeAttribute(src)}" width="${ancho}" height="${alto}" alt="" decoding="async" data-fallback="${escapeAttribute(visual.symbol ?? "")}">`;
+}
+
+document.addEventListener("error", (event) => {
+  const image = event.target;
+  if (image instanceof HTMLImageElement && image.classList.contains("stimulus-image")) {
+    image.replaceWith(document.createTextNode(image.dataset.fallback ?? ""));
+  }
+}, true);
+
 function stimulusAudio(soundKey) {
   return stimulusBank.conceptos[stimulusBank.usos.auditoryMemorySoundVisuals[soundKey].concepto].audio;
 }
@@ -796,7 +815,7 @@ function minimalPairTarget(word) {
   }
   return `
     <button type="button" class="minimal-pair-target" data-answer="${word}" aria-label="${visual.label}">
-      <span class="minimal-pair-symbol" aria-hidden="true">${visual.symbol}</span>
+      <span class="minimal-pair-symbol" aria-hidden="true">${stimulusMedia(visual)}</span>
       <strong class="minimal-pair-label"${minimalPairState.showText ? "" : " hidden"}>${visual.label}</strong>
     </button>
   `;
@@ -960,7 +979,7 @@ function auditoryMemoryOption(value, type) {
   const alwaysShowLabel = type === "numbers";
   return `
     <button type="button" class="auditory-memory-option" data-memory-answer="${value}" aria-label="${visual.label}">
-      <span class="auditory-memory-symbol" aria-hidden="true">${visual.symbol}</span>
+      <span class="auditory-memory-symbol" aria-hidden="true">${stimulusMedia(visual)}</span>
       <strong class="auditory-memory-label"${auditoryMemoryState.showText || alwaysShowLabel ? "" : " hidden"}>${visual.label}</strong>
     </button>
   `;
@@ -982,7 +1001,7 @@ function auditoryMemorySelectionMarkup(exercise = auditoryMemoryState.currentExe
   }
   return currentSequence.map((value, index) => {
     const visual = auditoryMemoryVisual(value, exercise.type);
-    return `<span class="auditory-memory-chip"><span aria-hidden="true">${visual.symbol}</span><span class="sr-only">${index + 1}: ${visual.label}</span></span>`;
+    return `<span class="auditory-memory-chip"><span class="auditory-memory-chip-symbol" aria-hidden="true">${stimulusMedia(visual)}</span><span class="sr-only">${index + 1}: ${visual.label}</span></span>`;
   }).join('<span class="auditory-memory-arrow" aria-hidden="true">→</span>');
 }
 
@@ -1075,7 +1094,7 @@ function comprehensionTarget(value) {
     return "";
   }
   const content = target.symbol
-    ? `<span class="target-symbol" aria-hidden="true">${target.symbol}</span><strong>${target.label}</strong>`
+    ? `<span class="target-symbol" aria-hidden="true">${stimulusMedia(target)}</span><strong>${target.label}</strong>`
     : "";
   return `<button type="button" class="comprehension-target ${target.className}" data-sequence-answer="${value}" aria-label="${target.label}">${content}</button>`;
 }
@@ -1087,7 +1106,7 @@ function identificationTarget(value) {
   }
   return `
     <button type="button" class="identification-target" data-sequence-answer="${value}" aria-label="${target.label}">
-      <span class="target-symbol" aria-hidden="true">${target.symbol}</span>
+      <span class="target-symbol" aria-hidden="true">${stimulusMedia(target)}</span>
       <strong class="identification-label"${identificationShowText ? "" : " hidden"}>${target.label}</strong>
     </button>
   `;
@@ -1970,7 +1989,7 @@ function lingOptionMarkup(key) {
   const sound = lingSounds[key];
   return `
     <button type="button" class="ling-option" data-answer="${key}" aria-label="${sound.label}, como en ${sound.hint}">
-      <span class="ling-symbol" aria-hidden="true">${sound.symbol}</span>
+      <span class="ling-symbol" aria-hidden="true">${stimulusMedia(sound)}</span>
       <strong>${sound.label}</strong>
       <small aria-hidden="true">${sound.phoneme} · ${sound.hint}</small>
     </button>
@@ -2430,7 +2449,7 @@ function updateMemoryCard(index) {
   if (isVisible) {
     const face = card.face === "sound" && card.matched ? "image-word" : card.face;
     if (face === "image") {
-      content = `<span class="memory-card-symbol" aria-hidden="true">${visual.symbol}</span>`;
+      content = `<span class="memory-card-symbol" aria-hidden="true">${stimulusMedia(visual)}</span>`;
       label = `${position}: imagen de ${visual.label.toLowerCase()}`;
     } else if (face === "word") {
       content = `<span class="memory-card-word" aria-hidden="true">${visual.label}</span>`;
@@ -2439,7 +2458,7 @@ function updateMemoryCard(index) {
       content = `<span class="memory-card-symbol" aria-hidden="true">🔊</span>`;
       label = `${position}: carta escuchada`;
     } else {
-      content = `<span class="memory-card-symbol" aria-hidden="true">${visual.symbol}</span><span class="memory-card-caption" aria-hidden="true">${visual.label}</span>`;
+      content = `<span class="memory-card-symbol" aria-hidden="true">${stimulusMedia(visual)}</span><span class="memory-card-caption" aria-hidden="true">${visual.label}</span>`;
       label = `${position}: ${visual.label.toLowerCase()}`;
     }
   }

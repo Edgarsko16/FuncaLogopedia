@@ -1730,3 +1730,122 @@ svg {
 #contenido:focus-visible {
   outline: none;
 }
+
+/* M-08 · Fotografías e ilustraciones de los estímulos.
+   La imagen ocupa el sitio del emoji dentro del mismo botón; es decorativa (alt vacío)
+   porque el nombre accesible ya está en el botón. Si no carga, vuelve el emoji. */
+.stimulus-image {
+  display: block;
+  width: var(--stimulus-size, 112px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin-inline: auto;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.identification-target .target-symbol,
+.comprehension-target .target-symbol {
+  --stimulus-size: clamp(84px, 22vw, 128px);
+}
+
+.minimal-pair-symbol {
+  --stimulus-size: clamp(96px, 26vw, 150px);
+}
+
+.auditory-memory-symbol {
+  --stimulus-size: clamp(72px, 18vw, 104px);
+}
+
+.ling-symbol {
+  --stimulus-size: clamp(64px, 16vw, 88px);
+}
+
+.memory-card-symbol {
+  --stimulus-size: min(100%, 120px);
+  width: 100%;
+}
+
+.auditory-memory-chip-symbol {
+  --stimulus-size: 34px;
+}
+
+/* El emoji y la imagen ocupan la misma caja, para que las etiquetas queden alineadas
+   cuando en un mismo ejercicio hay conceptos con imagen y otros con emoji. */
+.identification-target .target-symbol,
+.comprehension-target .target-symbol,
+.minimal-pair-symbol,
+.auditory-memory-symbol,
+.ling-symbol {
+  display: grid;
+  place-items: center;
+  min-height: var(--stimulus-size);
+}
+
+.auditory-memory-chip-symbol .stimulus-image {
+  border-radius: 6px;
+}
+
+/* M-08 · Página de créditos de las imágenes (public/creditos.html). */
+.credits-page {
+  background: var(--paper);
+}
+
+.credits-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+  line-height: 1.6;
+}
+
+.credits-section a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.credits-table-wrap {
+  overflow-x: auto;
+  margin: 16px 0 32px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.credits-table {
+  width: 100%;
+  min-width: 760px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.credits-table caption {
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.credits-table th,
+.credits-table td {
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Solo los nombres de archivo, que son muy largos, se parten donde haga falta. */
+.credits-table td:nth-child(3) {
+  overflow-wrap: anywhere;
+}
+
+.credits-table th:nth-child(1) { width: 13%; }
+.credits-table th:nth-child(2) { width: 20%; }
+.credits-table th:nth-child(3) { width: 31%; }
+.credits-table th:nth-child(4) { width: 12%; }
+.credits-table th:nth-child(5) { width: 24%; }
+
+.credits-table thead th {
+  background: var(--paper);
+}
