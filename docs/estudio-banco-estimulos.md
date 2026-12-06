@@ -221,3 +221,5 @@ La conformidad final de las licencias corresponde a Funcasor. Esta propuesta es 
 4. **Migración por juegos,** con pruebas automáticas (EV-01) antes y después de cada uno.
 
 No se implementa nada de lo anterior sin aprobación.
+
+**Continuación (02/12/2026):** inventario completo de conceptos, propuesta de implementación M-07 y M-08 y muestra de imágenes en [`propuesta-m07-m08.md`](propuesta-m07-m08.md).

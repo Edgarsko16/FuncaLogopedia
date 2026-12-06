@@ -22,7 +22,9 @@ Criterios de trabajo:
 | M-03 | Entorno | `package.json` con herramientas de auditoría y `.gitignore` | — | `package.json`, `package-lock.json`, `.gitignore` | Aplicada (`43cd87f`) |
 | M-04 | Documentación | Archivar la documentación anterior y crear el seguimiento | — | `docs/historico/`, `ESTADO.md`, `docs/*.md` | Aplicada (`43cd87f`) |
 | M-05 | Despliegue | Publicar solo `public/` con `netlify.toml` | TEC-01, TEC-02, TEC-05 | Ver M-05 | Aplicada (`43cd87f`) |
-| M-06 | Funcionamiento | Independencia de conexión para los audios | TEC-06 (H-05) | `public/script.js` | Aplicada, sin commit |
+| M-06 | Funcionamiento | Independencia de conexión para los audios | TEC-06 (H-05) | `public/script.js` | Aplicada (`5563eb5`) |
+| M-07 | Contenido | Banco común de estímulos en JSON | CLI-04, EV-05 | Ver la propuesta | Propuesta |
+| M-08 | Contenido | Fotografías e ilustraciones en lugar de los emojis terapéuticos | CLI-04, BE-01 a BE-14 | Ver la propuesta | Propuesta, con muestra |
 
 ## M-01 · Mensaje de error del campo «Correo o teléfono»
 
@@ -198,7 +200,7 @@ Además:
 
 **Pendiente.**
 
-- Comprobar en la preview de Netlify tras el commit y el push, que no están aprobados todavía.
+- Comprobar en la preview de Netlify. El 02/12/2026 el despliegue del commit `5563eb5` figura como correcto («Deploy Preview ready!»), pero sirve un `script.js` idéntico byte a byte al del commit anterior (`a1441b1`), sin M-06; la comprobación «Pages changed» indica «All files already uploaded». Hay que volver a desplegar («Retry deploy» en Netlify, o un nuevo push aprobado) y repetir la verificación (TEC-08).
 - Probar en un dispositivo real en modo avión, con la página ya cargada.
 ## Modificaciones propuestas, no aplicadas
 
@@ -206,5 +208,5 @@ Además:
 - **Grabaciones de voz real para Ling** (CLI-02). Mejora futura.
 - **Información de privacidad del formulario** (LEG-01). A la espera del texto de Funcasor.
 - **Selección de voces locales para la voz sintética** (TEC-07).
-- **Banco unificado de estímulos** (CLI-04, EV-05). Estudio inicial en [`estudio-banco-estimulos.md`](estudio-banco-estimulos.md).
+- **M-07 y M-08: banco unificado de estímulos e imágenes** (CLI-04, EV-05). Estudio en [`estudio-banco-estimulos.md`](estudio-banco-estimulos.md) y propuesta de implementación con muestra en [`propuesta-m07-m08.md`](propuesta-m07-m08.md).
 - **Evolución de la arquitectura.** Ver [`propuestas-evolucion.md`](propuestas-evolucion.md).

@@ -94,14 +94,54 @@ const rehabCopy = {
   }
 };
 
-const lingSounds = {
-  a: { phoneme: "/a/", label: "Aaa", hint: "avión", symbol: "✈️" },
-  i: { phoneme: "/i/", label: "Iii", hint: "ratón", symbol: "🐭" },
-  u: { phoneme: "/u/", label: "Uuu", hint: "búho", symbol: "🦉" },
-  s: { phoneme: "/s/", label: "Sss", hint: "serpiente", symbol: "🐍" },
-  sh: { phoneme: "/ʃ/", label: "Shhh", hint: "silencio", symbol: "🤫" },
-  m: { phoneme: "/m/", label: "Mmm", hint: "¡qué rico!", symbol: "😋" }
-};
+// M-07: banco unificado de estímulos. Los datos visuales (etiqueta, emoji, imagen y audio) se
+// leen de public/estimulos-datos.js, generado desde datos/estimulos.json con
+// tools/estimulos/generar-banco.mjs. Los ejercicios, niveles y respuestas siguen en este archivo.
+const stimulusBank = window.FUNCAUDIO_ESTIMULOS;
+if (!stimulusBank) {
+  throw new Error("No se ha cargado el banco de estímulos (estimulos-datos.js).");
+}
+
+// Devuelve el visual de una clave de los juegos con la misma forma que antes ({ label, symbol }),
+// más la imagen del concepto si tiene revisión técnica apta.
+function stimulusVisual(structure, key) {
+  const use = stimulusBank.usos[structure]?.[key];
+  const concept = use && stimulusBank.conceptos[use.concepto];
+  if (!concept) {
+    throw new Error(`Estímulo desconocido en el banco: ${structure}.${key}`);
+  }
+  return {
+    label: use.etiqueta ?? concept.etiqueta,
+    symbol: use.emoji ?? concept.emoji,
+    image: concept.imagen ?? null,
+    concept: use.concepto
+  };
+}
+
+// Construye una estructura completa en el orden del banco, que conserva el orden original.
+function stimulusVisuals(structure, extra = {}) {
+  return Object.fromEntries(
+    Object.keys(stimulusBank.usos[structure]).map((key) => [key, { ...extra, ...stimulusVisual(structure, key) }])
+  );
+}
+
+function stimulusAudio(soundKey) {
+  return stimulusBank.conceptos[stimulusBank.usos.auditoryMemorySoundVisuals[soundKey].concepto].audio;
+}
+
+// En Ling, la etiqueta, el fonema y la pista son datos terapéuticos y se quedan aquí;
+// del banco solo se toma el apoyo visual.
+const lingSounds = Object.fromEntries(Object.entries({
+  a: { phoneme: "/a/", label: "Aaa", hint: "avión" },
+  i: { phoneme: "/i/", label: "Iii", hint: "ratón" },
+  u: { phoneme: "/u/", label: "Uuu", hint: "búho" },
+  s: { phoneme: "/s/", label: "Sss", hint: "serpiente" },
+  sh: { phoneme: "/ʃ/", label: "Shhh", hint: "silencio" },
+  m: { phoneme: "/m/", label: "Mmm", hint: "¡qué rico!" }
+}).map(([key, sound]) => {
+  const visual = stimulusVisual("lingSounds", key);
+  return [key, { ...sound, symbol: visual.symbol, image: visual.image }];
+}));
 
 // Formantes aproximados de las vocales del español (Hz) para la síntesis provisional.
 const lingVowelFormants = {
@@ -150,40 +190,7 @@ const recognitionOptionCounts = {
   motorcycle: 6
 };
 
-const minimalPairVisuals = {
-  taza: { label: "Taza", symbol: "☕" }, casa: { label: "Casa", symbol: "🏠" },
-  moto: { label: "Moto", symbol: "🏍️" }, foto: { label: "Foto", symbol: "🖼️" },
-  gato: { label: "Gato", symbol: "🐈" }, pato: { label: "Pato", symbol: "🦆" },
-  sopa: { label: "Sopa", symbol: "🍲" }, copa: { label: "Copa", symbol: "🏆" },
-  luna: { label: "Luna", symbol: "🌙" }, cuna: { label: "Cuna", symbol: "🛏️" },
-  pila: { label: "Pila", symbol: "🔋" }, fila: { label: "Fila", symbol: "🚶‍♀️🚶" },
-  pata: { label: "Pata", symbol: "🐾" }, bata: { label: "Bata", symbol: "🥼" },
-  peso: { label: "Peso", symbol: "⚖️" }, beso: { label: "Beso", symbol: "💋" },
-  pino: { label: "Pino", symbol: "🌲" }, vino: { label: "Vino", symbol: "🍷" },
-  pala: { label: "Pala", symbol: "⛏️" }, bala: { label: "Bala", symbol: "🔫" },
-  rata: { label: "Rata", symbol: "🐀" }, lata: { label: "Lata", symbol: "🥫" },
-  rama: { label: "Rama", symbol: "🌿" }, llama: { label: "Llama", symbol: "🦙" },
-  cama: { label: "Cama", symbol: "🛌" }, cana: { label: "Cana", symbol: "👩‍🦳" },
-  pasa: { label: "Pasa", symbol: "🍇" }, masa: { label: "Masa", symbol: "🍞" },
-  pesa: { label: "Pesa", symbol: "🏋️" }, presa: { label: "Presa", symbol: "🔒" },
-  pisa: { label: "Pisa", symbol: "👣" }, prisa: { label: "Prisa", symbol: "🏃" },
-  plato: { label: "Plato", symbol: "🍽️" }, paga: { label: "Paga", symbol: "💶" },
-  plaga: { label: "Plaga", symbol: "🐜" }, coro: { label: "Coro", symbol: "🎶" },
-  cloro: { label: "Cloro", symbol: "🧴" }, cata: { label: "Cata", symbol: "🍷" },
-  carta: { label: "Carta", symbol: "✉️" }, basta: { label: "Basta", symbol: "✋" },
-  cota: { label: "Cota", symbol: "📏" }, costa: { label: "Costa", symbol: "🏖️" },
-  pelo: { label: "Pelo", symbol: "💇" }, velo: { label: "Velo", symbol: "👰" },
-  foca: { label: "Foca", symbol: "🦭" }, boca: { label: "Boca", symbol: "👄" },
-  tapa: { label: "Tapa", symbol: "🫙" }, capa: { label: "Capa", symbol: "🦸" },
-  toro: { label: "Toro", symbol: "🐂" }, gasa: { label: "Gasa", symbol: "🩹" },
-  bota: { label: "Bota", symbol: "👢" }, codo: { label: "Codo", symbol: "💪" },
-  mapa: { label: "Mapa", symbol: "🗺️" }, mata: { label: "Mata", symbol: "🌱" },
-  mesa: { label: "Mesa", symbol: "🍽️" }, pera: { label: "Pera", symbol: "🍐" },
-  pena: { label: "Pena", symbol: "😢" }, saco: { label: "Saco", symbol: "🧥" },
-  taco: { label: "Taco", symbol: "🌮" }, cura: { label: "Cura", symbol: "🩹" },
-  pito: { label: "Pito", symbol: "📯" }, palo: { label: "Palo", symbol: "🪵" },
-  manzana: { label: "Manzana", symbol: "🍎" }, barco: { label: "Barco", symbol: "⛵" }
-};
+const minimalPairVisuals = stimulusVisuals("minimalPairVisuals");
 
 // `audioSrc` es opcional: cuando se añada una grabación local, sustituirá a la voz sintética.
 // Si la grabación no carga, se muestra el error y no se usa la voz sintética en su lugar (M-06).
@@ -256,26 +263,7 @@ const targetNames = {
   boot: "bota"
 };
 
-const identificationTargets = {
-  dog: { label: "Perro", symbol: "🐕" },
-  car: { label: "Coche", symbol: "🚗" },
-  phone: { label: "Teléfono", symbol: "☎️" },
-  fish: { label: "Pez", symbol: "🐟" },
-  bird: { label: "Pájaro", symbol: "🐦" },
-  motorcycle: { label: "Moto", symbol: "🏍️" },
-  clock: { label: "Reloj", symbol: "🕒" },
-  boat: { label: "Barco", symbol: "⛵" },
-  door: { label: "Puerta", symbol: "🚪" },
-  cat: { label: "Gato", symbol: "🐈" },
-  duck: { label: "Pato", symbol: "🦆" },
-  house: { label: "Casa", symbol: "🏠" },
-  cup: { label: "Taza", symbol: "☕" },
-  photo: { label: "Foto", symbol: "🖼️" },
-  table: { label: "Mesa", symbol: "🪑" },
-  strawberry: { label: "Fresa", symbol: "🍓" },
-  ball: { label: "Pelota", symbol: "⚽" },
-  boot: { label: "Bota", symbol: "👢" }
-};
+const identificationTargets = stimulusVisuals("identificationTargets");
 
 const identificationTasks = [
   // Nivel 1: una palabra y tres alternativas claramente distintas.
@@ -320,18 +308,11 @@ const identificationTasks = [
 ];
 
 const comprehensionTargets = {
+  // Las formas se dibujan con CSS y no forman parte del banco de estímulos.
   "blue-circle": { className: "shape circle blue", label: "Círculo azul" },
   "red-square": { className: "shape square red", label: "Cuadrado rojo" },
   "yellow-triangle": { className: "shape triangle yellow", label: "Triángulo amarillo" },
-  dog: { className: "object-target", label: "Perro", symbol: "🐕" },
-  car: { className: "object-target", label: "Coche", symbol: "🚗" },
-  phone: { className: "object-target", label: "Teléfono", symbol: "☎️" },
-  fish: { className: "object-target", label: "Pez", symbol: "🐟" },
-  bird: { className: "object-target", label: "Pájaro", symbol: "🐦" },
-  motorcycle: { className: "object-target", label: "Motocicleta", symbol: "🏍️" },
-  clock: { className: "object-target", label: "Reloj", symbol: "🕒" },
-  boat: { className: "object-target", label: "Barco", symbol: "⛵" },
-  door: { className: "object-target", label: "Puerta", symbol: "🚪" }
+  ...stimulusVisuals("comprehensionTargets", { className: "object-target" })
 };
 
 const comprehensionTasks = [
@@ -386,55 +367,23 @@ const comprehensionTasks = [
 ];
 
 const everydaySoundFiles = {
-  dog: { src: "sounds/dog-bark.mp3", duration: 1800 },
-  car: { src: "sounds/car-horn.mp3", duration: 1800 },
-  phone: { src: "sounds/telephone-ring.mp3", duration: 4200 },
-  bell: { src: "sounds/doorbell.mp3", duration: 4200 },
-  water: { src: "sounds/water-flowing.mp3", duration: 4200 },
-  rain: { src: "sounds/rain.wav", duration: 4200 },
-  applause: { src: "sounds/applause.wav", duration: 4200 },
-  birds: { src: "sounds/birds.wav", duration: 4200 },
-  clock: { src: "sounds/clock.wav", duration: 4200 },
-  ambulance: { src: "sounds/ambulance.wav", duration: 4200 },
-  door: { src: "sounds/door.wav", duration: 3200 },
-  motorcycle: { src: "sounds/motorcycle.wav", duration: 3200 }
+  dog: { src: stimulusAudio("dog"), duration: 1800 },
+  car: { src: stimulusAudio("car"), duration: 1800 },
+  phone: { src: stimulusAudio("phone"), duration: 4200 },
+  bell: { src: stimulusAudio("bell"), duration: 4200 },
+  water: { src: stimulusAudio("water"), duration: 4200 },
+  rain: { src: stimulusAudio("rain"), duration: 4200 },
+  applause: { src: stimulusAudio("applause"), duration: 4200 },
+  birds: { src: stimulusAudio("birds"), duration: 4200 },
+  clock: { src: stimulusAudio("clock"), duration: 4200 },
+  ambulance: { src: stimulusAudio("ambulance"), duration: 4200 },
+  door: { src: stimulusAudio("door"), duration: 3200 },
+  motorcycle: { src: stimulusAudio("motorcycle"), duration: 3200 }
 };
 
-const auditoryMemorySoundVisuals = {
-  dog: { label: "Perro", symbol: "🐕" },
-  car: { label: "Coche", symbol: "🚗" },
-  phone: { label: "Teléfono", symbol: "☎️" },
-  bell: { label: "Timbre", symbol: "🔔" },
-  water: { label: "Agua", symbol: "💧" },
-  rain: { label: "Lluvia", symbol: "🌧️" },
-  applause: { label: "Aplausos", symbol: "👏" },
-  birds: { label: "Pájaros", symbol: "🐦" },
-  clock: { label: "Reloj", symbol: "🕒" },
-  ambulance: { label: "Ambulancia", symbol: "🚑" },
-  door: { label: "Puerta", symbol: "🚪" },
-  motorcycle: { label: "Motocicleta", symbol: "🏍️" }
-};
+const auditoryMemorySoundVisuals = stimulusVisuals("auditoryMemorySoundVisuals");
 
-const auditoryMemoryWordVisuals = {
-  casa: { label: "Casa", symbol: "🏠" },
-  perro: { label: "Perro", symbol: "🐕" },
-  mesa: { label: "Mesa", symbol: "🍽️" },
-  coche: { label: "Coche", symbol: "🚗" },
-  reloj: { label: "Reloj", symbol: "🕒" },
-  barco: { label: "Barco", symbol: "⛵" },
-  gato: { label: "Gato", symbol: "🐈" },
-  pato: { label: "Pato", symbol: "🦆" },
-  taza: { label: "Taza", symbol: "☕" },
-  pelota: { label: "Pelota", symbol: "⚽" },
-  libro: { label: "Libro", symbol: "📘" },
-  llave: { label: "Llave", symbol: "🔑" },
-  flor: { label: "Flor", symbol: "🌸" },
-  pan: { label: "Pan", symbol: "🍞" },
-  luna: { label: "Luna", symbol: "🌙" },
-  pez: { label: "Pez", symbol: "🐟" },
-  moto: { label: "Moto", symbol: "🏍️" },
-  puerta: { label: "Puerta", symbol: "🚪" }
-};
+const auditoryMemoryWordVisuals = stimulusVisuals("auditoryMemoryWordVisuals");
 
 // Cada ejercicio de instrucciones conserva por separado la solución y los distractores.
 const auditoryMemoryInstructionTasks = [

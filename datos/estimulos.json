@@ -1,0 +1,2402 @@
+{
+  "version": "1.0.0",
+  "actualizado": "02/12/2026",
+  "descripcion": "Banco unificado de estímulos de FUNCAUDIO (M-07). Fuente única: este archivo. tools/estimulos/generar-banco.mjs lo valida y genera public/estimulos-datos.js.",
+  "estados": {
+    "revisionTecnica": {
+      "apta": "La imagen representa el concepto y su licencia está verificada; se muestra en los juegos.",
+      "pendiente": "Hay imagen o candidata, pero requiere una decisión clínica o una imagen mejor; se mantiene el emoji.",
+      "sin-imagen": "Sin imagen todavía; se mantiene el emoji."
+    },
+    "validacionClinica": {
+      "pendiente": "Sin revisar por el equipo de logopedia.",
+      "validada": "Revisada y aceptada por el equipo de logopedia.",
+      "rechazada": "Revisada y rechazada por el equipo de logopedia."
+    }
+  },
+  "categorias": [
+    "animales",
+    "alimentos",
+    "casa",
+    "objetos",
+    "naturaleza",
+    "ropa",
+    "transporte",
+    "cuerpo",
+    "acciones",
+    "ling"
+  ],
+  "conceptos": {
+    "agua": {
+      "etiqueta": "Agua",
+      "tipo": "estimulo",
+      "categoria": "naturaleza",
+      "emoji": "💧",
+      "imagen": null,
+      "audio": {
+        "src": "sounds/water-flowing.mp3",
+        "credito": "SND-water"
+      },
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "ambulancia": {
+      "etiqueta": "Ambulancia",
+      "tipo": "estimulo",
+      "categoria": "transporte",
+      "emoji": "🚑",
+      "imagen": null,
+      "audio": {
+        "src": "sounds/ambulance.wav",
+        "credito": "SND-ambulance"
+      },
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "aplausos": {
+      "etiqueta": "Aplausos",
+      "tipo": "estimulo",
+      "categoria": "acciones",
+      "emoji": "👏",
+      "imagen": null,
+      "audio": {
+        "src": "sounds/applause.wav",
+        "credito": "SND-applause"
+      },
+      "hallazgos": [],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "avion": {
+      "etiqueta": "Avión",
+      "tipo": "apoyo",
+      "categoria": "ling",
+      "emoji": "✈️",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "ilustración (apoyo de Ling)",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "bala": {
+      "etiqueta": "Bala",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "🔫",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-07"
+      ],
+      "representacion": "revisión clínica",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "barco": {
+      "etiqueta": "Barco",
+      "tipo": "estimulo",
+      "categoria": "transporte",
+      "emoji": "⛵",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-10"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "basta": {
+      "etiqueta": "Basta",
+      "tipo": "estimulo",
+      "categoria": "acciones",
+      "emoji": "✋",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-13"
+      ],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "bata": {
+      "etiqueta": "Bata",
+      "tipo": "estimulo",
+      "categoria": "ropa",
+      "emoji": "🥼",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "beso": {
+      "etiqueta": "Beso",
+      "tipo": "estimulo",
+      "categoria": "cuerpo",
+      "emoji": "💋",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "boca": {
+      "etiqueta": "Boca",
+      "tipo": "estimulo",
+      "categoria": "cuerpo",
+      "emoji": "👄",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto sin persona identificable",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "bota": {
+      "etiqueta": "Bota",
+      "tipo": "estimulo",
+      "categoria": "ropa",
+      "emoji": "👢",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "buho": {
+      "etiqueta": "Búho",
+      "tipo": "apoyo",
+      "categoria": "ling",
+      "emoji": "🦉",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "ilustración (apoyo de Ling)",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "cama": {
+      "etiqueta": "Cama",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🛌",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-05"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "cana": {
+      "etiqueta": "Cana",
+      "tipo": "estimulo",
+      "categoria": "cuerpo",
+      "emoji": "👩‍🦳",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "capa": {
+      "etiqueta": "Capa",
+      "tipo": "estimulo",
+      "categoria": "ropa",
+      "emoji": "🦸",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "carta": {
+      "etiqueta": "Carta",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "✉️",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "casa": {
+      "etiqueta": "Casa",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🏠",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "cata": {
+      "etiqueta": "Cata",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍷",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-02"
+      ],
+      "representacion": "revisión clínica",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "cloro": {
+      "etiqueta": "Cloro",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🧴",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-12"
+      ],
+      "representacion": "revisión clínica",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "coche": {
+      "etiqueta": "Coche",
+      "tipo": "estimulo",
+      "categoria": "transporte",
+      "emoji": "🚗",
+      "imagen": null,
+      "audio": {
+        "src": "sounds/car-horn.mp3",
+        "credito": "SND-car"
+      },
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "codo": {
+      "etiqueta": "Codo",
+      "tipo": "estimulo",
+      "categoria": "cuerpo",
+      "emoji": "💪",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto sin persona identificable",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "copa": {
+      "etiqueta": "Copa",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🏆",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "coro": {
+      "etiqueta": "Coro",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "🎶",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-12"
+      ],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "costa": {
+      "etiqueta": "Costa",
+      "tipo": "estimulo",
+      "categoria": "naturaleza",
+      "emoji": "🏖️",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "cota": {
+      "etiqueta": "Cota",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "📏",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-12"
+      ],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "cuna": {
+      "etiqueta": "Cuna",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🛏️",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-05"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "cura": {
+      "etiqueta": "Cura",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "🩹",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-02"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "fila": {
+      "etiqueta": "Fila",
+      "tipo": "estimulo",
+      "categoria": "acciones",
+      "emoji": "🚶‍♀️🚶",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "flor": {
+      "etiqueta": "Flor",
+      "tipo": "estimulo",
+      "categoria": "naturaleza",
+      "emoji": "🌸",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "foca": {
+      "etiqueta": "Foca",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🦭",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "foto": {
+      "etiqueta": "Foto",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🖼️",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-09"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "fresa": {
+      "etiqueta": "Fresa",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍓",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "gasa": {
+      "etiqueta": "Gasa",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "🩹",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-02"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "gato": {
+      "etiqueta": "Gato",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🐈",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "lata": {
+      "etiqueta": "Lata",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🥫",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "libro": {
+      "etiqueta": "Libro",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "📘",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "llama": {
+      "etiqueta": "Llama",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🦙",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "llave": {
+      "etiqueta": "Llave",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🔑",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "lluvia": {
+      "etiqueta": "Lluvia",
+      "tipo": "estimulo",
+      "categoria": "naturaleza",
+      "emoji": "🌧️",
+      "imagen": null,
+      "audio": {
+        "src": "sounds/rain.wav",
+        "credito": "SND-rain"
+      },
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "luna": {
+      "etiqueta": "Luna",
+      "tipo": "estimulo",
+      "categoria": "naturaleza",
+      "emoji": "🌙",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "manzana": {
+      "etiqueta": "Manzana",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍎",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "mapa": {
+      "etiqueta": "Mapa",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "🗺️",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "masa": {
+      "etiqueta": "Masa",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍞",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-02"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "mata": {
+      "etiqueta": "Mata",
+      "tipo": "estimulo",
+      "categoria": "naturaleza",
+      "emoji": "🌱",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "mesa": {
+      "etiqueta": "Mesa",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🍽️",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-01",
+        "BE-02"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "moto": {
+      "etiqueta": "Moto",
+      "tipo": "estimulo",
+      "categoria": "transporte",
+      "emoji": "🏍️",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-03"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "motocicleta": {
+      "etiqueta": "Motocicleta",
+      "tipo": "estimulo",
+      "categoria": "transporte",
+      "emoji": "🏍️",
+      "imagen": null,
+      "audio": {
+        "src": "sounds/motorcycle.wav",
+        "credito": "SND-motorcycle"
+      },
+      "hallazgos": [
+        "BE-03"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "paga": {
+      "etiqueta": "Paga",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "💶",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-12"
+      ],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pajaro": {
+      "etiqueta": "Pájaro",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🐦",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-02",
+        "BE-04"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pajaros": {
+      "etiqueta": "Pájaros",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🐦",
+      "imagen": null,
+      "audio": {
+        "src": "sounds/birds.wav",
+        "credito": "SND-birds"
+      },
+      "hallazgos": [
+        "BE-02",
+        "BE-04"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pala": {
+      "etiqueta": "Pala",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "⛏️",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-06"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "palo": {
+      "etiqueta": "Palo",
+      "tipo": "estimulo",
+      "categoria": "naturaleza",
+      "emoji": "🪵",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pan": {
+      "etiqueta": "Pan",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍞",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-02"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pasa": {
+      "etiqueta": "Pasa",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍇",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pata": {
+      "etiqueta": "Pata",
+      "tipo": "estimulo",
+      "categoria": "cuerpo",
+      "emoji": "🐾",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto sin persona identificable",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pato": {
+      "etiqueta": "Pato",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🦆",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pelo": {
+      "etiqueta": "Pelo",
+      "tipo": "estimulo",
+      "categoria": "cuerpo",
+      "emoji": "💇",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto sin persona identificable",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pelota": {
+      "etiqueta": "Pelota",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "⚽",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pena": {
+      "etiqueta": "Pena",
+      "tipo": "estimulo",
+      "categoria": "acciones",
+      "emoji": "😢",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-13"
+      ],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pera": {
+      "etiqueta": "Pera",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍐",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "perro": {
+      "etiqueta": "Perro",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🐕",
+      "imagen": null,
+      "audio": {
+        "src": "sounds/dog-bark.mp3",
+        "credito": "SND-dog"
+      },
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pesa": {
+      "etiqueta": "Pesa",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "🏋️",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "peso": {
+      "etiqueta": "Peso",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "⚖️",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pez": {
+      "etiqueta": "Pez",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🐟",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pila": {
+      "etiqueta": "Pila",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🔋",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pino": {
+      "etiqueta": "Pino",
+      "tipo": "estimulo",
+      "categoria": "naturaleza",
+      "emoji": "🌲",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pisa": {
+      "etiqueta": "Pisa",
+      "tipo": "estimulo",
+      "categoria": "acciones",
+      "emoji": "👣",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-13"
+      ],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pito": {
+      "etiqueta": "Pito",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "📯",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "plaga": {
+      "etiqueta": "Plaga",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "🐜",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-12"
+      ],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "plato": {
+      "etiqueta": "Plato",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍽️",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-02"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "presa": {
+      "etiqueta": "Presa",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "🔒",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-08"
+      ],
+      "representacion": "revisión clínica",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "prisa": {
+      "etiqueta": "Prisa",
+      "tipo": "estimulo",
+      "categoria": "acciones",
+      "emoji": "🏃",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-13"
+      ],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "puerta": {
+      "etiqueta": "Puerta",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🚪",
+      "imagen": null,
+      "audio": {
+        "src": "sounds/door.wav",
+        "credito": "SND-door"
+      },
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "que-rico": {
+      "etiqueta": "¡qué rico!",
+      "tipo": "apoyo",
+      "categoria": "ling",
+      "emoji": "😋",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "ilustración (apoyo de Ling)",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "rama": {
+      "etiqueta": "Rama",
+      "tipo": "estimulo",
+      "categoria": "naturaleza",
+      "emoji": "🌿",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "rata": {
+      "etiqueta": "Rata",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🐀",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "raton": {
+      "etiqueta": "Ratón",
+      "tipo": "apoyo",
+      "categoria": "ling",
+      "emoji": "🐭",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "ilustración (apoyo de Ling)",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "reloj": {
+      "etiqueta": "Reloj",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🕒",
+      "imagen": null,
+      "audio": {
+        "src": "sounds/clock.wav",
+        "credito": "SND-clock"
+      },
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "saco": {
+      "etiqueta": "Saco",
+      "tipo": "estimulo",
+      "categoria": "ropa",
+      "emoji": "🧥",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-11"
+      ],
+      "representacion": "revisión clínica",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "serpiente": {
+      "etiqueta": "Serpiente",
+      "tipo": "apoyo",
+      "categoria": "ling",
+      "emoji": "🐍",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "ilustración (apoyo de Ling)",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "silencio": {
+      "etiqueta": "Silencio",
+      "tipo": "apoyo",
+      "categoria": "ling",
+      "emoji": "🤫",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "ilustración (apoyo de Ling)",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "sopa": {
+      "etiqueta": "Sopa",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍲",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "taco": {
+      "etiqueta": "Taco",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🌮",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "tapa": {
+      "etiqueta": "Tapa",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🫙",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "taza": {
+      "etiqueta": "Taza",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "☕",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "telefono": {
+      "etiqueta": "Teléfono",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "☎️",
+      "imagen": null,
+      "audio": {
+        "src": "sounds/telephone-ring.mp3",
+        "credito": "SND-phone"
+      },
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "timbre": {
+      "etiqueta": "Timbre",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🔔",
+      "imagen": null,
+      "audio": {
+        "src": "sounds/doorbell.mp3",
+        "credito": "SND-bell"
+      },
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "toro": {
+      "etiqueta": "Toro",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🐂",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "velo": {
+      "etiqueta": "Velo",
+      "tipo": "estimulo",
+      "categoria": "ropa",
+      "emoji": "👰",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "vino": {
+      "etiqueta": "Vino",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍷",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-02"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    }
+  },
+  "usos": {
+    "lingSounds": {
+      "a": {
+        "concepto": "avion"
+      },
+      "i": {
+        "concepto": "raton"
+      },
+      "u": {
+        "concepto": "buho"
+      },
+      "s": {
+        "concepto": "serpiente"
+      },
+      "sh": {
+        "concepto": "silencio"
+      },
+      "m": {
+        "concepto": "que-rico"
+      }
+    },
+    "minimalPairVisuals": {
+      "taza": {
+        "concepto": "taza"
+      },
+      "casa": {
+        "concepto": "casa"
+      },
+      "moto": {
+        "concepto": "moto"
+      },
+      "foto": {
+        "concepto": "foto"
+      },
+      "gato": {
+        "concepto": "gato"
+      },
+      "pato": {
+        "concepto": "pato"
+      },
+      "sopa": {
+        "concepto": "sopa"
+      },
+      "copa": {
+        "concepto": "copa"
+      },
+      "luna": {
+        "concepto": "luna"
+      },
+      "cuna": {
+        "concepto": "cuna"
+      },
+      "pila": {
+        "concepto": "pila"
+      },
+      "fila": {
+        "concepto": "fila"
+      },
+      "pata": {
+        "concepto": "pata"
+      },
+      "bata": {
+        "concepto": "bata"
+      },
+      "peso": {
+        "concepto": "peso"
+      },
+      "beso": {
+        "concepto": "beso"
+      },
+      "pino": {
+        "concepto": "pino"
+      },
+      "vino": {
+        "concepto": "vino"
+      },
+      "pala": {
+        "concepto": "pala"
+      },
+      "bala": {
+        "concepto": "bala"
+      },
+      "rata": {
+        "concepto": "rata"
+      },
+      "lata": {
+        "concepto": "lata"
+      },
+      "rama": {
+        "concepto": "rama"
+      },
+      "llama": {
+        "concepto": "llama"
+      },
+      "cama": {
+        "concepto": "cama"
+      },
+      "cana": {
+        "concepto": "cana"
+      },
+      "pasa": {
+        "concepto": "pasa"
+      },
+      "masa": {
+        "concepto": "masa"
+      },
+      "pesa": {
+        "concepto": "pesa"
+      },
+      "presa": {
+        "concepto": "presa"
+      },
+      "pisa": {
+        "concepto": "pisa"
+      },
+      "prisa": {
+        "concepto": "prisa"
+      },
+      "plato": {
+        "concepto": "plato"
+      },
+      "paga": {
+        "concepto": "paga"
+      },
+      "plaga": {
+        "concepto": "plaga"
+      },
+      "coro": {
+        "concepto": "coro"
+      },
+      "cloro": {
+        "concepto": "cloro"
+      },
+      "cata": {
+        "concepto": "cata"
+      },
+      "carta": {
+        "concepto": "carta"
+      },
+      "basta": {
+        "concepto": "basta"
+      },
+      "cota": {
+        "concepto": "cota"
+      },
+      "costa": {
+        "concepto": "costa"
+      },
+      "pelo": {
+        "concepto": "pelo"
+      },
+      "velo": {
+        "concepto": "velo"
+      },
+      "foca": {
+        "concepto": "foca"
+      },
+      "boca": {
+        "concepto": "boca"
+      },
+      "tapa": {
+        "concepto": "tapa"
+      },
+      "capa": {
+        "concepto": "capa"
+      },
+      "toro": {
+        "concepto": "toro"
+      },
+      "gasa": {
+        "concepto": "gasa"
+      },
+      "bota": {
+        "concepto": "bota"
+      },
+      "codo": {
+        "concepto": "codo"
+      },
+      "mapa": {
+        "concepto": "mapa"
+      },
+      "mata": {
+        "concepto": "mata"
+      },
+      "mesa": {
+        "concepto": "mesa"
+      },
+      "pera": {
+        "concepto": "pera"
+      },
+      "pena": {
+        "concepto": "pena"
+      },
+      "saco": {
+        "concepto": "saco"
+      },
+      "taco": {
+        "concepto": "taco"
+      },
+      "cura": {
+        "concepto": "cura"
+      },
+      "pito": {
+        "concepto": "pito"
+      },
+      "palo": {
+        "concepto": "palo"
+      },
+      "manzana": {
+        "concepto": "manzana"
+      },
+      "barco": {
+        "concepto": "barco"
+      }
+    },
+    "identificationTargets": {
+      "dog": {
+        "concepto": "perro"
+      },
+      "car": {
+        "concepto": "coche"
+      },
+      "phone": {
+        "concepto": "telefono"
+      },
+      "fish": {
+        "concepto": "pez"
+      },
+      "bird": {
+        "concepto": "pajaro"
+      },
+      "motorcycle": {
+        "concepto": "moto"
+      },
+      "clock": {
+        "concepto": "reloj"
+      },
+      "boat": {
+        "concepto": "barco"
+      },
+      "door": {
+        "concepto": "puerta"
+      },
+      "cat": {
+        "concepto": "gato"
+      },
+      "duck": {
+        "concepto": "pato"
+      },
+      "house": {
+        "concepto": "casa"
+      },
+      "cup": {
+        "concepto": "taza"
+      },
+      "photo": {
+        "concepto": "foto"
+      },
+      "table": {
+        "concepto": "mesa",
+        "emoji": "🪑"
+      },
+      "strawberry": {
+        "concepto": "fresa"
+      },
+      "ball": {
+        "concepto": "pelota"
+      },
+      "boot": {
+        "concepto": "bota"
+      }
+    },
+    "comprehensionTargets": {
+      "dog": {
+        "concepto": "perro"
+      },
+      "car": {
+        "concepto": "coche"
+      },
+      "phone": {
+        "concepto": "telefono"
+      },
+      "fish": {
+        "concepto": "pez"
+      },
+      "bird": {
+        "concepto": "pajaro"
+      },
+      "motorcycle": {
+        "concepto": "motocicleta"
+      },
+      "clock": {
+        "concepto": "reloj"
+      },
+      "boat": {
+        "concepto": "barco"
+      },
+      "door": {
+        "concepto": "puerta"
+      }
+    },
+    "auditoryMemorySoundVisuals": {
+      "dog": {
+        "concepto": "perro"
+      },
+      "car": {
+        "concepto": "coche"
+      },
+      "phone": {
+        "concepto": "telefono"
+      },
+      "bell": {
+        "concepto": "timbre"
+      },
+      "water": {
+        "concepto": "agua"
+      },
+      "rain": {
+        "concepto": "lluvia"
+      },
+      "applause": {
+        "concepto": "aplausos"
+      },
+      "birds": {
+        "concepto": "pajaros"
+      },
+      "clock": {
+        "concepto": "reloj"
+      },
+      "ambulance": {
+        "concepto": "ambulancia"
+      },
+      "door": {
+        "concepto": "puerta"
+      },
+      "motorcycle": {
+        "concepto": "motocicleta"
+      }
+    },
+    "auditoryMemoryWordVisuals": {
+      "casa": {
+        "concepto": "casa"
+      },
+      "perro": {
+        "concepto": "perro"
+      },
+      "mesa": {
+        "concepto": "mesa"
+      },
+      "coche": {
+        "concepto": "coche"
+      },
+      "reloj": {
+        "concepto": "reloj"
+      },
+      "barco": {
+        "concepto": "barco"
+      },
+      "gato": {
+        "concepto": "gato"
+      },
+      "pato": {
+        "concepto": "pato"
+      },
+      "taza": {
+        "concepto": "taza"
+      },
+      "pelota": {
+        "concepto": "pelota"
+      },
+      "libro": {
+        "concepto": "libro"
+      },
+      "llave": {
+        "concepto": "llave"
+      },
+      "flor": {
+        "concepto": "flor"
+      },
+      "pan": {
+        "concepto": "pan"
+      },
+      "luna": {
+        "concepto": "luna"
+      },
+      "pez": {
+        "concepto": "pez"
+      },
+      "moto": {
+        "concepto": "moto"
+      },
+      "puerta": {
+        "concepto": "puerta"
+      }
+    }
+  },
+  "creditos": {
+    "SND-dog": {
+      "tipo": "audio",
+      "titulo": "Dog barking twice",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-car": {
+      "tipo": "audio",
+      "titulo": "Car double horn",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-phone": {
+      "tipo": "audio",
+      "titulo": "Vintage telephone ringtone",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-bell": {
+      "tipo": "audio",
+      "titulo": "Home standard ding dong",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-water": {
+      "tipo": "audio",
+      "titulo": "Water flowing ambience loop",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-rain": {
+      "tipo": "audio",
+      "titulo": "Light rain loop",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-applause": {
+      "tipo": "audio",
+      "titulo": "Conference audience clapping strongly",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-birds": {
+      "tipo": "audio",
+      "titulo": "Little birds singing in the trees",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-clock": {
+      "tipo": "audio",
+      "titulo": "Tick tock clock close up",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-ambulance": {
+      "tipo": "audio",
+      "titulo": "Europe ambulance siren",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-door": {
+      "tipo": "audio",
+      "titulo": "Creaky door open",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-motorcycle": {
+      "tipo": "audio",
+      "titulo": "Motorcycle engine working",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    }
+  }
+}

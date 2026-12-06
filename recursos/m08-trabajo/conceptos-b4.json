@@ -1,0 +1,12 @@
+[
+ {"id":"lata","queries":["incategory:\"Steel cans\"","empty tin can metal","aluminium can unlabeled"]},
+ {"id":"libro","queries":["incategory:\"Closed books\"","old book closed on table","stack of books"]},
+ {"id":"lluvia","queries":["incategory:\"Rain\"","raindrops puddle","rain falling window"]},
+ {"id":"mapa","queries":["incategory:\"Folded maps\"","road map paper unfolded","world map paper"]},
+ {"id":"palo","queries":["wooden stick on ground","incategory:\"Sticks\""]},
+ {"id":"pata","queries":["dog paw pads","incategory:\"Paws of dogs\"","cat paw"]},
+ {"id":"pelo","ilustracion":true,"queries":["hair icon","hairstyle icon","incategory:\"Hair icons\""]},
+ {"id":"beso","ilustracion":true,"queries":["kiss icon","kiss lips icon","incategory:\"Kiss icons\""]},
+ {"id":"cana","queries":["grey hair close-up","gray hair strand"]},
+ {"id":"agua","queries":["glass of water on table","tap water glass"]}
+]

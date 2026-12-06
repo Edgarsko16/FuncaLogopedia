@@ -1,0 +1,17 @@
+[
+ {"id":"lata","queries":["incategory:\"Tin cans\"","tin can food"]},
+ {"id":"libro","queries":["closed book hardcover","incategory:\"Books (objects)\""]},
+ {"id":"lluvia","queries":["rain drops falling","rain street puddle"]},
+ {"id":"mapa","queries":["folded paper map","paper map on table"]},
+ {"id":"masa","queries":["bread dough ball","incategory:\"Dough\""]},
+ {"id":"mata","queries":["shrub bush garden","incategory:\"Shrubs\""]},
+ {"id":"pajaros","queries":["flock of sparrows","group of birds on wire"]},
+ {"id":"palo","queries":["wooden stick branch isolated","walking stick wood"]},
+ {"id":"pasa","queries":["incategory:\"Raisins\"","raisins"]},
+ {"id":"pata","queries":["dog paw","cat paw close-up"]},
+ {"id":"pelo","queries":["hair from behind long","ponytail hair back of head"]},
+ {"id":"pesa","queries":["incategory:\"Dumbbells\"","dumbbell"]},
+ {"id":"peso","queries":["kitchen scale","incategory:\"Weighing scales\""]},
+ {"id":"pila","queries":["incategory:\"AA batteries\"","AA battery"]},
+ {"id":"pito","queries":["incategory:\"Whistles\"","sports whistle"]}
+]

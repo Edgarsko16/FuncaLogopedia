@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Muestra de estímulos M-08</title>
+  <link rel="stylesheet" href="../../public/styles.css">
+  <style>
+    /* Estilos propios de esta página de revisión; no forman parte de la web. */
+    .sample-page { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+    .sample-note { padding: 14px 18px; border-left: 4px solid var(--blue, #3761c9); background: #f3f6fd; border-radius: 8px; }
+    .sample-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; padding: 0; list-style: none; }
+    .sample-card { padding: 14px; border: 2px solid rgba(55, 97, 201, 0.2); border-radius: 14px; background: #fff; }
+    .sample-card.is-warning { border-color: #a35a00; }
+    .sample-card h3 { margin: 0 0 10px; font-size: 1.1rem; display: flex; justify-content: space-between; gap: 8px; }
+    .sample-type { font-size: 0.8rem; font-weight: 600; color: #3a4a6b; }
+    .sample-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; text-align: center; }
+    .sample-emoji { display: grid; place-items: center; height: 96px; font-size: 3rem; }
+    .sample-caption { display: block; margin-top: 6px; font-size: 0.8rem; color: #3a4a6b; }
+    .sample-finding { margin: 10px 0 0; font-size: 0.9rem; color: #7a3f00; }
+    .sample-credit { margin: 8px 0 0; font-size: 0.8rem; color: #3a4a6b; overflow-wrap: anywhere; }
+    .mock { margin-top: 18px; padding: 18px; border-radius: 16px; background: #fff; border: 1px solid rgba(55, 97, 201, 0.2); }
+    .mock h3 { margin-top: 0; }
+    .mock-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; }
+    .mock-row.memory { grid-template-columns: repeat(4, minmax(70px, 1fr)); max-width: 520px; }
+    .credits-wrap { overflow-x: auto; }
+    .credits { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+    .credits th, .credits td { padding: 8px; border-bottom: 1px solid #d7deec; text-align: left; vertical-align: top; }
+    /* Propuesta de CSS para M-08: la imagen ocupa el lugar del emoji sin cambiar el botón. */
+    .stimulus-image { display: block; width: clamp(96px, 22vw, 150px); height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 10px; background: #fff; }
+    .sample-compare .stimulus-image { width: 96px; margin: 0 auto; }
+    .memory-card .stimulus-image { width: clamp(56px, 14vw, 96px); }
+  </style>
+</head>
+<body>
+  <main class="sample-page">
+    <h1>Muestra de estímulos para M-08</h1>
+    <p class="sample-note">Página de revisión interna, no publicada. Ni las imágenes ni las palabras tienen todavía la validación del equipo de logopedia. La maqueta usa las clases reales de los juegos, pero no reproduce ejercicios reales ni cambia su lógica. 12 imágenes, 288 KB en total.</p>
+
+    <h2>Antes y después</h2>
+    <p>Las tarjetas con borde ocre señalan un hallazgo que la imagen no resuelve o que depende de una decisión clínica.</p>
+    <ul class="sample-grid">
+      <li class="sample-card">
+        <h3>Perro <span class="sample-type">Foto</span></h3>
+        <div class="sample-compare">
+          <div><span class="sample-emoji" aria-hidden="true">🐕</span><span class="sample-caption">Ahora (emoji)</span></div>
+          <div><img class="stimulus-image" src="imagenes/animales/perro.webp" width="480" height="320" alt="Foto propuesta para «Perro»" loading="eager" decoding="async"><span class="sample-caption">Propuesta · 20 KB</span></div>
+        </div>
+        
+        <p class="sample-credit">Dktue · <a href="https://commons.wikimedia.org/wiki/File:Portrait_of_a_labrador_retriever.jpg">CC0</a> · reutilizada de EnLogopedia</p>
+      </li>
+      <li class="sample-card">
+        <h3>Taza <span class="sample-type">Foto</span></h3>
+        <div class="sample-compare">
+          <div><span class="sample-emoji" aria-hidden="true">☕</span><span class="sample-caption">Ahora (emoji)</span></div>
+          <div><img class="stimulus-image" src="imagenes/casa/taza.webp" width="480" height="339" alt="Foto propuesta para «Taza»" loading="eager" decoding="async"><span class="sample-caption">Propuesta · 13 KB</span></div>
+        </div>
+        
+        <p class="sample-credit">Petar Milošević · <a href="https://commons.wikimedia.org/wiki/File:Cup_of_coffee_(Serbian_cuisine,_Grand_kava).jpg">CC BY-SA 4.0</a> · reutilizada de EnLogopedia</p>
+      </li>
+      <li class="sample-card">
+        <h3>Mesa <span class="sample-type">Foto</span></h3>
+        <div class="sample-compare">
+          <div><span class="sample-emoji" aria-hidden="true">🪑 / 🍽️</span><span class="sample-caption">Ahora (emoji)</span></div>
+          <div><img class="stimulus-image" src="imagenes/casa/mesa.webp" width="360" height="480" alt="Foto propuesta para «Mesa»" loading="eager" decoding="async"><span class="sample-caption">Propuesta · 21 KB</span></div>
+        </div>
+        <p class="sample-finding">BE-01: la mesa se mostraba como una silla o un plato.</p>
+        <p class="sample-credit">Vaibhavratnaparkhi · <a href="https://commons.wikimedia.org/wiki/File:Dining_table_brown.jpg">CC BY-SA 4.0</a> · reutilizada de EnLogopedia</p>
+      </li>
+      <li class="sample-card">
+        <h3>Cama <span class="sample-type">Foto</span></h3>
+        <div class="sample-compare">
+          <div><span class="sample-emoji" aria-hidden="true">🛌</span><span class="sample-caption">Ahora (emoji)</span></div>
+          <div><img class="stimulus-image" src="imagenes/casa/cama.webp" width="480" height="320" alt="Foto propuesta para «Cama»" loading="eager" decoding="async"><span class="sample-caption">Propuesta · 31 KB</span></div>
+        </div>
+        <p class="sample-finding">BE-05: la cama se mostraba como una persona acostada.</p>
+        <p class="sample-credit">Marek Ślusarczyk (Tupungato) Photo portfolio · <a href="https://commons.wikimedia.org/wiki/File:44_Made_bed_with_richly_decorated_pillows_and_ornate_bedspread.jpg">CC BY 3.0</a> · reutilizada de EnLogopedia</p>
+      </li>
+      <li class="sample-card is-warning">
+        <h3>Barco <span class="sample-type">Foto</span></h3>
+        <div class="sample-compare">
+          <div><span class="sample-emoji" aria-hidden="true">⛵</span><span class="sample-caption">Ahora (emoji)</span></div>
+          <div><img class="stimulus-image" src="imagenes/transporte/barco.webp" width="480" height="320" alt="Foto propuesta para «Barco»" loading="eager" decoding="async"><span class="sample-caption">Propuesta · 17 KB</span></div>
+        </div>
+        <p class="sample-finding">BE-10: sigue siendo un velero. Esta foto no resuelve el hallazgo.</p>
+        <p class="sample-credit">Ludovic Péron · <a href="https://commons.wikimedia.org/wiki/File:Moonbeam_-_Brest_2008-10.jpg">CC BY-SA 3.0</a> · reutilizada de EnLogopedia</p>
+      </li>
+      <li class="sample-card is-warning">
+        <h3>Moto <span class="sample-type">Foto</span></h3>
+        <div class="sample-compare">
+          <div><span class="sample-emoji" aria-hidden="true">🏍️</span><span class="sample-caption">Ahora (emoji)</span></div>
+          <div><img class="stimulus-image" src="imagenes/transporte/moto.webp" width="480" height="343" alt="Foto propuesta para «Moto»" loading="eager" decoding="async"><span class="sample-caption">Propuesta · 43 KB</span></div>
+        </div>
+        <p class="sample-finding">BE-03: falta decidir «moto» o «motocicleta».</p>
+        <p class="sample-credit">Chris Woodrich · <a href="https://commons.wikimedia.org/wiki/File:Honda_CMX500_Rebel_parked_at_Hogs_for_Hospice,_Leamington,_Ontario,_2025-08-02.jpg">CC BY-SA 4.0</a> · reutilizada de EnLogopedia</p>
+      </li>
+      <li class="sample-card">
+        <h3>Cuna <span class="sample-type">Foto</span></h3>
+        <div class="sample-compare">
+          <div><span class="sample-emoji" aria-hidden="true">🛏️</span><span class="sample-caption">Ahora (emoji)</span></div>
+          <div><img class="stimulus-image" src="imagenes/casa/cuna.webp" width="480" height="360" alt="Foto propuesta para «Cuna»" loading="eager" decoding="async"><span class="sample-caption">Propuesta · 64 KB</span></div>
+        </div>
+        <p class="sample-finding">BE-05: la cuna se mostraba como una cama.</p>
+        <p class="sample-credit">Xosema · <a href="https://commons.wikimedia.org/wiki/File:A_cradle_-_Una_cuna_-_Un_berce.JPG">CC BY-SA 4.0</a> · búsqueda en Commons</p>
+      </li>
+      <li class="sample-card">
+        <h3>Pala <span class="sample-type">Foto</span></h3>
+        <div class="sample-compare">
+          <div><span class="sample-emoji" aria-hidden="true">⛏️</span><span class="sample-caption">Ahora (emoji)</span></div>
+          <div><img class="stimulus-image" src="imagenes/objetos/pala.webp" width="406" height="480" alt="Foto propuesta para «Pala»" loading="eager" decoding="async"><span class="sample-caption">Propuesta · 4 KB</span></div>
+        </div>
+        <p class="sample-finding">BE-06: antes era un pico.</p>
+        <p class="sample-credit">Amada44 · <a href="https://commons.wikimedia.org/wiki/File:Black_Diamond_Avalanche_shovel_-_0877.jpg">CC BY-SA 4.0</a> · búsqueda en Commons</p>
+      </li>
+      <li class="sample-card">
+        <h3>Sopa <span class="sample-type">Foto</span></h3>
+        <div class="sample-compare">
+          <div><span class="sample-emoji" aria-hidden="true">🍲</span><span class="sample-caption">Ahora (emoji)</span></div>
+          <div><img class="stimulus-image" src="imagenes/alimentos/sopa.webp" width="480" height="348" alt="Foto propuesta para «Sopa»" loading="eager" decoding="async"><span class="sample-caption">Propuesta · 25 KB</span></div>
+        </div>
+        
+        <p class="sample-credit">Horacio Cambeiro · <a href="https://commons.wikimedia.org/wiki/File:Traditional_Vegetable_Soup_from_Argentina.jpg">CC BY-SA 3.0</a> · búsqueda en Commons</p>
+      </li>
+      <li class="sample-card">
+        <h3>Pino <span class="sample-type">Foto</span></h3>
+        <div class="sample-compare">
+          <div><span class="sample-emoji" aria-hidden="true">🌲</span><span class="sample-caption">Ahora (emoji)</span></div>
+          <div><img class="stimulus-image" src="imagenes/naturaleza/pino.webp" width="480" height="321" alt="Foto propuesta para «Pino»" loading="eager" decoding="async"><span class="sample-caption">Propuesta · 25 KB</span></div>
+        </div>
+        
+        <p class="sample-credit">Flocci Nivis · <a href="https://commons.wikimedia.org/wiki/File:20250708_Mirador_de_Chirche_04.jpg">CC BY 4.0</a> · búsqueda en Commons</p>
+      </li>
+      <li class="sample-card">
+        <h3>Teléfono <span class="sample-type">Foto</span></h3>
+        <div class="sample-compare">
+          <div><span class="sample-emoji" aria-hidden="true">☎️</span><span class="sample-caption">Ahora (emoji)</span></div>
+          <div><img class="stimulus-image" src="imagenes/casa/telefono.webp" width="298" height="480" alt="Foto propuesta para «Teléfono»" loading="eager" decoding="async"><span class="sample-caption">Propuesta · 16 KB</span></div>
+        </div>
+        
+        <p class="sample-credit">Friedrich Haag · <a href="https://commons.wikimedia.org/wiki/File:004_2018_07_18_Telefone.jpg">CC BY-SA 4.0</a> · búsqueda en Commons</p>
+      </li>
+      <li class="sample-card">
+        <h3>Fila <span class="sample-type">Ilustración</span></h3>
+        <div class="sample-compare">
+          <div><span class="sample-emoji" aria-hidden="true">🚶‍♀️🚶</span><span class="sample-caption">Ahora (emoji)</span></div>
+          <div><img class="stimulus-image" src="imagenes/acciones/fila.webp" width="339" height="480" alt="Ilustración propuesta para «Fila»" loading="eager" decoding="async"><span class="sample-caption">Propuesta · 9 KB</span></div>
+        </div>
+        <p class="sample-finding">BE-13: concepto poco fotografiable; se propone ilustración.</p>
+        <p class="sample-credit">Own work. · <a href="https://commons.wikimedia.org/wiki/File:Foremost_in_queue.svg">Public domain</a> · búsqueda en Commons</p>
+      </li>
+    </ul>
+
+    <h2>Propuesta de integración en los juegos</h2>
+    <p>La imagen sustituye al emoji dentro del mismo botón. El nombre accesible del botón no cambia y la imagen lleva <code>alt=""</code>, igual que hoy el emoji lleva <code>aria-hidden</code>.</p>
+    <section class="mock" aria-labelledby="mock-ident">
+      <h3 id="mock-ident">Identificación (opciones del conjunto cerrado)</h3>
+      <div class="mock-row">
+          <button type="button" class="identification-target" aria-label="Perro">
+            <span class="target-symbol" aria-hidden="true"><img class="stimulus-image" src="imagenes/animales/perro.webp" width="480" height="320" alt="" loading="eager" decoding="async"></span>
+            <strong class="identification-label">Perro</strong>
+          </button>
+          <button type="button" class="identification-target" aria-label="Teléfono">
+            <span class="target-symbol" aria-hidden="true"><img class="stimulus-image" src="imagenes/casa/telefono.webp" width="298" height="480" alt="" loading="eager" decoding="async"></span>
+            <strong class="identification-label">Teléfono</strong>
+          </button>
+          <button type="button" class="identification-target" aria-label="Taza">
+            <span class="target-symbol" aria-hidden="true"><img class="stimulus-image" src="imagenes/casa/taza.webp" width="480" height="339" alt="" loading="eager" decoding="async"></span>
+            <strong class="identification-label">Taza</strong>
+          </button>
+      </div>
+    </section>
+    <section class="mock" aria-labelledby="mock-pairs">
+      <h3 id="mock-pairs">Pares mínimos (formato de tarjeta; «cama» y «cuna» resuelven BE-05)</h3>
+      <div class="minimal-pair-options">
+          <button type="button" class="minimal-pair-target" aria-label="Cama">
+            <span class="minimal-pair-symbol" aria-hidden="true"><img class="stimulus-image" src="imagenes/casa/cama.webp" width="480" height="320" alt="" loading="eager" decoding="async"></span>
+            <strong class="minimal-pair-label">Cama</strong>
+          </button>
+          <button type="button" class="minimal-pair-target" aria-label="Cuna">
+            <span class="minimal-pair-symbol" aria-hidden="true"><img class="stimulus-image" src="imagenes/casa/cuna.webp" width="480" height="360" alt="" loading="eager" decoding="async"></span>
+            <strong class="minimal-pair-label">Cuna</strong>
+          </button>
+      </div>
+    </section>
+    <section class="mock" aria-labelledby="mock-memory">
+      <h3 id="mock-memory">Memory (cartas en modo imagen y palabra)</h3>
+      <div class="mock-row memory">
+          <button type="button" class="memory-card is-flipped" aria-label="Carta 1: mesa">
+            <span class="memory-card-symbol" aria-hidden="true"><img class="stimulus-image" src="imagenes/casa/mesa.webp" width="360" height="480" alt="" loading="eager" decoding="async"></span><span class="memory-card-caption" aria-hidden="true">Mesa</span>
+          </button>
+          <button type="button" class="memory-card is-flipped" aria-label="Carta 2: sopa">
+            <span class="memory-card-symbol" aria-hidden="true"><img class="stimulus-image" src="imagenes/alimentos/sopa.webp" width="480" height="348" alt="" loading="eager" decoding="async"></span><span class="memory-card-caption" aria-hidden="true">Sopa</span>
+          </button>
+          <button type="button" class="memory-card is-flipped" aria-label="Carta 3: pino">
+            <span class="memory-card-symbol" aria-hidden="true"><img class="stimulus-image" src="imagenes/naturaleza/pino.webp" width="480" height="321" alt="" loading="eager" decoding="async"></span><span class="memory-card-caption" aria-hidden="true">Pino</span>
+          </button>
+          <button type="button" class="memory-card" aria-label="Carta 4, boca abajo"><span class="memory-card-back" aria-hidden="true">?</span></button>
+      </div>
+    </section>
+
+    <h2>Créditos y procedencia</h2>
+    <div class="credits-wrap">
+      <table class="credits">
+        <caption class="sr-only">Autoría, licencia y procedencia de cada imagen</caption>
+        <thead><tr><th scope="col">Concepto</th><th scope="col">Autoría</th><th scope="col">Licencia</th><th scope="col">Archivo en Wikimedia Commons</th><th scope="col">Modificaciones</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Perro</th>
+            <td>Dktue</td>
+            <td><a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></td>
+            <td><a href="https://commons.wikimedia.org/wiki/File:Portrait_of_a_labrador_retriever.jpg">Portrait of a labrador retriever.jpg</a></td>
+            <td>Reducida a 480 × 320 px, fondo blanco y conversión a WebP (calidad 76).</td>
+          </tr>
+          <tr>
+            <th scope="row">Taza</th>
+            <td>Petar Milošević</td>
+            <td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td>
+            <td><a href="https://commons.wikimedia.org/wiki/File:Cup_of_coffee_(Serbian_cuisine,_Grand_kava).jpg">Cup of coffee (Serbian cuisine, Grand kava).jpg</a></td>
+            <td>Reducida a 480 × 339 px, fondo blanco y conversión a WebP (calidad 76).</td>
+          </tr>
+          <tr>
+            <th scope="row">Mesa</th>
+            <td>Vaibhavratnaparkhi</td>
+            <td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td>
+            <td><a href="https://commons.wikimedia.org/wiki/File:Dining_table_brown.jpg">Dining table brown.jpg</a></td>
+            <td>Reducida a 360 × 480 px, fondo blanco y conversión a WebP (calidad 76).</td>
+          </tr>
+          <tr>
+            <th scope="row">Cama</th>
+            <td>Marek Ślusarczyk (Tupungato) Photo portfolio</td>
+            <td><a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></td>
+            <td><a href="https://commons.wikimedia.org/wiki/File:44_Made_bed_with_richly_decorated_pillows_and_ornate_bedspread.jpg">44 Made bed with richly decorated pillows and ornate bedspread.jpg</a></td>
+            <td>Reducida a 480 × 320 px, fondo blanco y conversión a WebP (calidad 76).</td>
+          </tr>
+          <tr>
+            <th scope="row">Barco</th>
+            <td>Ludovic Péron</td>
+            <td><a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></td>
+            <td><a href="https://commons.wikimedia.org/wiki/File:Moonbeam_-_Brest_2008-10.jpg">Moonbeam - Brest 2008-10.jpg</a></td>
+            <td>Reducida a 480 × 320 px, fondo blanco y conversión a WebP (calidad 76).</td>
+          </tr>
+          <tr>
+            <th scope="row">Moto</th>
+            <td>Chris Woodrich</td>
+            <td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td>
+            <td><a href="https://commons.wikimedia.org/wiki/File:Honda_CMX500_Rebel_parked_at_Hogs_for_Hospice,_Leamington,_Ontario,_2025-08-02.jpg">Honda CMX500 Rebel parked at Hogs for Hospice, Leamington, Ontario, 2025-08-02.jpg</a></td>
+            <td>Reducida a 480 × 343 px, fondo blanco y conversión a WebP (calidad 76).</td>
+          </tr>
+          <tr>
+            <th scope="row">Cuna</th>
+            <td>Xosema</td>
+            <td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td>
+            <td><a href="https://commons.wikimedia.org/wiki/File:A_cradle_-_Una_cuna_-_Un_berce.JPG">A cradle - Una cuna - Un berce.JPG</a></td>
+            <td>Reducida a 480 × 360 px, fondo blanco y conversión a WebP (calidad 76).</td>
+          </tr>
+          <tr>
+            <th scope="row">Pala</th>
+            <td>Amada44</td>
+            <td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td>
+            <td><a href="https://commons.wikimedia.org/wiki/File:Black_Diamond_Avalanche_shovel_-_0877.jpg">Black Diamond Avalanche shovel - 0877.jpg</a></td>
+            <td>Reducida a 406 × 480 px, fondo blanco y conversión a WebP (calidad 76).</td>
+          </tr>
+          <tr>
+            <th scope="row">Sopa</th>
+            <td>Horacio Cambeiro</td>
+            <td><a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></td>
+            <td><a href="https://commons.wikimedia.org/wiki/File:Traditional_Vegetable_Soup_from_Argentina.jpg">Traditional Vegetable Soup from Argentina.jpg</a></td>
+            <td>Reducida a 480 × 348 px, fondo blanco y conversión a WebP (calidad 76).</td>
+          </tr>
+          <tr>
+            <th scope="row">Pino</th>
+            <td>Flocci Nivis</td>
+            <td><a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></td>
+            <td><a href="https://commons.wikimedia.org/wiki/File:20250708_Mirador_de_Chirche_04.jpg">20250708 Mirador de Chirche 04.jpg</a></td>
+            <td>Reducida a 480 × 321 px, fondo blanco y conversión a WebP (calidad 76).</td>
+          </tr>
+          <tr>
+            <th scope="row">Teléfono</th>
+            <td>Friedrich Haag</td>
+            <td><a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></td>
+            <td><a href="https://commons.wikimedia.org/wiki/File:004_2018_07_18_Telefone.jpg">004 2018 07 18 Telefone.jpg</a></td>
+            <td>Reducida a 298 × 480 px, fondo blanco y conversión a WebP (calidad 76).</td>
+          </tr>
+          <tr>
+            <th scope="row">Fila</th>
+            <td>Own work.</td>
+            <td><a href="https://commons.wikimedia.org/wiki/Commons:Licensing#Public_domain">Public domain</a></td>
+            <td><a href="https://commons.wikimedia.org/wiki/File:Foremost_in_queue.svg">Foremost in queue.svg</a></td>
+            <td>Reducida a 339 × 480 px, fondo blanco y conversión a WebP (calidad 76).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

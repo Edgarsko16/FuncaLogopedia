@@ -1,0 +1,1928 @@
+[
+  {
+    "id": "agua",
+    "etiqueta": "Agua",
+    "tipo": "estimulo",
+    "categoria": "naturaleza",
+    "juegos": [
+      "Memoria auditiva (sonidos)",
+      "Reconocimiento (solo audio y texto)"
+    ],
+    "emojis": [
+      "💧"
+    ],
+    "claves": [
+      "auditoryMemorySoundVisuals.water",
+      "soundNames.water"
+    ],
+    "audio": "sounds/water-flowing.mp3",
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "ambulancia",
+    "etiqueta": "Ambulancia",
+    "tipo": "estimulo",
+    "categoria": "transporte",
+    "juegos": [
+      "Memoria auditiva (sonidos)",
+      "Reconocimiento (solo audio y texto)"
+    ],
+    "emojis": [
+      "🚑"
+    ],
+    "claves": [
+      "auditoryMemorySoundVisuals.ambulance",
+      "soundNames.ambulance"
+    ],
+    "audio": "sounds/ambulance.wav",
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "aplausos",
+    "etiqueta": "Aplausos",
+    "tipo": "estimulo",
+    "categoria": "acciones",
+    "juegos": [
+      "Memoria auditiva (sonidos)",
+      "Reconocimiento (solo audio y texto)"
+    ],
+    "emojis": [
+      "👏"
+    ],
+    "claves": [
+      "auditoryMemorySoundVisuals.applause",
+      "soundNames.applause"
+    ],
+    "audio": "sounds/applause.wav",
+    "representacion": "ilustración",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "avion",
+    "etiqueta": "avión",
+    "tipo": "apoyo",
+    "categoria": "ling",
+    "juegos": [
+      "Sonidos de Ling (apoyo)"
+    ],
+    "emojis": [
+      "✈️"
+    ],
+    "claves": [
+      "lingSounds.a"
+    ],
+    "audio": null,
+    "representacion": "ilustración (apoyo de Ling)",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "bala",
+    "etiqueta": "Bala",
+    "tipo": "estimulo",
+    "categoria": "objetos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🔫"
+    ],
+    "claves": [
+      "minimalPairVisuals.bala"
+    ],
+    "audio": null,
+    "representacion": "revisión clínica",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-07"
+    ]
+  },
+  {
+    "id": "barco",
+    "etiqueta": "Barco",
+    "tipo": "estimulo",
+    "categoria": "transporte",
+    "juegos": [
+      "Pares mínimos",
+      "Identificación",
+      "Comprensión",
+      "Memoria auditiva (palabras)",
+      "Memory"
+    ],
+    "emojis": [
+      "⛵"
+    ],
+    "claves": [
+      "minimalPairVisuals.barco",
+      "identificationTargets.boat",
+      "comprehensionTargets.boat",
+      "auditoryMemoryWordVisuals.barco",
+      "memoryWords.barco"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": [
+      "BE-10"
+    ]
+  },
+  {
+    "id": "basta",
+    "etiqueta": "Basta",
+    "tipo": "estimulo",
+    "categoria": "acciones",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "✋"
+    ],
+    "claves": [
+      "minimalPairVisuals.basta"
+    ],
+    "audio": null,
+    "representacion": "ilustración",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-13"
+    ]
+  },
+  {
+    "id": "bata",
+    "etiqueta": "Bata",
+    "tipo": "estimulo",
+    "categoria": "ropa",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🥼"
+    ],
+    "claves": [
+      "minimalPairVisuals.bata"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "beso",
+    "etiqueta": "Beso",
+    "tipo": "estimulo",
+    "categoria": "cuerpo",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "💋"
+    ],
+    "claves": [
+      "minimalPairVisuals.beso"
+    ],
+    "audio": null,
+    "representacion": "ilustración",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "boca",
+    "etiqueta": "Boca",
+    "tipo": "estimulo",
+    "categoria": "cuerpo",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "👄"
+    ],
+    "claves": [
+      "minimalPairVisuals.boca"
+    ],
+    "audio": null,
+    "representacion": "foto sin persona identificable",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "bota",
+    "etiqueta": "Bota",
+    "tipo": "estimulo",
+    "categoria": "ropa",
+    "juegos": [
+      "Pares mínimos",
+      "Identificación"
+    ],
+    "emojis": [
+      "👢"
+    ],
+    "claves": [
+      "minimalPairVisuals.bota",
+      "identificationTargets.boot"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "buho",
+    "etiqueta": "búho",
+    "tipo": "apoyo",
+    "categoria": "ling",
+    "juegos": [
+      "Sonidos de Ling (apoyo)"
+    ],
+    "emojis": [
+      "🦉"
+    ],
+    "claves": [
+      "lingSounds.u"
+    ],
+    "audio": null,
+    "representacion": "ilustración (apoyo de Ling)",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "cama",
+    "etiqueta": "Cama",
+    "tipo": "estimulo",
+    "categoria": "casa",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🛌"
+    ],
+    "claves": [
+      "minimalPairVisuals.cama"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": [
+      "BE-05"
+    ]
+  },
+  {
+    "id": "cana",
+    "etiqueta": "Cana",
+    "tipo": "estimulo",
+    "categoria": "cuerpo",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "👩‍🦳"
+    ],
+    "claves": [
+      "minimalPairVisuals.cana"
+    ],
+    "audio": null,
+    "representacion": "ilustración",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "capa",
+    "etiqueta": "Capa",
+    "tipo": "estimulo",
+    "categoria": "ropa",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🦸"
+    ],
+    "claves": [
+      "minimalPairVisuals.capa"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-14"
+    ]
+  },
+  {
+    "id": "carta",
+    "etiqueta": "Carta",
+    "tipo": "estimulo",
+    "categoria": "objetos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "✉️"
+    ],
+    "claves": [
+      "minimalPairVisuals.carta"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "casa",
+    "etiqueta": "Casa",
+    "tipo": "estimulo",
+    "categoria": "casa",
+    "juegos": [
+      "Pares mínimos",
+      "Identificación",
+      "Memoria auditiva (palabras)",
+      "Memory"
+    ],
+    "emojis": [
+      "🏠"
+    ],
+    "claves": [
+      "minimalPairVisuals.casa",
+      "identificationTargets.house",
+      "auditoryMemoryWordVisuals.casa",
+      "memoryWords.casa"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "cata",
+    "etiqueta": "Cata",
+    "tipo": "estimulo",
+    "categoria": "alimentos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🍷"
+    ],
+    "claves": [
+      "minimalPairVisuals.cata"
+    ],
+    "audio": null,
+    "representacion": "revisión clínica",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-02"
+    ]
+  },
+  {
+    "id": "cloro",
+    "etiqueta": "Cloro",
+    "tipo": "estimulo",
+    "categoria": "casa",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🧴"
+    ],
+    "claves": [
+      "minimalPairVisuals.cloro"
+    ],
+    "audio": null,
+    "representacion": "revisión clínica",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-12"
+    ]
+  },
+  {
+    "id": "coche",
+    "etiqueta": "Coche",
+    "tipo": "estimulo",
+    "categoria": "transporte",
+    "juegos": [
+      "Identificación",
+      "Comprensión",
+      "Memoria auditiva (sonidos)",
+      "Reconocimiento (solo audio y texto)",
+      "Memoria auditiva (palabras)",
+      "Memory"
+    ],
+    "emojis": [
+      "🚗"
+    ],
+    "claves": [
+      "identificationTargets.car",
+      "comprehensionTargets.car",
+      "auditoryMemorySoundVisuals.car",
+      "soundNames.car",
+      "auditoryMemoryWordVisuals.coche",
+      "memoryWords.coche"
+    ],
+    "audio": "sounds/car-horn.mp3",
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "codo",
+    "etiqueta": "Codo",
+    "tipo": "estimulo",
+    "categoria": "cuerpo",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "💪"
+    ],
+    "claves": [
+      "minimalPairVisuals.codo"
+    ],
+    "audio": null,
+    "representacion": "foto sin persona identificable",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-14"
+    ]
+  },
+  {
+    "id": "copa",
+    "etiqueta": "Copa",
+    "tipo": "estimulo",
+    "categoria": "alimentos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🏆"
+    ],
+    "claves": [
+      "minimalPairVisuals.copa"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-14"
+    ]
+  },
+  {
+    "id": "coro",
+    "etiqueta": "Coro",
+    "tipo": "estimulo",
+    "categoria": "objetos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🎶"
+    ],
+    "claves": [
+      "minimalPairVisuals.coro"
+    ],
+    "audio": null,
+    "representacion": "ilustración",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-12"
+    ]
+  },
+  {
+    "id": "costa",
+    "etiqueta": "Costa",
+    "tipo": "estimulo",
+    "categoria": "naturaleza",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🏖️"
+    ],
+    "claves": [
+      "minimalPairVisuals.costa"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "cota",
+    "etiqueta": "Cota",
+    "tipo": "estimulo",
+    "categoria": "objetos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "📏"
+    ],
+    "claves": [
+      "minimalPairVisuals.cota"
+    ],
+    "audio": null,
+    "representacion": "ilustración",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-12"
+    ]
+  },
+  {
+    "id": "cuna",
+    "etiqueta": "Cuna",
+    "tipo": "estimulo",
+    "categoria": "casa",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🛏️"
+    ],
+    "claves": [
+      "minimalPairVisuals.cuna"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-05"
+    ]
+  },
+  {
+    "id": "cura",
+    "etiqueta": "Cura",
+    "tipo": "estimulo",
+    "categoria": "objetos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🩹"
+    ],
+    "claves": [
+      "minimalPairVisuals.cura"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-02"
+    ]
+  },
+  {
+    "id": "fila",
+    "etiqueta": "Fila",
+    "tipo": "estimulo",
+    "categoria": "acciones",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🚶‍♀️🚶"
+    ],
+    "claves": [
+      "minimalPairVisuals.fila"
+    ],
+    "audio": null,
+    "representacion": "ilustración",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "flor",
+    "etiqueta": "Flor",
+    "tipo": "estimulo",
+    "categoria": "naturaleza",
+    "juegos": [
+      "Memoria auditiva (palabras)",
+      "Memory"
+    ],
+    "emojis": [
+      "🌸"
+    ],
+    "claves": [
+      "auditoryMemoryWordVisuals.flor",
+      "memoryWords.flor"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "foca",
+    "etiqueta": "Foca",
+    "tipo": "estimulo",
+    "categoria": "animales",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🦭"
+    ],
+    "claves": [
+      "minimalPairVisuals.foca"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "foto",
+    "etiqueta": "Foto",
+    "tipo": "estimulo",
+    "categoria": "casa",
+    "juegos": [
+      "Pares mínimos",
+      "Identificación"
+    ],
+    "emojis": [
+      "🖼️"
+    ],
+    "claves": [
+      "minimalPairVisuals.foto",
+      "identificationTargets.photo"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-09"
+    ]
+  },
+  {
+    "id": "fresa",
+    "etiqueta": "Fresa",
+    "tipo": "estimulo",
+    "categoria": "alimentos",
+    "juegos": [
+      "Identificación"
+    ],
+    "emojis": [
+      "🍓"
+    ],
+    "claves": [
+      "identificationTargets.strawberry"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "gasa",
+    "etiqueta": "Gasa",
+    "tipo": "estimulo",
+    "categoria": "objetos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🩹"
+    ],
+    "claves": [
+      "minimalPairVisuals.gasa"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-02"
+    ]
+  },
+  {
+    "id": "gato",
+    "etiqueta": "Gato",
+    "tipo": "estimulo",
+    "categoria": "animales",
+    "juegos": [
+      "Pares mínimos",
+      "Identificación",
+      "Memoria auditiva (palabras)",
+      "Memory"
+    ],
+    "emojis": [
+      "🐈"
+    ],
+    "claves": [
+      "minimalPairVisuals.gato",
+      "identificationTargets.cat",
+      "auditoryMemoryWordVisuals.gato",
+      "memoryWords.gato"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "lata",
+    "etiqueta": "Lata",
+    "tipo": "estimulo",
+    "categoria": "alimentos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🥫"
+    ],
+    "claves": [
+      "minimalPairVisuals.lata"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "libro",
+    "etiqueta": "Libro",
+    "tipo": "estimulo",
+    "categoria": "casa",
+    "juegos": [
+      "Memoria auditiva (palabras)",
+      "Memory"
+    ],
+    "emojis": [
+      "📘"
+    ],
+    "claves": [
+      "auditoryMemoryWordVisuals.libro",
+      "memoryWords.libro"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "llama",
+    "etiqueta": "Llama",
+    "tipo": "estimulo",
+    "categoria": "animales",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🦙"
+    ],
+    "claves": [
+      "minimalPairVisuals.llama"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "llave",
+    "etiqueta": "Llave",
+    "tipo": "estimulo",
+    "categoria": "casa",
+    "juegos": [
+      "Memoria auditiva (palabras)",
+      "Memory"
+    ],
+    "emojis": [
+      "🔑"
+    ],
+    "claves": [
+      "auditoryMemoryWordVisuals.llave",
+      "memoryWords.llave"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "lluvia",
+    "etiqueta": "Lluvia",
+    "tipo": "estimulo",
+    "categoria": "naturaleza",
+    "juegos": [
+      "Memoria auditiva (sonidos)",
+      "Reconocimiento (solo audio y texto)"
+    ],
+    "emojis": [
+      "🌧️"
+    ],
+    "claves": [
+      "auditoryMemorySoundVisuals.rain",
+      "soundNames.rain"
+    ],
+    "audio": "sounds/rain.wav",
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "luna",
+    "etiqueta": "Luna",
+    "tipo": "estimulo",
+    "categoria": "naturaleza",
+    "juegos": [
+      "Pares mínimos",
+      "Memoria auditiva (palabras)",
+      "Memory"
+    ],
+    "emojis": [
+      "🌙"
+    ],
+    "claves": [
+      "minimalPairVisuals.luna",
+      "auditoryMemoryWordVisuals.luna",
+      "memoryWords.luna"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "manzana",
+    "etiqueta": "Manzana",
+    "tipo": "estimulo",
+    "categoria": "alimentos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🍎"
+    ],
+    "claves": [
+      "minimalPairVisuals.manzana"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "mapa",
+    "etiqueta": "Mapa",
+    "tipo": "estimulo",
+    "categoria": "objetos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🗺️"
+    ],
+    "claves": [
+      "minimalPairVisuals.mapa"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "masa",
+    "etiqueta": "Masa",
+    "tipo": "estimulo",
+    "categoria": "alimentos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🍞"
+    ],
+    "claves": [
+      "minimalPairVisuals.masa"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-02"
+    ]
+  },
+  {
+    "id": "mata",
+    "etiqueta": "Mata",
+    "tipo": "estimulo",
+    "categoria": "naturaleza",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🌱"
+    ],
+    "claves": [
+      "minimalPairVisuals.mata"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-14"
+    ]
+  },
+  {
+    "id": "mesa",
+    "etiqueta": "Mesa",
+    "tipo": "estimulo",
+    "categoria": "casa",
+    "juegos": [
+      "Pares mínimos",
+      "Identificación",
+      "Memoria auditiva (palabras)"
+    ],
+    "emojis": [
+      "🍽️",
+      "🪑"
+    ],
+    "claves": [
+      "minimalPairVisuals.mesa",
+      "identificationTargets.table",
+      "auditoryMemoryWordVisuals.mesa"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": [
+      "BE-01",
+      "BE-02"
+    ]
+  },
+  {
+    "id": "moto",
+    "etiqueta": "Moto",
+    "tipo": "estimulo",
+    "categoria": "transporte",
+    "juegos": [
+      "Pares mínimos",
+      "Identificación",
+      "Memoria auditiva (palabras)",
+      "Memory"
+    ],
+    "emojis": [
+      "🏍️"
+    ],
+    "claves": [
+      "minimalPairVisuals.moto",
+      "identificationTargets.motorcycle",
+      "auditoryMemoryWordVisuals.moto",
+      "memoryWords.moto"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": [
+      "BE-03"
+    ]
+  },
+  {
+    "id": "motocicleta",
+    "etiqueta": "Motocicleta",
+    "tipo": "estimulo",
+    "categoria": "transporte",
+    "juegos": [
+      "Comprensión",
+      "Memoria auditiva (sonidos)",
+      "Reconocimiento (solo audio y texto)"
+    ],
+    "emojis": [
+      "🏍️"
+    ],
+    "claves": [
+      "comprehensionTargets.motorcycle",
+      "auditoryMemorySoundVisuals.motorcycle",
+      "soundNames.motorcycle"
+    ],
+    "audio": "sounds/motorcycle.wav",
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-03"
+    ]
+  },
+  {
+    "id": "paga",
+    "etiqueta": "Paga",
+    "tipo": "estimulo",
+    "categoria": "objetos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "💶"
+    ],
+    "claves": [
+      "minimalPairVisuals.paga"
+    ],
+    "audio": null,
+    "representacion": "ilustración",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-12"
+    ]
+  },
+  {
+    "id": "pajaro",
+    "etiqueta": "Pájaro",
+    "tipo": "estimulo",
+    "categoria": "animales",
+    "juegos": [
+      "Identificación",
+      "Comprensión"
+    ],
+    "emojis": [
+      "🐦"
+    ],
+    "claves": [
+      "identificationTargets.bird",
+      "comprehensionTargets.bird"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-02",
+      "BE-04"
+    ]
+  },
+  {
+    "id": "pajaros",
+    "etiqueta": "Pájaros",
+    "tipo": "estimulo",
+    "categoria": "animales",
+    "juegos": [
+      "Memoria auditiva (sonidos)",
+      "Reconocimiento (solo audio y texto)"
+    ],
+    "emojis": [
+      "🐦"
+    ],
+    "claves": [
+      "auditoryMemorySoundVisuals.birds",
+      "soundNames.birds"
+    ],
+    "audio": "sounds/birds.wav",
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-02",
+      "BE-04"
+    ]
+  },
+  {
+    "id": "pala",
+    "etiqueta": "Pala",
+    "tipo": "estimulo",
+    "categoria": "objetos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "⛏️"
+    ],
+    "claves": [
+      "minimalPairVisuals.pala"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-06"
+    ]
+  },
+  {
+    "id": "palo",
+    "etiqueta": "Palo",
+    "tipo": "estimulo",
+    "categoria": "naturaleza",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🪵"
+    ],
+    "claves": [
+      "minimalPairVisuals.palo"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-14"
+    ]
+  },
+  {
+    "id": "pan",
+    "etiqueta": "Pan",
+    "tipo": "estimulo",
+    "categoria": "alimentos",
+    "juegos": [
+      "Memoria auditiva (palabras)",
+      "Memory"
+    ],
+    "emojis": [
+      "🍞"
+    ],
+    "claves": [
+      "auditoryMemoryWordVisuals.pan",
+      "memoryWords.pan"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": [
+      "BE-02"
+    ]
+  },
+  {
+    "id": "pasa",
+    "etiqueta": "Pasa",
+    "tipo": "estimulo",
+    "categoria": "alimentos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🍇"
+    ],
+    "claves": [
+      "minimalPairVisuals.pasa"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "pata",
+    "etiqueta": "Pata",
+    "tipo": "estimulo",
+    "categoria": "cuerpo",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🐾"
+    ],
+    "claves": [
+      "minimalPairVisuals.pata"
+    ],
+    "audio": null,
+    "representacion": "foto sin persona identificable",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-14"
+    ]
+  },
+  {
+    "id": "pato",
+    "etiqueta": "Pato",
+    "tipo": "estimulo",
+    "categoria": "animales",
+    "juegos": [
+      "Pares mínimos",
+      "Identificación",
+      "Memoria auditiva (palabras)",
+      "Memory"
+    ],
+    "emojis": [
+      "🦆"
+    ],
+    "claves": [
+      "minimalPairVisuals.pato",
+      "identificationTargets.duck",
+      "auditoryMemoryWordVisuals.pato",
+      "memoryWords.pato"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "pelo",
+    "etiqueta": "Pelo",
+    "tipo": "estimulo",
+    "categoria": "cuerpo",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "💇"
+    ],
+    "claves": [
+      "minimalPairVisuals.pelo"
+    ],
+    "audio": null,
+    "representacion": "foto sin persona identificable",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-14"
+    ]
+  },
+  {
+    "id": "pelota",
+    "etiqueta": "Pelota",
+    "tipo": "estimulo",
+    "categoria": "objetos",
+    "juegos": [
+      "Identificación",
+      "Memoria auditiva (palabras)",
+      "Memory"
+    ],
+    "emojis": [
+      "⚽"
+    ],
+    "claves": [
+      "identificationTargets.ball",
+      "auditoryMemoryWordVisuals.pelota",
+      "memoryWords.pelota"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "pena",
+    "etiqueta": "Pena",
+    "tipo": "estimulo",
+    "categoria": "acciones",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "😢"
+    ],
+    "claves": [
+      "minimalPairVisuals.pena"
+    ],
+    "audio": null,
+    "representacion": "ilustración",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-13"
+    ]
+  },
+  {
+    "id": "pera",
+    "etiqueta": "Pera",
+    "tipo": "estimulo",
+    "categoria": "alimentos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🍐"
+    ],
+    "claves": [
+      "minimalPairVisuals.pera"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "perro",
+    "etiqueta": "Perro",
+    "tipo": "estimulo",
+    "categoria": "animales",
+    "juegos": [
+      "Identificación",
+      "Comprensión",
+      "Memoria auditiva (sonidos)",
+      "Reconocimiento (solo audio y texto)",
+      "Memoria auditiva (palabras)",
+      "Memory"
+    ],
+    "emojis": [
+      "🐕"
+    ],
+    "claves": [
+      "identificationTargets.dog",
+      "comprehensionTargets.dog",
+      "auditoryMemorySoundVisuals.dog",
+      "soundNames.dog",
+      "auditoryMemoryWordVisuals.perro",
+      "memoryWords.perro"
+    ],
+    "audio": "sounds/dog-bark.mp3",
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "pesa",
+    "etiqueta": "Pesa",
+    "tipo": "estimulo",
+    "categoria": "objetos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🏋️"
+    ],
+    "claves": [
+      "minimalPairVisuals.pesa"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "peso",
+    "etiqueta": "Peso",
+    "tipo": "estimulo",
+    "categoria": "objetos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "⚖️"
+    ],
+    "claves": [
+      "minimalPairVisuals.peso"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "pez",
+    "etiqueta": "Pez",
+    "tipo": "estimulo",
+    "categoria": "animales",
+    "juegos": [
+      "Identificación",
+      "Comprensión",
+      "Memoria auditiva (palabras)",
+      "Memory"
+    ],
+    "emojis": [
+      "🐟"
+    ],
+    "claves": [
+      "identificationTargets.fish",
+      "comprehensionTargets.fish",
+      "auditoryMemoryWordVisuals.pez",
+      "memoryWords.pez"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "pila",
+    "etiqueta": "Pila",
+    "tipo": "estimulo",
+    "categoria": "casa",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🔋"
+    ],
+    "claves": [
+      "minimalPairVisuals.pila"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "pino",
+    "etiqueta": "Pino",
+    "tipo": "estimulo",
+    "categoria": "naturaleza",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🌲"
+    ],
+    "claves": [
+      "minimalPairVisuals.pino"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "pisa",
+    "etiqueta": "Pisa",
+    "tipo": "estimulo",
+    "categoria": "acciones",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "👣"
+    ],
+    "claves": [
+      "minimalPairVisuals.pisa"
+    ],
+    "audio": null,
+    "representacion": "ilustración",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-13"
+    ]
+  },
+  {
+    "id": "pito",
+    "etiqueta": "Pito",
+    "tipo": "estimulo",
+    "categoria": "objetos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "📯"
+    ],
+    "claves": [
+      "minimalPairVisuals.pito"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-14"
+    ]
+  },
+  {
+    "id": "plaga",
+    "etiqueta": "Plaga",
+    "tipo": "estimulo",
+    "categoria": "objetos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🐜"
+    ],
+    "claves": [
+      "minimalPairVisuals.plaga"
+    ],
+    "audio": null,
+    "representacion": "ilustración",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-12"
+    ]
+  },
+  {
+    "id": "plato",
+    "etiqueta": "Plato",
+    "tipo": "estimulo",
+    "categoria": "alimentos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🍽️"
+    ],
+    "claves": [
+      "minimalPairVisuals.plato"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": [
+      "BE-02"
+    ]
+  },
+  {
+    "id": "presa",
+    "etiqueta": "Presa",
+    "tipo": "estimulo",
+    "categoria": "objetos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🔒"
+    ],
+    "claves": [
+      "minimalPairVisuals.presa"
+    ],
+    "audio": null,
+    "representacion": "revisión clínica",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-08"
+    ]
+  },
+  {
+    "id": "prisa",
+    "etiqueta": "Prisa",
+    "tipo": "estimulo",
+    "categoria": "acciones",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🏃"
+    ],
+    "claves": [
+      "minimalPairVisuals.prisa"
+    ],
+    "audio": null,
+    "representacion": "ilustración",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-13"
+    ]
+  },
+  {
+    "id": "puerta",
+    "etiqueta": "Puerta",
+    "tipo": "estimulo",
+    "categoria": "casa",
+    "juegos": [
+      "Identificación",
+      "Comprensión",
+      "Memoria auditiva (sonidos)",
+      "Reconocimiento (solo audio y texto)",
+      "Memoria auditiva (palabras)",
+      "Memory"
+    ],
+    "emojis": [
+      "🚪"
+    ],
+    "claves": [
+      "identificationTargets.door",
+      "comprehensionTargets.door",
+      "auditoryMemorySoundVisuals.door",
+      "soundNames.door",
+      "auditoryMemoryWordVisuals.puerta",
+      "memoryWords.puerta"
+    ],
+    "audio": "sounds/door.wav",
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "que-rico",
+    "etiqueta": "¡qué rico!",
+    "tipo": "apoyo",
+    "categoria": "ling",
+    "juegos": [
+      "Sonidos de Ling (apoyo)"
+    ],
+    "emojis": [
+      "😋"
+    ],
+    "claves": [
+      "lingSounds.m"
+    ],
+    "audio": null,
+    "representacion": "ilustración (apoyo de Ling)",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "rama",
+    "etiqueta": "Rama",
+    "tipo": "estimulo",
+    "categoria": "naturaleza",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🌿"
+    ],
+    "claves": [
+      "minimalPairVisuals.rama"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-14"
+    ]
+  },
+  {
+    "id": "rata",
+    "etiqueta": "Rata",
+    "tipo": "estimulo",
+    "categoria": "animales",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🐀"
+    ],
+    "claves": [
+      "minimalPairVisuals.rata"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "raton",
+    "etiqueta": "ratón",
+    "tipo": "apoyo",
+    "categoria": "ling",
+    "juegos": [
+      "Sonidos de Ling (apoyo)"
+    ],
+    "emojis": [
+      "🐭"
+    ],
+    "claves": [
+      "lingSounds.i"
+    ],
+    "audio": null,
+    "representacion": "ilustración (apoyo de Ling)",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "reloj",
+    "etiqueta": "Reloj",
+    "tipo": "estimulo",
+    "categoria": "casa",
+    "juegos": [
+      "Identificación",
+      "Comprensión",
+      "Memoria auditiva (sonidos)",
+      "Reconocimiento (solo audio y texto)",
+      "Memoria auditiva (palabras)",
+      "Memory"
+    ],
+    "emojis": [
+      "🕒"
+    ],
+    "claves": [
+      "identificationTargets.clock",
+      "comprehensionTargets.clock",
+      "auditoryMemorySoundVisuals.clock",
+      "soundNames.clock",
+      "auditoryMemoryWordVisuals.reloj",
+      "memoryWords.reloj"
+    ],
+    "audio": "sounds/clock.wav",
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "saco",
+    "etiqueta": "Saco",
+    "tipo": "estimulo",
+    "categoria": "ropa",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🧥"
+    ],
+    "claves": [
+      "minimalPairVisuals.saco"
+    ],
+    "audio": null,
+    "representacion": "revisión clínica",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-11"
+    ]
+  },
+  {
+    "id": "serpiente",
+    "etiqueta": "serpiente",
+    "tipo": "apoyo",
+    "categoria": "ling",
+    "juegos": [
+      "Sonidos de Ling (apoyo)"
+    ],
+    "emojis": [
+      "🐍"
+    ],
+    "claves": [
+      "lingSounds.s"
+    ],
+    "audio": null,
+    "representacion": "ilustración (apoyo de Ling)",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "silencio",
+    "etiqueta": "silencio",
+    "tipo": "apoyo",
+    "categoria": "ling",
+    "juegos": [
+      "Sonidos de Ling (apoyo)"
+    ],
+    "emojis": [
+      "🤫"
+    ],
+    "claves": [
+      "lingSounds.sh"
+    ],
+    "audio": null,
+    "representacion": "ilustración (apoyo de Ling)",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "sopa",
+    "etiqueta": "Sopa",
+    "tipo": "estimulo",
+    "categoria": "alimentos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🍲"
+    ],
+    "claves": [
+      "minimalPairVisuals.sopa"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "taco",
+    "etiqueta": "Taco",
+    "tipo": "estimulo",
+    "categoria": "alimentos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🌮"
+    ],
+    "claves": [
+      "minimalPairVisuals.taco"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "tapa",
+    "etiqueta": "Tapa",
+    "tipo": "estimulo",
+    "categoria": "casa",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🫙"
+    ],
+    "claves": [
+      "minimalPairVisuals.tapa"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-14"
+    ]
+  },
+  {
+    "id": "taza",
+    "etiqueta": "Taza",
+    "tipo": "estimulo",
+    "categoria": "alimentos",
+    "juegos": [
+      "Pares mínimos",
+      "Identificación",
+      "Memoria auditiva (palabras)",
+      "Memory"
+    ],
+    "emojis": [
+      "☕"
+    ],
+    "claves": [
+      "minimalPairVisuals.taza",
+      "identificationTargets.cup",
+      "auditoryMemoryWordVisuals.taza",
+      "memoryWords.taza"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": true,
+    "hallazgos": []
+  },
+  {
+    "id": "telefono",
+    "etiqueta": "Teléfono",
+    "tipo": "estimulo",
+    "categoria": "casa",
+    "juegos": [
+      "Identificación",
+      "Comprensión",
+      "Memoria auditiva (sonidos)",
+      "Reconocimiento (solo audio y texto)"
+    ],
+    "emojis": [
+      "☎️"
+    ],
+    "claves": [
+      "identificationTargets.phone",
+      "comprehensionTargets.phone",
+      "auditoryMemorySoundVisuals.phone",
+      "soundNames.phone"
+    ],
+    "audio": "sounds/telephone-ring.mp3",
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "timbre",
+    "etiqueta": "Timbre",
+    "tipo": "estimulo",
+    "categoria": "casa",
+    "juegos": [
+      "Memoria auditiva (sonidos)",
+      "Reconocimiento (solo audio y texto)"
+    ],
+    "emojis": [
+      "🔔"
+    ],
+    "claves": [
+      "auditoryMemorySoundVisuals.bell",
+      "soundNames.bell"
+    ],
+    "audio": "sounds/doorbell.mp3",
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "toro",
+    "etiqueta": "Toro",
+    "tipo": "estimulo",
+    "categoria": "animales",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🐂"
+    ],
+    "claves": [
+      "minimalPairVisuals.toro"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": []
+  },
+  {
+    "id": "velo",
+    "etiqueta": "Velo",
+    "tipo": "estimulo",
+    "categoria": "ropa",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "👰"
+    ],
+    "claves": [
+      "minimalPairVisuals.velo"
+    ],
+    "audio": null,
+    "representacion": "ilustración",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-14"
+    ]
+  },
+  {
+    "id": "vino",
+    "etiqueta": "Vino",
+    "tipo": "estimulo",
+    "categoria": "alimentos",
+    "juegos": [
+      "Pares mínimos"
+    ],
+    "emojis": [
+      "🍷"
+    ],
+    "claves": [
+      "minimalPairVisuals.vino"
+    ],
+    "audio": null,
+    "representacion": "foto",
+    "enEnLogopedia": false,
+    "hallazgos": [
+      "BE-02"
+    ]
+  }
+]

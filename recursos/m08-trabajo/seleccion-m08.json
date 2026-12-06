@@ -1,0 +1,191 @@
+[
+ {
+  "id": "agua",
+  "etiqueta": "Agua",
+  "categoria": "naturaleza",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Blue glass with carbonated water.jpg",
+  "observaciones": "Vaso de agua visto desde arriba."
+ },
+ {
+  "id": "ambulancia",
+  "etiqueta": "Ambulancia",
+  "categoria": "transporte",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Chevrolet Damas in the ambulance service. Bukhara, Uzbekistan.jpg",
+  "observaciones": "Ambulancia blanca tipo furgoneta; rótulos en turco poco visibles."
+ },
+ {
+  "id": "barco",
+  "etiqueta": "Barco",
+  "categoria": "transporte",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Blue fishing boat harbour Eretria Euboea Greece.jpg",
+  "observaciones": "Barca de pesca azul en el puerto, sin velas. Resuelve BE-10."
+ },
+ {
+  "id": "bata",
+  "etiqueta": "Bata",
+  "categoria": "ropa",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Lab coats.jpg",
+  "observaciones": "Varias batas blancas de laboratorio en perchas."
+ },
+ {
+  "id": "boca",
+  "etiqueta": "Boca",
+  "categoria": "cuerpo",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Pink Pout (16795048267).jpg",
+  "observaciones": "Labios en primer plano, sin persona identificable."
+ },
+ {
+  "id": "buho",
+  "etiqueta": "Búho",
+  "categoria": "ling",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Сова сіра.jpg",
+  "observaciones": "Cárabo posado en un tronco (apoyo de Ling)."
+ },
+ {
+  "id": "carta",
+  "etiqueta": "Carta",
+  "categoria": "objetos",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Sprechender Brief -- 2015 -- 6004.jpg",
+  "observaciones": "Sobre de papel marrón con texto impreso en alemán."
+ },
+ {
+  "id": "casa",
+  "etiqueta": "Casa",
+  "categoria": "casa",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Isolated white house in dry grassland at El Dátil, Margarita Island, Venezuela.jpg",
+  "observaciones": "Casa blanca de una planta con palmeras."
+ },
+ {
+  "id": "copa",
+  "etiqueta": "Copa",
+  "categoria": "alimentos",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:2020 10 10 017 Tour de Vin.jpg",
+  "observaciones": "Copa de vino vacía sobre un poste en un viñedo. Distinta del vino (botella)."
+ },
+ {
+  "id": "costa",
+  "etiqueta": "Costa",
+  "categoria": "naturaleza",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Лисья бухта, восточная граница, Крым, Crimea.jpg",
+  "observaciones": "Costa rocosa con el mar en calma."
+ },
+ {
+  "id": "cura",
+  "etiqueta": "Cura",
+  "categoria": "objetos",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Heftpflaster Cosmopor E 04 (fcm).jpg",
+  "observaciones": "Tirita blanca sobre fondo neutro."
+ },
+ {
+  "id": "masa",
+  "etiqueta": "Masa",
+  "categoria": "alimentos",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Xərək çörəyi üçün kündə.jpg",
+  "observaciones": "Bola de masa de pan sobre un paño."
+ },
+ {
+  "id": "mata",
+  "etiqueta": "Mata",
+  "categoria": "naturaleza",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Acer bush on Gurney Drive, Hampstead Garden Suburb - geograph.org.uk - 6823560.jpg",
+  "observaciones": "Mata de hojas rojas en un jardín."
+ },
+ {
+  "id": "pajaros",
+  "etiqueta": "Pájaros",
+  "categoria": "animales",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Three House sparrows in Norway.jpg",
+  "observaciones": "Tres gorriones en el suelo: varios pájaros (BE-04)."
+ },
+ {
+  "id": "palo",
+  "etiqueta": "Palo",
+  "categoria": "naturaleza",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Walking stick MET 27.3.45.jpeg",
+  "observaciones": "Un palo de madera fino sobre fondo claro."
+ },
+ {
+  "id": "pasa",
+  "etiqueta": "Pasa",
+  "categoria": "alimentos",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:2023 Rodzynki (1).jpg",
+  "observaciones": "Pasas en un plato blanco."
+ },
+ {
+  "id": "pata",
+  "etiqueta": "Pata",
+  "categoria": "cuerpo",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Cloven paw - Dog.jpg",
+  "observaciones": "Pata de perro en primer plano (BE-14)."
+ },
+ {
+  "id": "pesa",
+  "etiqueta": "Pesa",
+  "categoria": "objetos",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Kurzhanteln 2 x 15 kg 2v2.jpg",
+  "observaciones": "Dos mancuernas con discos."
+ },
+ {
+  "id": "peso",
+  "etiqueta": "Peso",
+  "categoria": "objetos",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Weighing scale BW 2012-01-14 16-44-55 5-01 5-07.jpg",
+  "observaciones": "Báscula de cocina antigua con peras."
+ },
+ {
+  "id": "pila",
+  "etiqueta": "Pila",
+  "categoria": "casa",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:AA VARTA battery-side PNr°0783.jpg",
+  "observaciones": "Pila AA; se ve parte de la marca."
+ },
+ {
+  "id": "pito",
+  "etiqueta": "Pito",
+  "categoria": "objetos",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Ca 1930s British Acme whistle by J Hudson and Co.jpg",
+  "observaciones": "Silbato metálico."
+ }
+]
