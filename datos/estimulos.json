@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "actualizado": "06/12/2026",
+  "actualizado": "07/12/2026",
   "descripcion": "Banco unificado de estímulos de FUNCAUDIO (M-07). Fuente única: este archivo. tools/estimulos/generar-banco.mjs lo valida y genera public/estimulos-datos.js.",
   "estados": {
     "revisionTecnica": {
@@ -35,8 +35,8 @@
       "imagen": {
         "src": "images/estimulos/naturaleza/agua.webp",
         "ancho": 480,
-        "alto": 480,
-        "bytes": 29984,
+        "alto": 360,
+        "bytes": 12852,
         "tipo": "foto",
         "credito": "IMG-agua"
       },
@@ -47,8 +47,8 @@
       "hallazgos": [],
       "representacion": "foto",
       "revisionTecnica": {
-        "estado": "pendiente",
-        "motivo": "Vaso visto desde arriba: se lee como un círculo azul más que como agua."
+        "estado": "apta",
+        "motivo": "M-08.1 (07/12/2026): chorro de agua saliendo de un grifo; encaja con el sonido de agua corriendo. Sustituye al vaso visto desde arriba y a la gota del emoji."
       },
       "validacionClinica": {
         "estado": "pendiente",
@@ -423,17 +423,17 @@
       "imagen": {
         "src": "images/estimulos/objetos/carta.webp",
         "ancho": 480,
-        "alto": 471,
-        "bytes": 25008,
-        "tipo": "foto",
+        "alto": 480,
+        "bytes": 2910,
+        "tipo": "ilustracion",
         "credito": "IMG-carta"
       },
       "audio": null,
       "hallazgos": [],
       "representacion": "foto",
       "revisionTecnica": {
-        "estado": "pendiente",
-        "motivo": "El sobre lleva texto impreso en alemán bien visible."
+        "estado": "apta",
+        "motivo": "M-08.1 (07/12/2026): ilustración de un sobre abierto con una carta, sin texto. Sustituye al sobre con texto impreso en alemán."
       },
       "validacionClinica": {
         "estado": "pendiente",
@@ -566,9 +566,9 @@
       "emoji": "🏆",
       "imagen": {
         "src": "images/estimulos/alimentos/copa.webp",
-        "ancho": 339,
+        "ancho": 360,
         "alto": 480,
-        "bytes": 16184,
+        "bytes": 6280,
         "tipo": "foto",
         "credito": "IMG-copa"
       },
@@ -578,8 +578,8 @@
       ],
       "representacion": "foto",
       "revisionTecnica": {
-        "estado": "pendiente",
-        "motivo": "La copa ocupa poca parte de la imagen; el poste y el viñedo distraen."
+        "estado": "apta",
+        "motivo": "M-08.1 (07/12/2026): copa de vino aislada sobre fondo blanco; resuelve BE-14 (el emoji era un trofeo). Contiene vino tinto: valorar en CLI-04 si se prefiere una copa vacía para población infantil."
       },
       "validacionClinica": {
         "estado": "pendiente",
@@ -1050,8 +1050,8 @@
       "imagen": {
         "src": "images/estimulos/alimentos/manzana.webp",
         "ancho": 480,
-        "alto": 418,
-        "bytes": 77056,
+        "alto": 435,
+        "bytes": 19618,
         "tipo": "foto",
         "credito": "IMG-manzana"
       },
@@ -1059,8 +1059,8 @@
       "hallazgos": [],
       "representacion": "foto",
       "revisionTecnica": {
-        "estado": "pendiente",
-        "motivo": "Cesta con muchas manzanas: representa «manzanas» más que «manzana». Buscar una sola manzana."
+        "estado": "apta",
+        "motivo": "M-08.1 (07/12/2026): una sola manzana roja, entera y sobre fondo blanco. Sustituye a la cesta con muchas manzanas."
       },
       "validacionClinica": {
         "estado": "pendiente",
@@ -1692,18 +1692,18 @@
       "emoji": "🔋",
       "imagen": {
         "src": "images/estimulos/casa/pila.webp",
-        "ancho": 179,
+        "ancho": 367,
         "alto": 480,
-        "bytes": 7260,
-        "tipo": "foto",
+        "bytes": 7642,
+        "tipo": "ilustracion",
         "credito": "IMG-pila"
       },
       "audio": null,
       "hallazgos": [],
       "representacion": "foto",
       "revisionTecnica": {
-        "estado": "pendiente",
-        "motivo": "Se ve la marca del fabricante."
+        "estado": "apta",
+        "motivo": "M-08.1 (07/12/2026): ilustración de una pila genérica, sin marca ni texto. Sustituye a la foto con la marca del fabricante. Los colores recuerdan a una marca conocida: valorar en CLI-04."
       },
       "validacionClinica": {
         "estado": "pendiente",
@@ -2993,19 +2993,19 @@
       "tipo": "imagen",
       "concepto": "manzana",
       "archivo": "images/estimulos/alimentos/manzana.webp",
-      "titulo": "File:Apples in basket 2018 G1.jpg",
-      "autor": "George Chernilevsky",
+      "titulo": "File:Red Apple.jpg",
+      "autor": "Abhijit Tembhekar from Mumbai, India",
       "fuente": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Apples_in_basket_2018_G1.jpg",
-      "licencia": "Public domain",
-      "urlLicencia": "https://commons.wikimedia.org/wiki/Commons:Licensing#Public_domain",
-      "atribucionObligatoria": false,
-      "fechaConsulta": "06/12/2026",
-      "modificaciones": "Reducida a 480 × 418 px, fondo blanco y conversión a WebP (calidad 76).",
-      "procedencia": "enlogopedia",
+      "url": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+      "licencia": "CC BY 2.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "07/12/2026",
+      "modificaciones": "Reducida a 480 × 435 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
       "origen": "commons",
       "restricciones": "",
-      "observaciones": "Reutilizada de EnLogopedia. Cesta de mimbre llena de manzanas rojas sobre la hierba."
+      "observaciones": "Una sola manzana roja sobre fondo blanco (M-08.1)."
     },
     "IMG-pera": {
       "tipo": "imagen",
@@ -3443,19 +3443,19 @@
       "tipo": "imagen",
       "concepto": "agua",
       "archivo": "images/estimulos/naturaleza/agua.webp",
-      "titulo": "File:Blue glass with carbonated water.jpg",
-      "autor": "W.carter",
+      "titulo": "File:Flowingtap.jpg",
+      "autor": "Thegreenj",
       "fuente": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Blue_glass_with_carbonated_water.jpg",
-      "licencia": "CC0",
-      "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "atribucionObligatoria": false,
-      "fechaConsulta": "06/12/2026",
-      "modificaciones": "Reducida a 480 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "url": "https://commons.wikimedia.org/wiki/File:Flowingtap.jpg",
+      "licencia": "CC BY-SA 3.0",
+      "urlLicencia": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "07/12/2026",
+      "modificaciones": "Reducida a 480 × 360 px, fondo blanco y conversión a WebP (calidad 76).",
       "procedencia": "busqueda-commons",
       "origen": "commons",
       "restricciones": "",
-      "observaciones": "Vaso de agua visto desde arriba."
+      "observaciones": "Chorro de agua saliendo de un grifo, en primer plano; encaja con el sonido de agua corriendo (M-08.1)."
     },
     "IMG-ambulancia": {
       "tipo": "imagen",
@@ -3551,19 +3551,19 @@
       "tipo": "imagen",
       "concepto": "carta",
       "archivo": "images/estimulos/objetos/carta.webp",
-      "titulo": "File:Sprechender Brief -- 2015 -- 6004.jpg",
-      "autor": "Dietmar Rabich",
+      "titulo": "File:Paomedia small-n-flat envelope-letter.svg",
+      "autor": "paomedia",
       "fuente": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Sprechender_Brief_--_2015_--_6004.jpg",
-      "licencia": "CC BY-SA 4.0",
-      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
-      "atribucionObligatoria": true,
-      "fechaConsulta": "06/12/2026",
-      "modificaciones": "Reducida a 480 × 471 px, fondo blanco y conversión a WebP (calidad 76).",
+      "url": "https://commons.wikimedia.org/wiki/File:Paomedia_small-n-flat_envelope-letter.svg",
+      "licencia": "CC0",
+      "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "07/12/2026",
+      "modificaciones": "Reducida a 480 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
       "procedencia": "busqueda-commons",
       "origen": "commons",
       "restricciones": "",
-      "observaciones": "Sobre de papel marrón con texto impreso en alemán."
+      "observaciones": "Ilustración de un sobre abierto con una carta, sin texto (M-08.1)."
     },
     "IMG-casa": {
       "tipo": "imagen",
@@ -3587,19 +3587,19 @@
       "tipo": "imagen",
       "concepto": "copa",
       "archivo": "images/estimulos/alimentos/copa.webp",
-      "titulo": "File:2020 10 10 017 Tour de Vin.jpg",
-      "autor": "Friedrich Haag",
+      "titulo": "File:Glass wine white background.jpg",
+      "autor": "Paolo Neo",
       "fuente": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:2020_10_10_017_Tour_de_Vin.jpg",
-      "licencia": "CC BY-SA 4.0",
-      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
-      "atribucionObligatoria": true,
-      "fechaConsulta": "06/12/2026",
-      "modificaciones": "Reducida a 339 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "url": "https://commons.wikimedia.org/wiki/File:Glass_wine_white_background.jpg",
+      "licencia": "Public domain",
+      "urlLicencia": "https://commons.wikimedia.org/wiki/Commons:Licensing#Public_domain",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "07/12/2026",
+      "modificaciones": "Reducida a 360 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
       "procedencia": "busqueda-commons",
       "origen": "commons",
       "restricciones": "",
-      "observaciones": "Copa de vino vacía sobre un poste en un viñedo. Distinta del vino (botella)."
+      "observaciones": "Copa de vino con vino tinto sobre fondo blanco (M-08.1). Valorar en CLI-04 si se prefiere una copa vacía para población infantil."
     },
     "IMG-costa": {
       "tipo": "imagen",
@@ -3785,19 +3785,19 @@
       "tipo": "imagen",
       "concepto": "pila",
       "archivo": "images/estimulos/casa/pila.webp",
-      "titulo": "File:AA VARTA battery-side PNr°0783.jpg",
-      "autor": "D-Kuru",
+      "titulo": "File:Battery-303889.svg",
+      "autor": "ClkerFreeVectorImages",
       "fuente": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:AA_VARTA_battery-side_PNr%C2%B00783.jpg",
-      "licencia": "CC BY-SA 4.0",
-      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
-      "atribucionObligatoria": true,
-      "fechaConsulta": "06/12/2026",
-      "modificaciones": "Reducida a 179 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "url": "https://commons.wikimedia.org/wiki/File:Battery-303889.svg",
+      "licencia": "CC0",
+      "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "07/12/2026",
+      "modificaciones": "Reducida a 367 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
       "procedencia": "busqueda-commons",
       "origen": "commons",
       "restricciones": "",
-      "observaciones": "Pila AA; se ve parte de la marca."
+      "observaciones": "Ilustración de una pila genérica, sin marca ni texto (M-08.1)."
     },
     "IMG-pito": {
       "tipo": "imagen",

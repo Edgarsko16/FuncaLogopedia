@@ -1,0 +1,16 @@
+[
+  { "id": "manzana", "queries": ["red apple white background", "apple fruit isolated white", "single apple on white"] },
+  { "id": "agua", "queries": ["glass of water white background", "drinking water glass isolated", "water glass full clear"] },
+  { "id": "bata", "queries": ["lab coat white background", "white coat on hanger isolated", "bathrobe isolated"] },
+  { "id": "carta", "queries": ["blank envelope white background", "envelope isolated", "closed envelope paper plain"] },
+  { "id": "copa", "queries": ["wine glass white background", "empty wine glass isolated", "single wine glass"] },
+  { "id": "palo", "queries": ["wooden stick white background", "stick isolated", "tree branch stick isolated"] },
+  { "id": "pata", "queries": ["dog paw", "paw of a dog close-up", "cat paw pads"] },
+  { "id": "pila", "queries": ["battery isolated white background", "AA cell battery generic", "rechargeable battery white background"] },
+  { "id": "gasa", "queries": ["gauze pad white background", "sterile gauze isolated", "gauze compress"] },
+  { "id": "cana", "queries": ["single grey hair", "grey hair strand white background", "white hair macro"] },
+  { "id": "codo", "queries": ["human elbow", "elbow close-up arm", "bent arm elbow skin"] },
+  { "id": "lata", "queries": ["tin can white background", "empty food can isolated", "steel can unlabeled"] },
+  { "id": "pelo", "queries": ["hair lock isolated", "lock of hair white background", "hair braid isolated"] },
+  { "id": "velo", "queries": ["bridal veil isolated", "wedding veil white background", "tulle veil"] }
+]

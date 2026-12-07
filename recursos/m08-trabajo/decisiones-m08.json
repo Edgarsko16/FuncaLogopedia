@@ -1,289 +1,289 @@
 {
- "gato": {
-  "estado": "apta",
-  "motivo": ""
- },
- "pato": {
-  "estado": "apta",
-  "motivo": ""
- },
- "pez": {
-  "estado": "apta",
-  "motivo": ""
- },
- "llama": {
-  "estado": "apta",
-  "motivo": ""
- },
- "foca": {
-  "estado": "apta",
-  "motivo": ""
- },
- "fresa": {
-  "estado": "apta",
-  "motivo": ""
- },
- "pera": {
-  "estado": "apta",
-  "motivo": ""
- },
- "pan": {
-  "estado": "apta",
-  "motivo": ""
- },
- "luna": {
-  "estado": "apta",
-  "motivo": ""
- },
- "flor": {
-  "estado": "apta",
-  "motivo": "",
-  "autor": "Derek Ramsey (Ram-Man). Coatribución: Chanticleer Garden"
- },
- "llave": {
-  "estado": "apta",
-  "motivo": ""
- },
- "reloj": {
-  "estado": "apta",
-  "motivo": ""
- },
- "pelota": {
-  "estado": "apta",
-  "motivo": ""
- },
- "coche": {
-  "estado": "apta",
-  "motivo": ""
- },
- "bota": {
-  "estado": "apta",
-  "motivo": ""
- },
- "plato": {
-  "estado": "apta",
-  "motivo": ""
- },
- "raton": {
-  "estado": "apta",
-  "motivo": "",
-  "autor": "George Shuklin"
- },
- "avion": {
-  "estado": "apta",
-  "motivo": ""
- },
- "motocicleta": {
-  "estado": "apta",
-  "motivo": "Misma foto que moto. BE-03 (moto o motocicleta) es una decisión sobre la palabra."
- },
- "perro": {
-  "estado": "apta",
-  "motivo": ""
- },
- "taza": {
-  "estado": "apta",
-  "motivo": ""
- },
- "mesa": {
-  "estado": "apta",
-  "motivo": "Resuelve BE-01."
- },
- "cama": {
-  "estado": "apta",
-  "motivo": "Resuelve BE-05 junto con cuna.",
-  "autor": "Marek Ślusarczyk (Tupungato)"
- },
- "moto": {
-  "estado": "apta",
-  "motivo": ""
- },
- "cuna": {
-  "estado": "apta",
-  "motivo": "Resuelve BE-05 junto con cama."
- },
- "pala": {
-  "estado": "apta",
-  "motivo": "Resuelve BE-06."
- },
- "sopa": {
-  "estado": "apta",
-  "motivo": ""
- },
- "pino": {
-  "estado": "apta",
-  "motivo": ""
- },
- "telefono": {
-  "estado": "apta",
-  "motivo": ""
- },
- "fila": {
-  "estado": "apta",
-  "motivo": "",
-  "autor": "Smasongarrison (Wikimedia Commons)"
- },
- "ambulancia": {
-  "estado": "apta",
-  "motivo": ""
- },
- "barco": {
-  "estado": "apta",
-  "motivo": "Barca de pesca sin velas: resuelve BE-10."
- },
- "boca": {
-  "estado": "apta",
-  "motivo": "",
-  "autor": "Sharon & Nikki McCutcheon"
- },
- "buho": {
-  "estado": "apta",
-  "motivo": ""
- },
- "casa": {
-  "estado": "apta",
-  "motivo": ""
- },
- "costa": {
-  "estado": "apta",
-  "motivo": ""
- },
- "cura": {
-  "estado": "apta",
-  "motivo": "",
-  "autor": "Frank C. Müller, Baden-Baden"
- },
- "masa": {
-  "estado": "apta",
-  "motivo": ""
- },
- "mata": {
-  "estado": "apta",
-  "motivo": ""
- },
- "pajaros": {
-  "estado": "apta",
-  "motivo": "Varios pájaros, ligado al sonido birds.wav (BE-04)."
- },
- "pasa": {
-  "estado": "apta",
-  "motivo": ""
- },
- "pesa": {
-  "estado": "apta",
-  "motivo": ""
- },
- "peso": {
-  "estado": "apta",
-  "motivo": ""
- },
- "pito": {
-  "estado": "apta",
-  "motivo": ""
- },
- "capa": {
-  "estado": "apta",
-  "motivo": "",
-  "autor": "Metropolitan Museum of Art"
- },
- "puerta": {
-  "estado": "apta",
-  "motivo": ""
- },
- "rama": {
-  "estado": "apta",
-  "motivo": ""
- },
- "rata": {
-  "estado": "apta",
-  "motivo": ""
- },
- "serpiente": {
-  "estado": "apta",
-  "motivo": ""
- },
- "taco": {
-  "estado": "apta",
-  "motivo": ""
- },
- "toro": {
-  "estado": "apta",
-  "motivo": ""
- },
- "vino": {
-  "estado": "apta",
-  "motivo": ""
- },
- "beso": {
-  "estado": "apta",
-  "motivo": "",
-  "autor": "Phantom Open Emoji maintainers and contributors"
- },
- "lluvia": {
-  "estado": "apta",
-  "motivo": ""
- },
- "mapa": {
-  "estado": "apta",
-  "motivo": "",
-  "autor": "A. Vuillemin (1877); archivo aportado por Geographicus Rare Antique Maps"
- },
- "manzana": {
-  "estado": "pendiente",
-  "motivo": "Cesta con muchas manzanas: representa «manzanas» más que «manzana». Buscar una sola manzana."
- },
- "palo": {
-  "estado": "pendiente",
-  "motivo": "Imagen muy alargada: a tamaño de juego el palo es una línea poco reconocible.",
-  "autor": "Metropolitan Museum of Art"
- },
- "pata": {
-  "estado": "pendiente",
-  "motivo": "La almohadilla muestra una malformación: no es adecuada como estímulo."
- },
- "carta": {
-  "estado": "pendiente",
-  "motivo": "El sobre lleva texto impreso en alemán bien visible."
- },
- "bata": {
-  "estado": "pendiente",
-  "motivo": "Salen varias batas en maniquíes; mejor una sola bata."
- },
- "pila": {
-  "estado": "pendiente",
-  "motivo": "Se ve la marca del fabricante."
- },
- "copa": {
-  "estado": "pendiente",
-  "motivo": "La copa ocupa poca parte de la imagen; el poste y el viñedo distraen."
- },
- "agua": {
-  "estado": "pendiente",
-  "motivo": "Vaso visto desde arriba: se lee como un círculo azul más que como agua."
- },
- "pajaro": {
-  "estado": "apta",
-  "motivo": "Un solo pájaro, distinto de «pájaros» (BE-02 y BE-04)."
- },
- "aplausos": {
-  "estado": "apta",
-  "motivo": "",
-  "autor": "Twitter, Inc. and other contributors (Twemoji)"
- },
- "tapa": {
-  "estado": "apta",
-  "motivo": ""
- },
- "timbre": {
-  "estado": "apta",
-  "motivo": ""
- },
- "libro": {
-  "estado": "apta",
-  "motivo": ""
- },
- "gasa": {
-  "estado": "pendiente",
-  "motivo": "Es un apósito de alginato, no una gasa propiamente dicha."
- }
+  "gato": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "pato": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "pez": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "llama": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "foca": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "fresa": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "pera": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "pan": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "luna": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "flor": {
+    "estado": "apta",
+    "motivo": "",
+    "autor": "Derek Ramsey (Ram-Man). Coatribución: Chanticleer Garden"
+  },
+  "llave": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "reloj": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "pelota": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "coche": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "bota": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "plato": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "raton": {
+    "estado": "apta",
+    "motivo": "",
+    "autor": "George Shuklin"
+  },
+  "avion": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "motocicleta": {
+    "estado": "apta",
+    "motivo": "Misma foto que moto. BE-03 (moto o motocicleta) es una decisión sobre la palabra."
+  },
+  "perro": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "taza": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "mesa": {
+    "estado": "apta",
+    "motivo": "Resuelve BE-01."
+  },
+  "cama": {
+    "estado": "apta",
+    "motivo": "Resuelve BE-05 junto con cuna.",
+    "autor": "Marek Ślusarczyk (Tupungato)"
+  },
+  "moto": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "cuna": {
+    "estado": "apta",
+    "motivo": "Resuelve BE-05 junto con cama."
+  },
+  "pala": {
+    "estado": "apta",
+    "motivo": "Resuelve BE-06."
+  },
+  "sopa": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "pino": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "telefono": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "fila": {
+    "estado": "apta",
+    "motivo": "",
+    "autor": "Smasongarrison (Wikimedia Commons)"
+  },
+  "ambulancia": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "barco": {
+    "estado": "apta",
+    "motivo": "Barca de pesca sin velas: resuelve BE-10."
+  },
+  "boca": {
+    "estado": "apta",
+    "motivo": "",
+    "autor": "Sharon & Nikki McCutcheon"
+  },
+  "buho": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "casa": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "costa": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "cura": {
+    "estado": "apta",
+    "motivo": "",
+    "autor": "Frank C. Müller, Baden-Baden"
+  },
+  "masa": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "mata": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "pajaros": {
+    "estado": "apta",
+    "motivo": "Varios pájaros, ligado al sonido birds.wav (BE-04)."
+  },
+  "pasa": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "pesa": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "peso": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "pito": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "capa": {
+    "estado": "apta",
+    "motivo": "",
+    "autor": "Metropolitan Museum of Art"
+  },
+  "puerta": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "rama": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "rata": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "serpiente": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "taco": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "toro": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "vino": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "beso": {
+    "estado": "apta",
+    "motivo": "",
+    "autor": "Phantom Open Emoji maintainers and contributors"
+  },
+  "lluvia": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "mapa": {
+    "estado": "apta",
+    "motivo": "",
+    "autor": "A. Vuillemin (1877); archivo aportado por Geographicus Rare Antique Maps"
+  },
+  "manzana": {
+    "estado": "apta",
+    "motivo": "M-08.1 (07/12/2026): una sola manzana roja, entera y sobre fondo blanco. Sustituye a la cesta con muchas manzanas."
+  },
+  "palo": {
+    "estado": "pendiente",
+    "motivo": "Imagen muy alargada: a tamaño de juego el palo es una línea poco reconocible.",
+    "autor": "Metropolitan Museum of Art"
+  },
+  "pata": {
+    "estado": "pendiente",
+    "motivo": "La almohadilla muestra una malformación: no es adecuada como estímulo."
+  },
+  "carta": {
+    "estado": "apta",
+    "motivo": "M-08.1 (07/12/2026): ilustración de un sobre abierto con una carta, sin texto. Sustituye al sobre con texto impreso en alemán."
+  },
+  "bata": {
+    "estado": "pendiente",
+    "motivo": "Salen varias batas en maniquíes; mejor una sola bata."
+  },
+  "pila": {
+    "estado": "apta",
+    "motivo": "M-08.1 (07/12/2026): ilustración de una pila genérica, sin marca ni texto. Sustituye a la foto con la marca del fabricante. Los colores recuerdan a una marca conocida: valorar en CLI-04."
+  },
+  "copa": {
+    "estado": "apta",
+    "motivo": "M-08.1 (07/12/2026): copa de vino aislada sobre fondo blanco; resuelve BE-14 (el emoji era un trofeo). Contiene vino tinto: valorar en CLI-04 si se prefiere una copa vacía para población infantil."
+  },
+  "agua": {
+    "estado": "apta",
+    "motivo": "M-08.1 (07/12/2026): chorro de agua saliendo de un grifo; encaja con el sonido de agua corriendo. Sustituye al vaso visto desde arriba y a la gota del emoji."
+  },
+  "pajaro": {
+    "estado": "apta",
+    "motivo": "Un solo pájaro, distinto de «pájaros» (BE-02 y BE-04)."
+  },
+  "aplausos": {
+    "estado": "apta",
+    "motivo": "",
+    "autor": "Twitter, Inc. and other contributors (Twemoji)"
+  },
+  "tapa": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "timbre": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "libro": {
+    "estado": "apta",
+    "motivo": ""
+  },
+  "gasa": {
+    "estado": "pendiente",
+    "motivo": "Es un apósito de alginato, no una gasa propiamente dicha."
+  }
 }

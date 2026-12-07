@@ -5,8 +5,8 @@
   "categoria": "naturaleza",
   "tipo": "foto",
   "procedencia": "busqueda-commons",
-  "title": "File:Blue glass with carbonated water.jpg",
-  "observaciones": "Vaso de agua visto desde arriba."
+  "title": "File:Flowingtap.jpg",
+  "observaciones": "Chorro de agua saliendo de un grifo, en primer plano; encaja con el sonido de agua corriendo (M-08.1)."
  },
  {
   "id": "ambulancia",
@@ -57,10 +57,10 @@
   "id": "carta",
   "etiqueta": "Carta",
   "categoria": "objetos",
-  "tipo": "foto",
+  "tipo": "ilustracion",
   "procedencia": "busqueda-commons",
-  "title": "File:Sprechender Brief -- 2015 -- 6004.jpg",
-  "observaciones": "Sobre de papel marrón con texto impreso en alemán."
+  "title": "File:Paomedia small-n-flat envelope-letter.svg",
+  "observaciones": "Ilustración de un sobre abierto con una carta, sin texto (M-08.1)."
  },
  {
   "id": "casa",
@@ -77,8 +77,8 @@
   "categoria": "alimentos",
   "tipo": "foto",
   "procedencia": "busqueda-commons",
-  "title": "File:2020 10 10 017 Tour de Vin.jpg",
-  "observaciones": "Copa de vino vacía sobre un poste en un viñedo. Distinta del vino (botella)."
+  "title": "File:Glass wine white background.jpg",
+  "observaciones": "Copa de vino con vino tinto sobre fondo blanco (M-08.1). Valorar en CLI-04 si se prefiere una copa vacía para población infantil."
  },
  {
   "id": "costa",
@@ -174,10 +174,10 @@
   "id": "pila",
   "etiqueta": "Pila",
   "categoria": "casa",
-  "tipo": "foto",
+  "tipo": "ilustracion",
   "procedencia": "busqueda-commons",
-  "title": "File:AA VARTA battery-side PNr°0783.jpg",
-  "observaciones": "Pila AA; se ve parte de la marca."
+  "title": "File:Battery-303889.svg",
+  "observaciones": "Ilustración de una pila genérica, sin marca ni texto (M-08.1)."
  },
  {
   "id": "pito",
@@ -340,5 +340,14 @@
   "procedencia": "busqueda-commons",
   "title": "File:Du Seuil binding 02.jpg",
   "observaciones": "Libro antiguo cerrado sobre fondo blanco."
+ },
+ {
+  "id": "manzana",
+  "etiqueta": "Manzana",
+  "categoria": "alimentos",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Red Apple.jpg",
+  "observaciones": "Una sola manzana roja sobre fondo blanco (M-08.1)."
  }
 ]

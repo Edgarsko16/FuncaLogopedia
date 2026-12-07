@@ -1,0 +1,47 @@
+[
+ {
+  "id": "agua",
+  "etiqueta": "Agua",
+  "categoria": "naturaleza",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Flowingtap.jpg",
+  "observaciones": "Chorro de agua saliendo de un grifo, en primer plano; encaja con el sonido de agua corriendo (M-08.1)."
+ },
+ {
+  "id": "carta",
+  "etiqueta": "Carta",
+  "categoria": "objetos",
+  "tipo": "ilustracion",
+  "procedencia": "busqueda-commons",
+  "title": "File:Paomedia small-n-flat envelope-letter.svg",
+  "observaciones": "Ilustración de un sobre abierto con una carta, sin texto (M-08.1)."
+ },
+ {
+  "id": "copa",
+  "etiqueta": "Copa",
+  "categoria": "alimentos",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Glass wine white background.jpg",
+  "observaciones": "Copa de vino con vino tinto sobre fondo blanco (M-08.1). Valorar en CLI-04 si se prefiere una copa vacía para población infantil."
+ },
+ {
+  "id": "pila",
+  "etiqueta": "Pila",
+  "categoria": "casa",
+  "tipo": "ilustracion",
+  "procedencia": "busqueda-commons",
+  "title": "File:Battery-303889.svg",
+  "observaciones": "Ilustración de una pila genérica, sin marca ni texto (M-08.1)."
+ },
+ {
+  "id": "manzana",
+  "etiqueta": "Manzana",
+  "categoria": "alimentos",
+  "tipo": "foto",
+  "procedencia": "busqueda-commons",
+  "title": "File:Red Apple.jpg",
+  "observaciones": "Una sola manzana roja sobre fondo blanco (M-08.1)."
+ }
+]

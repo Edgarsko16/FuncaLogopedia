@@ -6,6 +6,12 @@ window.FUNCAUDIO_ESTIMULOS = {
   "agua": {
    "etiqueta": "Agua",
    "emoji": "💧",
+   "imagen": {
+    "src": "images/estimulos/naturaleza/agua.webp",
+    "ancho": 480,
+    "alto": 360,
+    "tipo": "foto"
+   },
    "audio": "sounds/water-flowing.mp3"
   },
   "ambulancia": {
@@ -128,7 +134,13 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "carta": {
    "etiqueta": "Carta",
-   "emoji": "✉️"
+   "emoji": "✉️",
+   "imagen": {
+    "src": "images/estimulos/objetos/carta.webp",
+    "ancho": 480,
+    "alto": 480,
+    "tipo": "ilustracion"
+   }
   },
   "casa": {
    "etiqueta": "Casa",
@@ -165,7 +177,13 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "copa": {
    "etiqueta": "Copa",
-   "emoji": "🏆"
+   "emoji": "🏆",
+   "imagen": {
+    "src": "images/estimulos/alimentos/copa.webp",
+    "ancho": 360,
+    "alto": 480,
+    "tipo": "foto"
+   }
   },
   "coro": {
    "etiqueta": "Coro",
@@ -320,7 +338,13 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "manzana": {
    "etiqueta": "Manzana",
-   "emoji": "🍎"
+   "emoji": "🍎",
+   "imagen": {
+    "src": "images/estimulos/alimentos/manzana.webp",
+    "ancho": 480,
+    "alto": 435,
+    "tipo": "foto"
+   }
   },
   "mapa": {
    "etiqueta": "Mapa",
@@ -527,7 +551,13 @@ window.FUNCAUDIO_ESTIMULOS = {
   },
   "pila": {
    "etiqueta": "Pila",
-   "emoji": "🔋"
+   "emoji": "🔋",
+   "imagen": {
+    "src": "images/estimulos/casa/pila.webp",
+    "ancho": 367,
+    "alto": 480,
+    "tipo": "ilustracion"
+   }
   },
   "pino": {
    "etiqueta": "Pino",
