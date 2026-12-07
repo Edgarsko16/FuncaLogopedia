@@ -25,3 +25,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Capturas comparativas de M-09 (unos 22 MB; se regeneran con recursos/m09-trabajo/capturas.cjs)
+recursos/m09-trabajo/capturas/

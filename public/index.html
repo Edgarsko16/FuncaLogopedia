@@ -13,6 +13,8 @@
   <meta name="twitter:title" content="Logopedia Funcasor | Rehabilitación auditiva en Canarias">
   <meta name="twitter:description" content="Atención logopédica presencial y online en Tenerife, Gran Canaria y La Palma.">
   <link rel="icon" href="images/funcasor.png" type="image/png">
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"MedicalBusiness","name":"Servicio de Logopedia Funcasor en Tenerife","telephone":"+34 658 889 126","email":"funcasor@funcasor.org","address":{"@type":"PostalAddress","streetAddress":"Carretera General La Laguna-Punta del Hidalgo, km 8,1","addressLocality":"Tegueste","addressRegion":"Santa Cruz de Tenerife","postalCode":"38280","addressCountry":"ES"}},{"@type":"MedicalBusiness","name":"Servicio de Logopedia Funcasor en Gran Canaria","telephone":"+34 616 834 008","email":"grancanaria@funcasor.org","address":[{"@type":"PostalAddress","streetAddress":"Calle Antonio Manchado Viglietti, 1","addressLocality":"Las Palmas de Gran Canaria","postalCode":"35005","addressCountry":"ES"},{"@type":"PostalAddress","streetAddress":"Calle Escenógrafo Ramón Sánchez Prats, 64","addressLocality":"Las Palmas de Gran Canaria","postalCode":"35018","addressCountry":"ES"}]},{"@type":"MedicalBusiness","name":"Servicio de Logopedia Funcasor en La Palma","telephone":"+34 618 376 073","email":"lapalma@funcasor.org","address":[{"@type":"PostalAddress","streetAddress":"Plaza de la Constitución, 4, Edificio de Usos Múltiples, 6.ª planta","addressLocality":"Santa Cruz de La Palma","postalCode":"38700","addressCountry":"ES"},{"@type":"PostalAddress","streetAddress":"Calle Pedro Miguel Hernández Camacho, 51","addressLocality":"Los Llanos de Aridane","postalCode":"38760","addressCountry":"ES"}]}]}
@@ -21,9 +23,9 @@
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
-    <a class="brand" href="#inicio" aria-label="Inicio Logopedia Funcasor">
-      <img src="images/515017161_1158667262955738_3849744391132527867_n.jpg" alt="Funcasor, Fundación Canaria para las Personas con Sordera" class="brand-mark" width="993" height="993">
-      <span>Logopedia Funcasor</span>
+    <a class="brand" href="#inicio">
+      <img src="images/515017161_1158667262955738_3849744391132527867_n.jpg" alt="" class="brand-mark" width="993" height="993">
+      <span class="brand-text"><span class="sr-only">Inicio: </span>Logopedia Funcasor <small>Rehabilitación auditiva</small></span>
     </a>
     <nav class="nav-links" aria-label="Secciones principales">
       <a href="#islas">Islas</a>
@@ -64,17 +66,18 @@
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
-        <div class="sound-board">
-          <div class="sound-ring"></div>
-          <div class="sound-core">
-          <span>5</span>
-          <small>habilidades auditivas y ejercicios de apoyo</small>
+        <div class="listening-card">
+          <p class="listening-card-head"><span class="listening-card-dot"></span>Recorrido de escucha</p>
+          <div class="waveform">
+            <i style="--h:28%"></i><i style="--h:46%"></i><i style="--h:64%"></i><i style="--h:40%"></i><i style="--h:82%"></i><i style="--h:58%"></i><i style="--h:94%"></i><i style="--h:70%"></i><i style="--h:50%"></i><i style="--h:76%"></i><i style="--h:36%"></i><i style="--h:60%"></i><i style="--h:88%"></i><i style="--h:54%"></i><i style="--h:30%"></i><i style="--h:66%"></i><i style="--h:44%"></i><i style="--h:24%"></i>
           </div>
-          <div class="skill-pill pill-one">Detección</div>
-          <div class="skill-pill pill-two">Discriminación</div>
-          <div class="skill-pill pill-three">Identificación</div>
-          <div class="skill-pill pill-four">Reconocimiento</div>
-          <div class="skill-pill pill-five">Comprensión</div>
+          <ol class="erber-steps">
+            <li><b>1</b><span>Detección<small>Advertir el sonido</small></span></li>
+            <li><b>2</b><span>Discriminación<small>Igual o diferente</small></span></li>
+            <li><b>3</b><span>Identificación<small>Elegir entre opciones</small></span></li>
+            <li><b>4</b><span>Reconocimiento<small>Sin pistas previas</small></span></li>
+            <li><b>5</b><span>Comprensión<small>Entender el mensaje</small></span></li>
+          </ol>
         </div>
       </div>
     </section>
@@ -86,7 +89,8 @@
       </div>
       <div class="islands-layout">
         <div class="canary-map" role="group" aria-label="Mapa ilustrado de las islas Canarias con botones para cada isla">
-          <img src="images/islas-canarias-Photoroom.png" alt="" class="islands-art" width="1672" height="941" loading="lazy">
+          <div class="canary-map-frame">
+            <img src="images/islas-canarias-Photoroom.png" alt="" class="islands-art" width="1672" height="941" loading="lazy">
           <button type="button" class="island la-palma active" data-island="la-palma" aria-label="La Palma" aria-pressed="true">
             <span>La Palma</span>
           </button>
@@ -96,6 +100,7 @@
           <button type="button" class="island gran-canaria" data-island="gran-canaria" aria-label="Gran Canaria" aria-pressed="false">
             <span>Gran Canaria</span>
           </button>
+          </div>
         </div>
         <article class="island-panel" id="island-panel" aria-live="polite" aria-atomic="true">
           <p class="panel-kicker">La Palma</p>
@@ -181,10 +186,10 @@
         <div class="game-menu-group others" role="group" aria-labelledby="menu-otros-title">
           <h3 class="game-menu-title" id="menu-otros-title">Otros juegos</h3>
           <div class="game-menu-buttons">
-            <button type="button" class="game-tab" data-game="ling" aria-pressed="false"><span class="game-tab-icon" aria-hidden="true">👂</span>Sonidos de Ling</button>
-            <button type="button" class="game-tab" data-game="pares-minimos" aria-pressed="false"><span class="game-tab-icon" aria-hidden="true">⚖️</span>Pares mínimos</button>
-            <button type="button" class="game-tab" data-game="memoria-auditiva" aria-pressed="false"><span class="game-tab-icon" aria-hidden="true">🔁</span>Memoria auditiva</button>
-            <button type="button" class="game-tab" data-game="memory" aria-pressed="false"><span class="game-tab-icon" aria-hidden="true">🃏</span>Memory de imágenes y palabras</button>
+            <button type="button" class="game-tab" data-game="ling" aria-pressed="false"><span class="game-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.5 2A7.5 7.5 0 0 0 5 9.5h2a5.5 5.5 0 0 1 11 0c0 1.9-.8 3-1.9 4.1-1 1-2.1 2.1-2.1 4.4a2 2 0 0 1-2 2h-1v2h1a4 4 0 0 0 4-4c0-1.5.6-2.1 1.5-3C18.8 13.6 20 12 20 9.5A7.5 7.5 0 0 0 12.5 2Zm0 4A3.5 3.5 0 0 0 9 9.5h2a1.5 1.5 0 0 1 3 0c0 .8-.4 1.2-1 1.8-.6.5-1.5 1.3-1.5 2.7h2c0-.4.2-.6.8-1.2.7-.6 1.7-1.5 1.7-3.3A3.5 3.5 0 0 0 12.5 6Z"/></svg></span>Sonidos de Ling</button>
+            <button type="button" class="game-tab" data-game="pares-minimos" aria-pressed="false"><span class="game-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 3h2v2.1l5.6 1.9H21v2h-1.1l2.6 6.5A4 4 0 0 1 18 19a4 4 0 0 1-4.5-3.5L16.1 9H13v10h4v2H7v-2h4V9H7.9l2.6 6.5A4 4 0 0 1 6 19a4 4 0 0 1-4.5-3.5L4.1 9H3V7h2.4L11 5.1V3ZM6 10.7 4.2 15h3.6L6 10.7Zm12 0L16.2 15h3.6L18 10.7Z"/></svg></span>Pares mínimos</button>
+            <button type="button" class="game-tab" data-game="memoria-auditiva" aria-pressed="false"><span class="game-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4V7H7a3 3 0 0 0-3 3v1H2v-1a5 5 0 0 1 5-5h10V2ZM7 22l-4-4 4-4v3h10a3 3 0 0 0 3-3v-1h2v1a5 5 0 0 1-5 5H7v3Z"/></svg></span>Memoria auditiva</button>
+            <button type="button" class="game-tab" data-game="memory" aria-pressed="false"><span class="game-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4Zm2 0v12h7V4H5Zm11 1.3 3.4.9a2 2 0 0 1 1.4 2.5l-3.1 11.6a2 2 0 0 1-2.5 1.4l-5.6-1.5h7.7l3.6-12.5L16 7.4V5.3Z"/></svg></span>Memory de imágenes y palabras</button>
           </div>
         </div>
       </div>
@@ -224,8 +229,8 @@
         </div>
         <div class="game-stage" id="game-stage"></div>
         <div class="game-actions" id="game-actions"></div>
-        <div class="playback-tools"><label for="exercise-volume">Volumen del audio</label><input id="exercise-volume" type="range" min="0" max="100" value="70"><span id="playback-status" aria-live="polite">Audio detenido</span></div>
         <p class="feedback" id="feedback" aria-live="polite"></p>
+        <div class="playback-tools"><label for="exercise-volume">Volumen del audio</label><input id="exercise-volume" type="range" min="0" max="100" value="70"><span id="playback-status" aria-live="polite">Audio detenido</span></div>
       </div>
     </section>
   <section class="section contact-section" id="contacto" aria-labelledby="contact-title">
@@ -245,8 +250,8 @@
       <form class="contact-form" name="solicitud-cita" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
         <input type="hidden" name="form-name" value="solicitud-cita">
         <p class="honeypot" hidden><label>No rellenes este campo: <input name="bot-field"></label></p>
-        <div class="form-field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required aria-describedby="nombre-error"><span class="field-error" id="nombre-error"></span></div>
-        <div class="form-field"><label for="contacto-dato">Correo o teléfono</label><input id="contacto-dato" name="contacto" autocomplete="email" required aria-describedby="contacto-ayuda contacto-dato-error"><small id="contacto-ayuda">Escribe al menos una forma de contacto.</small><span class="field-error" id="contacto-dato-error"></span></div>
+        <div class="form-field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="nombre-error"><span class="field-error" id="nombre-error"></span></div>
+        <div class="form-field"><label for="contacto-dato">Correo o teléfono</label><input id="contacto-dato" name="contacto" type="text" autocomplete="email" required aria-describedby="contacto-ayuda contacto-dato-error"><small id="contacto-ayuda">Escribe al menos una forma de contacto.</small><span class="field-error" id="contacto-dato-error"></span></div>
         <div class="form-field"><label for="isla">Isla o modalidad</label><select id="isla" name="isla" required aria-describedby="isla-error"><option value="">Elige una opción</option><option>Tenerife</option><option>Gran Canaria</option><option>La Palma</option><option>Online</option></select><span class="field-error" id="isla-error"></span></div>
         <div class="form-field"><label for="motivo">Motivo de consulta</label><select id="motivo" name="motivo" required aria-describedby="motivo-error"><option value="">Elige una opción</option><option>Logopedia</option><option>Rehabilitación auditiva</option><option>Intervención temprana</option><option>Apoyo educativo</option><option>Orientación familiar</option><option>Otro motivo</option></select><span class="field-error" id="motivo-error"></span></div>
         <p class="form-privacy-note">No envíes datos de salud, diagnósticos ni informes médicos mediante este formulario.</p>
@@ -269,7 +274,6 @@
         <p>Correo: <a href="mailto:funcasor@funcasor.org">funcasor@funcasor.org</a></p>
         <p>Coordinación del Servicio de Logopedia: <a href="tel:+34618376073">618 376 073</a></p>
         <p class="legal-identity">Fundación Canaria para las Personas con Sordera y sus Familias (Funcasor). CIF: G38298766. Carretera General La Laguna-Punta del Hidalgo, km 8,1, 38280 Tegueste, Santa Cruz de Tenerife.</p>
-        <p class="site-credit">Web desarrollada por Edgar José Naranjo González, logopeda del Servicio de Logopedia en Gran Canaria.</p>
       </div>
 
       <div class="footer-enlaces">
@@ -282,6 +286,10 @@
         </nav>
       </div>
       <div class="footer-contact"><p class="footer-title">Redes sociales</p><nav class="social-links" aria-label="Redes sociales de Funcasor"><a href="https://www.facebook.com/fundacioncanariaparalaspersonasconsordera/" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.instagram.com/funcasoroficial/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/channel/UCA8Tz-KmNJM7TRGh9AH2Tpg" target="_blank" rel="noopener noreferrer">YouTube</a></nav></div>
+    </div>
+    <div class="footer-credit">
+      <p class="footer-title">Autoría y desarrollo</p>
+      <p class="site-credit">Web desarrollada por Edgar José Naranjo González, logopeda del Servicio de Logopedia en Gran Canaria.</p>
     </div>
     <div class="footer-bottom">
       <span><b>© 2026 Funcasor. Todos los derechos reservados.</b></span>

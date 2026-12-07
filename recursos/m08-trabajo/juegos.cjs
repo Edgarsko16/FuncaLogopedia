@@ -4,7 +4,7 @@
 const path = require("path");
 const { chromium } = require(path.join(process.argv[2], "node_modules", "playwright"));
 const modo = process.argv[3] || "online";
-const URL = "http://127.0.0.1:5173/";
+const URL = process.env.URL_BASE || "http://127.0.0.1:5173/"; // URL_BASE permite probar la preview de Netlify
 const GAMES = ["deteccion", "discriminacion", "identificacion", "reconocimiento", "comprension", "ling", "pares-minimos", "memoria-auditiva", "memory"];
 
 const INIT = `
@@ -26,7 +26,7 @@ ${modo !== "online" ? `Object.defineProperty(Navigator.prototype, "onLine", { ge
   await page.addInitScript(INIT);
   await page.route("**/*", (route) => {
     const u = route.request().url();
-    if (!u.startsWith("http://127.0.0.1:5173/")) { externas.push(u); return modo === "online" ? route.continue() : route.abort("internetdisconnected"); }
+    if (!u.startsWith(URL)) { externas.push(u); return modo === "online" ? route.continue() : route.abort("internetdisconnected"); }
     if (modo === "fallo" && bloquearSonidos && /\/sounds\//.test(u)) { fallidas.push(u); return route.abort("failed"); }
     return route.continue();
   });
