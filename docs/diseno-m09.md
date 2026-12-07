@@ -1,7 +1,7 @@
 # M-09 · Sistema visual de FUNCAUDIO
 
 Actualizado: 07/12/2026
-Estado: aplicada en local, pendiente de la aprobación del responsable. Sin commit.
+Estado: aprobada y cerrada técnicamente el 07/12/2026 (commit `aae6cf0`), verificada en la preview del PR 6.
 
 Este documento recoge las decisiones de diseño de M-09 y las reglas para mantenerlas. El registro de cambios y las pruebas están en [`modificaciones-accesibles.md`](modificaciones-accesibles.md) (M-09).
 

@@ -2,7 +2,7 @@
 
 Proyecto: FUNCAUDIO (Servicio de Logopedia de Funcasor)
 Nivel objetivo: WCAG 2.2 AA
-Actualizado: 06/12/2026
+Actualizado: 07/12/2026
 Estado: preparación. La auditoría completa no ha empezado, y este documento no acredita conformidad.
 
 ## Cómo se usa
@@ -35,6 +35,7 @@ Estado: preparación. La auditoría completa no ha empezado, y este documento no
 | FUN-A11Y-04 | Retirada: reclasificada como **CLI-01**. | — | — | — | — |
 | FUN-A11Y-05 | Retirada: reclasificada como **CLI-02**. | — | — | — | — |
 | FUN-A11Y-06 | El campo «Correo o teléfono» declara `autocomplete="email"` pero admite también un teléfono. Posible incumplimiento, porque el propósito declarado no coincide del todo con el uso. Se confirmará en la auditoría. | 1.3.5 | Baja | Abierta, por confirmar | — |
+| FUN-A11Y-07 | axe-core (comprobación preventiva de M-09, 07/12/2026) marca `label-content-name-mismatch` en botones que genera `script.js`: «Borrar último» de Memoria auditiva tiene el nombre «Borrar el último elemento seleccionado», que no contiene el texto visible, y las opciones de Ling («M, como en mamá») no reproducen el texto visible completo (letra, fonema y ejemplo). Existía ya en `effd602`. Propuesta: que el nombre accesible empiece por el texto visible. Requiere cambiar `script.js`, fuera del alcance de M-09. | 2.5.3 | Media | Abierta, por confirmar en la auditoría | — |
 
 ## Tareas fuera de WCAG
 
@@ -47,11 +48,11 @@ Estos hallazgos no son incumplimientos de WCAG 2.2 AA. Se mantienen con toda su 
 | TEC-01 | FUN-A11Y-03 | Netlify publicaba la carpeta raíz, así que la documentación interna y los archivos de desarrollo eran públicos. Comprobado: `/docs/pendientes.md` devolvía 200 en la preview del PR 6; `.claude/` devolvía 404. | Alta, bloquea la publicación | Resuelta. Verificada en local y en la preview del PR 6 (commit `43cd87f`, 02/12/2026): todas las rutas internas devuelven 404. | M-05 |
 | TEC-02 | — (diagnóstico del 02/12/2026) | `.claude/launch.json` apuntaba a rutas temporales e inexistentes de otra sesión y versionaba rutas personales absolutas. | Media | Resuelta | M-02, M-05 |
 | TEC-03 | Histórico, `pendientes.md` | Netlify Forms: confirmar el correo receptor, activar la detección de formularios y hacer un envío de prueba tras desplegar. No se hacen envíos reales sin aprobación. Indicio en la preview del PR 6 (02/12/2026): Netlify sirve el formulario sin `data-netlify` ni `netlify-honeypot` y con los campos `form-name` y `bot-field`, lo habitual cuando la detección lo procesa. Falta confirmarlo en el panel y hacer el envío de prueba. | Alta antes de publicar | Abierta | — |
-| TEC-04 | Histórico, `pendientes.md` | Generar imágenes WebP o AVIF y variantes adaptables. Las 60 imágenes de estímulos ya son WebP de 480 px (M-08). Falta el logotipo y las imágenes de la portada. | Baja | En curso | M-08 |
+| TEC-04 | Histórico, `pendientes.md` | Generar imágenes WebP o AVIF y variantes adaptables. Las imágenes de estímulos ya son WebP de 480 px (60 en M-08 y 5 más en M-08.1). Las fuentes de M-09 son WOFF2 variables con subconjuntos latinos (unos 94 KB). Falta el logotipo y las imágenes de la portada. | Baja | En curso | M-08, M-08.1, M-09 |
 | TEC-05 | Diagnóstico del 02/12/2026 | `islas-canarias.png` e `islas-canarias-source.png` se publicaban sin usarse. Ahora están sin publicar en `recursos/imagenes-sin-uso/`. Decisión del 02/12/2026: se conservan en `recursos/` sin publicar. | Baja | Resuelta | M-05 |
 | TEC-06 | H-05 (`propuestas-evolucion.md`) | Los sonidos cotidianos se sustituían por síntesis cuando `navigator.onLine` era falso, aunque los archivos fueran locales, y también, sin avisar, cuando un archivo fallaba. | Alta | Resuelta. Verificada en local con y sin conexión y con fallos de carga simulados (02/12/2026). | M-06 |
 | TEC-07 | Estudio de M-06 (02/12/2026) | `speak()` elige la primera voz en español que ofrece el navegador. En Chrome algunas voces («Google español») funcionan en red. Sin conexión, Identificación, Comprensión, Pares mínimos, Memoria auditiva (palabras y números) y Memory podrían no oírse si esa es la voz elegida. Propuesta: priorizar voces con `localService` y avisar si solo hay voces en red. Las pruebas automáticas simulan la voz, así que no lo cubren. | Media | Abierta, pendiente de comprobar en dispositivos reales | — |
-| TEC-08 | Verificación de M-06 (02/12/2026) | El despliegue de la preview del PR 6 para el commit `5563eb5` sirve el `script.js` anterior (idéntico al de `a1441b1`), aunque Netlify lo marca como correcto. Hay que volver a desplegar y comprobar que la preview incluye M-06. | Media | Resuelta el 02/12/2026 (reintento sin caché). Se repite la comprobación tras cada push; el 06/12/2026, para M-08 (`e7fd9d9`), los archivos servidos coinciden con el commit | — |
+| TEC-08 | Verificación de M-06 (02/12/2026) | El despliegue de la preview del PR 6 para el commit `5563eb5` sirve el `script.js` anterior (idéntico al de `a1441b1`), aunque Netlify lo marca como correcto. Hay que volver a desplegar y comprobar que la preview incluye M-06. | Media | Resuelta el 02/12/2026 (reintento sin caché). Se repite la comprobación tras cada push; el 06/12/2026, para M-08 (`e7fd9d9`), y el 07/12/2026, para M-09 (`aae6cf0`), los archivos servidos coinciden con el commit | — |
 
 ### Legales
 
@@ -67,7 +68,7 @@ Estos hallazgos no son incumplimientos de WCAG 2.2 AA. Se mantienen con toda su 
 | CLI-01 | FUN-A11Y-04 | En Detección, al reproducir aparece «🔊 Hay sonido» o «⏸ No hay sonido» antes de responder. Es un apoyo visual intencionado, pero desvela la respuesta. Propuesta: que sea configurable (por ejemplo, mostrarlo solo después de responder o activarlo a criterio del profesional). Relación con WCAG: los criterios 1.1.1 y 1.2.1 contemplan excepciones para pruebas o ejercicios sensoriales; se documentará la decisión en la auditoría. | Abierta, pendiente del equipo de logopedia |
 | CLI-02 | FUN-A11Y-05 | Los sonidos de Ling son sintéticos y provisionales; la propia web lo indica. Mejora: sustituirlos por grabaciones de voz real con transcripción equivalente. | Abierta, mejora futura |
 | CLI-03 | Histórico, `pendientes.md` | Validar con personas usuarias y con el equipo los textos en lectura fácil y la utilidad de los iconos. | Abierta |
-| CLI-04 | Estudio del banco de estímulos (02/12/2026) | Revisar los hallazgos BE-01 a BE-14 de [`estudio-banco-estimulos.md`](estudio-banco-estimulos.md): «mesa» representada con una silla o un plato, emojis compartidos por palabras distintas, «moto» y «motocicleta», «cama» y «cuna», y pictogramas ambiguos. Decidir además entre emoji, fotografía o pictograma. M-07 y M-08 aplicadas; M-08 cerrada técnicamente el 06/12/2026. 60 imágenes en los juegos (revisión técnica apta), 9 pendientes y 21 conceptos sin imagen. Ninguna está validada clínicamente. Revisión en `recursos/revision-estimulos/` (ver M-08 en [`modificaciones-accesibles.md`](modificaciones-accesibles.md)). | Abierta, pendiente del equipo de logopedia |
+| CLI-04 | Estudio del banco de estímulos (02/12/2026) | Revisar los hallazgos BE-01 a BE-14 de [`estudio-banco-estimulos.md`](estudio-banco-estimulos.md): «mesa» representada con una silla o un plato, emojis compartidos por palabras distintas, «moto» y «motocicleta», «cama» y «cuna», y pictogramas ambiguos. Decidir además entre emoji, fotografía o pictograma. M-07 y M-08 aplicadas; M-08 cerrada técnicamente el 06/12/2026. M-08.1 (`3652e3d`, cerrada técnicamente el 07/12/2026) añade manzana, copa, pila, carta y agua: 65 imágenes en los juegos (revisión técnica apta), 4 pendientes (bata, gasa, palo y pata) y 21 conceptos sin imagen. Ninguna está validada clínicamente. Para decidir: si la copa con vino es adecuada para población infantil y si los colores de la pila, que recuerdan a una marca, son aceptables. Revisión en `recursos/revision-estimulos/` (ver M-08 en [`modificaciones-accesibles.md`](modificaciones-accesibles.md)). | Abierta, pendiente del equipo de logopedia |
 
 ## Criterios WCAG 2.2 A y AA
 
@@ -90,11 +91,11 @@ Hay 55 criterios aplicables. El 4.1.1 Procesamiento queda obsoleto en WCAG 2.2. 
 | 1.3.5 Identificar el propósito de la entrada | AA | Sin auditar | FUN-A11Y-06. |
 | 1.4.1 Uso del color | A | Sin auditar | |
 | 1.4.2 Control del audio | A | Sin auditar | No se ha visto audio automático; volumen ajustable; el audio se detiene al cambiar de juego. |
-| 1.4.3 Contraste (mínimo) | AA | Sin auditar | Los colores de botones calculados en la integración superan 4,5:1 (mínimo 4,95:1). Falta medir el resto. |
-| 1.4.4 Cambio de tamaño del texto | AA | Sin auditar | |
+| 1.4.3 Contraste (mínimo) | AA | Sin auditar | M-09: contraste calculado de cada combinación nueva de texto (mínimo 4,95:1, blanco sobre el rosa de los botones); axe sin incidencias. Falta medir hover, foco y deshabilitado. |
+| 1.4.4 Cambio de tamaño del texto | AA | Sin auditar | M-09: con el texto al 200 % a 640 px no hay desbordamiento horizontal (comprobación automática). |
 | 1.4.5 Imágenes de texto | AA | Sin auditar | |
-| 1.4.10 Reajuste del texto (reflow) | AA | Sin auditar | |
-| 1.4.11 Contraste no textual | AA | Sin auditar | |
+| 1.4.10 Reajuste del texto (reflow) | AA | Sin auditar | M-09: sin desbordamiento horizontal a 320 px en la portada y los nueve juegos. |
+| 1.4.11 Contraste no textual | AA | Sin auditar | M-09: bordes de controles (#6b7785) y tarjetas (#818d99) de 3:1 o más; foco en #b82266. |
 | 1.4.12 Espaciado del texto | AA | Sin auditar | |
 | 1.4.13 Contenido con hover o foco | AA | Sin auditar | |
 
@@ -106,7 +107,7 @@ Hay 55 criterios aplicables. El 4.1.1 Procesamiento queda obsoleto en WCAG 2.2. 
 | 2.1.2 Sin trampas para el foco | A | Sin auditar | |
 | 2.1.4 Atajos de teclado de un solo carácter | A | Sin auditar | |
 | 2.2.1 Tiempo ajustable | A | Sin auditar | Revisar el avance automático tras responder y el volteo de cartas en Memory (unos 2 s). |
-| 2.2.2 Pausar, detener, ocultar | A | Sin auditar | Revisar las animaciones del gráfico de portada. |
+| 2.2.2 Pausar, detener, ocultar | A | Sin auditar | M-09 retira el anillo con animación continua de la portada. Solo quedan giros breves en Memory, desactivados con movimiento reducido. |
 | 2.3.1 Umbral de tres destellos o menos | A | Sin auditar | |
 | 2.4.1 Evitar bloques | A | Sin auditar | Existe el enlace «Saltar al contenido» y `<main>` tiene `tabindex="-1"`. |
 | 2.4.2 Titulado de páginas | A | Sin auditar | Tiene `<title>`. |
@@ -115,13 +116,13 @@ Hay 55 criterios aplicables. El 4.1.1 Procesamiento queda obsoleto en WCAG 2.2. 
 | 2.4.5 Múltiples vías | AA | Sin auditar | Página única; valorar la excepción. |
 | 2.4.6 Encabezados y etiquetas | AA | Sin auditar | |
 | 2.4.7 Foco visible | AA | Sin auditar | |
-| 2.4.11 Foco no oculto (mínimo) | AA | Sin auditar | Comprobar con la cabecera fija. |
+| 2.4.11 Foco no oculto (mínimo) | AA | Sin auditar | M-09: recorrido con tabulador a 1280 y 390 px sin elementos tapados por la cabecera fija. |
 | 2.5.1 Gestos del puntero | A | Sin auditar | |
 | 2.5.2 Cancelación del puntero | A | Sin auditar | |
-| 2.5.3 Etiqueta en el nombre | A | Sin auditar | Revisar los `aria-label` del mapa, los ejercicios y las cartas de Memory. |
+| 2.5.3 Etiqueta en el nombre | A | Sin auditar | M-09 corrige el enlace de la marca. FUN-A11Y-07 (Ling y «Borrar último»). Revisar los `aria-label` del mapa y de las cartas de Memory. |
 | 2.5.4 Activación mediante movimiento | A | No aplica (provisional) | No se ha detectado. |
 | 2.5.7 Movimientos de arrastre | AA | No aplica (provisional) | No se ha detectado arrastre. |
-| 2.5.8 Tamaño del objetivo (mínimo) | AA | Sin auditar | |
+| 2.5.8 Tamaño del objetivo (mínimo) | AA | Sin auditar | M-09: ningún objetivo menor de 24 px (la casilla de privacidad pasa de 22 a 24 px); los enlaces dentro de párrafos están exentos. |
 
 ### 3. Comprensible
 
@@ -152,7 +153,7 @@ Hay 55 criterios aplicables. El 4.1.1 Procesamiento queda obsoleto en WCAG 2.2. 
 
 **1. Local** (`npm run serve`, que sirve `public/`):
 
-- Automática: axe-core y HTML CodeSniffer con Playwright, sobre la página inicial y sobre los nueve juegos en sus estados principales (inicial, reproduciendo, con respuesta) y el formulario con errores. Los resultados se guardan en `reports/`, que no se versiona.
+- Automática: axe-core y HTML CodeSniffer con Playwright (HTML CodeSniffer 2.5.1 falla con campos `<input>` sin `type`; M-09 lo añade a los dos campos que no lo tenían). Punto de partida: `recursos/m09-trabajo/accesibilidad.cjs`, sobre la página inicial y sobre los nueve juegos en sus estados principales (inicial, reproduciendo, con respuesta) y el formulario con errores. Los resultados se guardan en `reports/`, que no se versiona.
 - Manual:
   - recorrido completo con teclado;
   - zoom al 200 % y reflow a 320 px;

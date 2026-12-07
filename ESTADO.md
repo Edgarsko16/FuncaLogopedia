@@ -1,7 +1,7 @@
 # Estado del proyecto FUNCAUDIO
 
-Actualizado: 06/12/2026
-Fase: actuaciones previas a la auditoría WCAG 2.2 AA. M-01 a M-07 están en la rama `integracion-local-remoto` (PR 6). M-08 (imágenes en los juegos) está aprobada por el responsable y cerrada técnicamente el 06/12/2026; su validación clínica sigue pendiente (CLI-04). M-09 (diseño visual) no ha empezado. La auditoría completa tampoco.
+Actualizado: 07/12/2026
+Fase: actuaciones previas a la auditoría WCAG 2.2 AA. M-01 a M-07 están en la rama `integracion-local-remoto` (PR 6). M-08 (imágenes en los juegos) está aprobada por el responsable y cerrada técnicamente el 06/12/2026; su validación clínica sigue pendiente (CLI-04). M-08.1 (cinco imágenes más) y M-09 (diseño visual) están aprobadas y cerradas técnicamente el 07/12/2026 (`3652e3d` y `aae6cf0`), verificadas en la preview del PR 6. La auditoría completa no ha empezado.
 
 ## Resumen
 
@@ -26,11 +26,13 @@ La web funciona con la nueva estructura en local y en la preview de Netlify. Ant
 | `public/` | Web: `index.html`, `styles.css`, `script.js`, `images/`, `sounds/`, `robots.txt`, `sitemap.xml` | Sí, es lo único que publica Netlify |
 | `docs/` | Seguimiento WCAG, registro de modificaciones, licencias y documentación histórica | No |
 | `recursos/imagenes-sin-uso/` | `islas-canarias.png` e `islas-canarias-source.png`, conservadas sin publicar | No |
-| `public/images/estimulos/`, `public/creditos.html` | 60 imágenes de estímulos (WebP) y su página de créditos (M-08) | Sí |
+| `public/images/estimulos/`, `public/creditos.html` | 65 imágenes de estímulos (WebP) y su página de créditos (M-08 y M-08.1) | Sí |
+| `public/fonts/` | Plus Jakarta Sans y Public Sans (WOFF2, OFL 1.1) con sus licencias (M-09) | Sí |
 | `datos/estimulos.json` | Banco unificado de estímulos, fuente única (M-07) | No |
 | `recursos/revision-estimulos/` | Página interna de revisión visual de los 90 conceptos (M-08) | No |
-| `recursos/estimulos-pendientes/` | 9 imágenes importadas pendientes de decisión | No |
-| `recursos/m08-trabajo/` | Consultas, candidatas, selección, decisiones y registro de importación de M-08 | No |
+| `recursos/estimulos-pendientes/` | 4 imágenes importadas pendientes de decisión (bata, gasa, palo y pata) | No |
+| `recursos/m08-trabajo/` | Consultas, candidatas, selección, decisiones y registro de importación de M-08 y M-08.1 | No |
+| `recursos/m09-trabajo/` | Scripts de pruebas, resultados y comparativa de M-09. Las capturas no se versionan (`.gitignore`) | No |
 | `recursos/muestra-estimulos/` | Muestra inicial de 12 imágenes (02/12/2026), conservada como referencia | No |
 | `tools/estimulos/` | Búsqueda e importación de imágenes de Wikimedia Commons, con verificación de licencia (metodología de EnLogopedia) | No |
 | `tools/serve.mjs` | Servidor estático local | No |
@@ -50,6 +52,7 @@ La web funciona con la nueva estructura en local y en la preview de Netlify. Ant
 | M-06 y estudio de estímulos | Commit `5563eb5`, subido el 02/12/2026. |
 | M-07 y trabajo de M-08 del 02/12/2026 | Commit `54fe943`, subido el 06/12/2026. |
 | M-08 completa | Aprobada el 06/12/2026. Commit independiente `e7fd9d9`, subido a `origin/integracion-local-remoto`. Netlify: despliegue `6b15ee5eb739abbe7ec532fc`, «Deploy Preview ready!», verificado el 06/12/2026 (ver M-08). |
+| M-08.1 y M-09 | Aprobadas el 07/12/2026. Commits independientes `3652e3d` (M-08.1) y `aae6cf0` (M-09), más la documentación, subidos a `origin/integracion-local-remoto`. Netlify: despliegue `6b169ce35e357604fdc9df2c`, «Deploy Preview ready!», verificado el 07/12/2026. |
 | `main` local | Desfasado respecto a `origin/main`. No se usa. |
 | `Pruebas-Integracion` | Rama de respaldo de otro equipo; no existe en este. |
 
@@ -186,7 +189,7 @@ Se retomó desde el punto de parada del 02/12/2026. El material de `recursos/m08
 
 ### Punto de partida para M-09
 
-M-09 es la modernización del diseño visual. Todavía no ha empezado, ni se empieza sin una nueva indicación del responsable.
+Histórico: M-09 se aplicó en local el 07/12/2026 (ver la sección siguiente). Se conserva este punto de partida como referencia.
 
 - **Alcance:**
   - tarjetas de los juegos, tipografía, jerarquía visual, botones, espacios y presentación de las fotografías;
@@ -207,6 +210,47 @@ M-09 es la modernización del diseño visual. Todavía no ha empezado, ni se emp
   - capturas comparativas antes y después, a 1280 y 390 px.
 - **Pendiente heredado:** las 9 imágenes en espera y los 21 conceptos sin imagen siguen con emoji (CLI-04). El diseño debe funcionar con emoji y con imagen en un mismo ejercicio.
 
+## M-08.1 y M-09 · Imágenes y diseño visual (cerradas técnicamente el 07/12/2026)
+
+El responsable las aprobó el 07/12/2026. Están en dos commits independientes, `3652e3d` (M-08.1) y `aae6cf0` (M-09), más uno de documentación, todos subidos a `origin/integracion-local-remoto`. El PR 6 sigue sin fusionar y no se ha publicado nada en producción. El detalle está en M-08.1 y M-09, en [`docs/modificaciones-accesibles.md`](docs/modificaciones-accesibles.md); las decisiones de diseño, en [`docs/diseno-m09.md`](docs/diseno-m09.md).
+
+- **M-08.1:** cinco imágenes más (manzana, copa, pila, carta y agua) en lugar de emojis. El banco queda con 65 imágenes aptas, 4 pendientes y 21 conceptos sin imagen. Ninguna está validada clínicamente (CLI-04).
+- **M-09:**
+  - nuevo sistema visual con la paleta y la identidad de Funcasor y tipografía local OFL;
+  - rediseño de la cabecera, la portada, las islas, Erber, el catálogo, los nueve juegos, el contacto, el pie y los créditos;
+  - etiquetas del mapa ancladas a la ilustración, junto a su isla;
+  - autoría separada de la información institucional en el pie;
+  - Memory con la «F» de la marca en el dorso y giros breves, que se anulan con movimiento reducido;
+  - `script.js` no cambia.
+- **Pruebas en local:**
+  - batería de los nueve juegos en sus tres modos;
+  - axe-core, HTML CodeSniffer, objetivos de 24 px, foco, reflow, texto al 200 % y movimiento reducido;
+  - imágenes sin conexión;
+  - capturas antes y después a seis anchos.
+- **Preview de Netlify** (despliegue `6b169ce35e357604fdc9df2c`, https://deploy-preview-6--funcasor-logopedia.netlify.app):
+  - los archivos servidos coinciden con `aae6cf0`, así que no se repite TEC-08;
+  - nueve juegos correctos en los tres modos;
+  - las fuentes se sirven en local;
+  - Memory, el pie, el mapa y los créditos son correctos;
+  - las rutas internas devuelven 404.
+- **Nueva incidencia:** FUN-A11Y-07, sobre los nombres accesibles de Ling y «Borrar último». Existía antes de M-09 y se deja para la auditoría, porque requiere tocar `script.js`.
+- **Capturas comparativas:** no se versionan (unos 22 MB). Para regenerarlas:
+  - `node recursos/m09-trabajo/capturas.cjs <ruta> despues`, con el servidor local;
+  - para «antes», servir la versión `effd602` y fijar `FUNCAUDIO_URL`.
+
+### Punto de partida tras M-09
+
+- Antes de rediseñar cualquier pantalla nueva, hay que leer [`docs/diseno-m09.md`](docs/diseno-m09.md): tokens, contrastes, clases que no se pueden renombrar y puntos de corte.
+- **Verificación tras cada cambio:**
+  - `recursos/m09-trabajo/accesibilidad.cjs`;
+  - `recursos/m09-trabajo/capturas.cjs <ruta> despues`;
+  - `recursos/m09-trabajo/imagenes.cjs`;
+  - la batería `recursos/m08-trabajo/juegos.cjs`, que con `URL_BASE` también prueba la preview.
+- **Siguientes pasos posibles** (cada uno con indicación del responsable):
+  - auditoría WCAG 2.2 AA completa, incluida FUN-A11Y-07;
+  - decisiones de CLI-04;
+  - LEG-01.
+
 ## Pendientes
 
 El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/seguimiento-wcag22.md).
@@ -215,16 +259,17 @@ El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/segui
 
 - FUN-A11Y-01: resuelta con M-01; pendiente de validación final con NVDA.
 - FUN-A11Y-06: posible incumplimiento de 1.3.5; se confirmará en la auditoría.
+- FUN-A11Y-07: nombres accesibles de Ling y «Borrar último» que no coinciden con el texto visible (2.5.3); por confirmar.
 
 **Técnicas**
 
 - TEC-01: exposición pública de documentación. Resuelta con M-05 y verificada en la preview.
 - TEC-03: Netlify Forms (confirmar receptor y detección en el panel, y envío de prueba con aprobación).
-- TEC-04: imágenes WebP o AVIF. Hecho para los estímulos (M-08); falta el logotipo y la portada.
+- TEC-04: imágenes WebP o AVIF. Hecho para los estímulos (M-08 y M-08.1) y las fuentes WOFF2 (M-09); falta el logotipo y la portada.
 - TEC-05: resuelta; las imágenes no usadas se conservan en `recursos/` y el registro de licencias en `docs/licencias/`.
 - TEC-06: resuelta con M-06 (sustitución de los sonidos sin conexión).
 - TEC-07: voces sintéticas sin conexión; pendiente de comprobar en dispositivos reales.
-- TEC-08: resuelta el 02/12/2026 (reintento sin caché; la preview sirve M-06).
+- TEC-08: resuelta el 02/12/2026 (reintento sin caché; la preview sirve M-06). No se repite en M-08 ni en M-09.
 
 **Legales** (las debe aportar o confirmar Funcasor; no se redacta contenido legal propio)
 
@@ -236,11 +281,11 @@ El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/segui
 - CLI-01: apoyos visuales configurables en Detección.
 - CLI-02: grabaciones de voz real para Ling.
 - CLI-03: validación de textos e iconos con personas usuarias.
-- CLI-04: revisión clínica del banco de estímulos (BE-01 a BE-14) y validación de las 60 imágenes de los juegos y de las 9 pendientes, con la página `recursos/revision-estimulos/`.
+- CLI-04: revisión clínica del banco de estímulos (BE-01 a BE-14) y validación de las 65 imágenes de los juegos y de las 4 pendientes (incluidas las notas sobre la copa y la pila de M-08.1), con la página `recursos/revision-estimulos/`.
 
 ## Decisiones pendientes
 
-1. Indicar cuándo empieza M-09 (diseño visual).
+1. Indicar cuándo empieza la auditoría WCAG 2.2 AA completa (incluida FUN-A11Y-07).
 2. Fusión del PR 6: bloqueada por LEG-01.
 3. Aprobar el envío de prueba del formulario (TEC-03).
 4. Decisiones clínicas CLI-01, CLI-02 y CLI-04 con el equipo de logopedia.

@@ -1,14 +1,14 @@
 # Registro de modificaciones
 
 Proyecto: FUNCAUDIO (Servicio de Logopedia de Funcasor)
-Actualizado: 06/12/2026
+Actualizado: 07/12/2026
 
 Cada modificación se identifica como `M-XX`, con numeración correlativa que no se reutiliza. Se enlaza con las incidencias `FUN-A11Y-XX` y con las tareas `TEC`, `LEG` y `CLI` de [`seguimiento-wcag22.md`](seguimiento-wcag22.md).
 
 Criterios de trabajo:
 
 - Se prioriza HTML semántico y CSS. JavaScript solo se usa cuando hace falta.
-- Se mantiene la estética actual.
+- Se mantiene la identidad de Funcasor (paleta, logotipo e información institucional). Hasta M-08 se mantuvo también la estética; M-09 la moderniza dentro de esa identidad (ver [`diseno-m09.md`](diseno-m09.md)).
 - No se toca la lógica terapéutica de los juegos sin decisión del equipo de logopedia.
 - No se redacta información legal en nombre de Funcasor.
 - No se hacen envíos reales del formulario.
@@ -25,6 +25,8 @@ Criterios de trabajo:
 | M-06 | Funcionamiento | Independencia de conexión para los audios | TEC-06 (H-05) | `public/script.js` | Aplicada (`5563eb5`) |
 | M-07 | Contenido | Banco común de estímulos en JSON | CLI-04, EV-05 | Ver M-07 | Aplicada (`54fe943`) |
 | M-08 | Contenido | Fotografías e ilustraciones en lugar de los emojis terapéuticos | CLI-04, TEC-04, BE-01 a BE-14 | Ver M-08 | Aplicada y cerrada técnicamente (06/12/2026); CLI-04 pendiente |
+| M-08.1 | Contenido | Cinco imágenes más en lugar de emojis terapéuticos | CLI-04, TEC-04 | Ver M-08.1 | Aplicada (`3652e3d`) y verificada en la preview el 07/12/2026; CLI-04 pendiente |
+| M-09 | Diseño y accesibilidad | Modernización integral del diseño visual | TEC-04, FUN-A11Y-07, criterios 1.4.3, 1.4.10, 1.4.11, 2.4.11 y 2.5.8 | Ver M-09 | Aprobada y aplicada (`aae6cf0`); verificada en la preview el 07/12/2026 |
 
 ## M-01 · Mensaje de error del campo «Correo o teléfono»
 
@@ -298,6 +300,119 @@ Las imágenes pendientes no se publican: esperan en `recursos/estimulos-pendient
 
 - Validación clínica de las 60 imágenes y decisiones sobre las 9 pendientes y los conceptos sin imagen (CLI-04).
 - Fotos propias o ilustraciones para los conceptos sin candidata (cana, codo, lata, pelo, velo y foto).
+
+## M-08.1 · Cinco imágenes más
+
+- **Estado:** aprobada por el responsable y cerrada técnicamente el 07/12/2026. Commit `3652e3d`; verificación en la preview al final de M-09.
+- **Tareas:** CLI-04 y TEC-04. Se documenta aparte de M-08, que ya estaba cerrada.
+- **Archivos:** `public/images/estimulos/` (5 imágenes nuevas), `datos/estimulos.json`, `public/estimulos-datos.js`, `public/creditos.html` (generados), `docs/banco-estimulos/inventario-conceptos.csv`, `docs/licencias/imagenes-estimulos.csv`, `recursos/m08-trabajo/` (tandas 6 a 9, `seleccion-m08-1.json` y `decisiones-m08.json`) y `recursos/revision-estimulos/index.html`.
+
+**Método.** Primero se revisaron las 9 imágenes pendientes y los 21 conceptos sin imagen frente al registro de EnLogopedia: no había ninguna más reutilizable. Después, cuatro tandas en Wikimedia Commons (fotos, fotos con fondo neutro, ilustraciones y una específica para «agua»), con hoja de contactos y revisión de cada candidata. Las dos primeras tandas devolvieron sobre todo marcas, personas e imágenes ajenas al concepto. Las licencias se volvieron a consultar al importar.
+
+| Concepto | Antes | Ahora | Archivo original | Autoría | Licencia |
+|---|---|---|---|---|---|
+| manzana | Pendiente (cesta con muchas manzanas) | Una manzana roja sobre fondo blanco | File:Red Apple.jpg | Abhijit Tembhekar | CC BY 2.0 |
+| copa | Pendiente (ocupaba poco espacio) | Copa sobre fondo blanco | File:Glass wine white background.jpg | Paolo Neo | Dominio público |
+| pila | Pendiente (marca visible) | Ilustración de una pila | File:Battery-303889.svg | ClkerFreeVectorImages | CC0 |
+| carta | Pendiente (texto en alemán) | Ilustración de un sobre con carta | File:Paomedia small-n-flat envelope-letter.svg | paomedia | CC0 |
+| agua | Pendiente (vaso visto desde arriba) | Grifo con agua corriendo | File:Flowingtap.jpg | Thegreenj | CC BY-SA 3.0 |
+
+- **Notas para CLI-04:** la copa contiene vino blanco, así que conviene valorar una copa vacía para población infantil; los colores de la pila recuerdan a una marca conocida, aunque no la muestran.
+- Las cinco imágenes pendientes sustituidas se retiraron de `recursos/estimulos-pendientes/`.
+- **Banco tras M-08.1:** 65 imágenes aptas, 4 pendientes (bata, gasa, palo y pata) y 21 conceptos sin imagen. Ninguna está validada clínicamente.
+- **Siguen con emoji** los 16 conceptos pendientes de revisión clínica (bala, basta, cata, cloro, coro, cota, foto, paga, pena, pisa, plaga, presa, prisa, saco, «¡qué rico!» y silencio) y los 5 sin candidata válida (cana, codo, lata, pelo y velo). El emoji sigue como reserva si una imagen no carga.
+- **Se mantienen los iconos funcionales:** 🔊 en las cartas de Memory del modo «Solo escuchando» y el estado de Detección («🔊 Hay sonido» y «⏸ No hay sonido»), que depende de CLI-01.
+- **Créditos:** 65 filas, 54 con atribución obligatoria y 11 de dominio público o CC0.
+- **No cambia:** conceptos, opciones, respuestas, niveles ni puntuaciones. La estructura del banco, sin los campos de imagen, es idéntica a la de `effd602`.
+
+## M-09 · Modernización del diseño visual
+
+- **Estado:** aprobada por el responsable y cerrada técnicamente el 07/12/2026. Commit `aae6cf0`, independiente del de M-08.1. La documentación va en un commit aparte.
+- **Objetivo:** que FUNCAUDIO se perciba como una plataforma profesional de rehabilitación auditiva, conservando la paleta, el logotipo y la información institucional de Funcasor. Las decisiones de diseño están en [`diseno-m09.md`](diseno-m09.md).
+- **Archivos:**
+  - `public/styles.css`: reescrito como sistema visual (variables, tipografía, componentes y puntos de corte);
+  - `public/index.html`: precarga de fuentes, marca con subtítulo, tarjeta decorativa en la portada, iconos SVG en el menú de juegos, feedback antes del volumen, bloque propio de autoría en el pie y `type="text"` en dos campos;
+  - `public/fonts/`: Plus Jakarta Sans y Public Sans (WOFF2, OFL 1.1) con sus licencias;
+  - `tools/estimulos/generar-banco.mjs` y `public/creditos.html`: nueva plantilla de créditos con una sección de tipografías;
+  - `recursos/m08-trabajo/juegos.cjs`: la batería acepta `URL_BASE` para probar la preview;
+  - `recursos/m09-trabajo/`: scripts de pruebas, resultados y comparativa (no se publica). Las capturas (unos 22 MB) no se versionan: están en `.gitignore` y se regeneran con `capturas.cjs`.
+- **No cambia:** `public/script.js` (sin diferencias), los identificadores y atributos `data-*` del HTML, los conceptos, las respuestas, las puntuaciones, los niveles, la lógica clínica, los audios ni el ruido de fondo. Las 60 imágenes de M-08 y sus créditos se conservan.
+
+**Cambios principales.**
+
+- Tipografía local con licencia OFL, sin peticiones externas. Las familias de Fontshare con licencia ITF FFL se descartaron por las condiciones de esa licencia.
+- Se rediseñan la cabecera, la portada, el mapa de las islas, el recorrido de Erber, el catálogo de juegos, el contacto, el pie y los créditos.
+- **Mapa de las islas:** las etiquetas estaban colocadas en porcentajes del contenedor, no de la ilustración, así que se desplazaban según el ancho: La Palma quedaba debajo de El Hierro, Tenerife tapaba su isla y Gran Canaria quedaba muy abajo. Ahora la ilustración va en un marco con su proporción y cada etiqueta queda junto a su isla (La Palma encima; Tenerife y Gran Canaria debajo; en mapas de 560 px o menos, Gran Canaria encima). Sin solapes de 320 a 1920 px.
+- **Pie:** la información institucional de Funcasor queda separada de la autoría y el desarrollo, que pasan a un bloque propio con el texto original.
+- **Juegos:**
+  - escenario amplio y consignas con icono;
+  - tarjetas de respuesta comunes, con la imagen entera en un marco 4:3;
+  - botón de reproducir destacado e interruptores con casilla;
+  - marcadores con cifras tabulares;
+  - feedback con icono y texto, nunca solo con color.
+- **Memory:**
+  - dorso con la «F» de Funcasor;
+  - giro al destapar, giro breve al volver a taparse y pulso verde al acertar.
+
+  Todo se hace con CSS, sobre las clases que ya pone `script.js`. Con movimiento reducido no hay animaciones.
+
+**Accesibilidad aplicada desde el diseño.** Son comprobaciones preventivas y no sustituyen la auditoría formal.
+
+- **Contraste calculado** para cada combinación nueva:
+  - texto secundario: 6,39:1;
+  - rosa de texto: 6,1:1 o más;
+  - blanco sobre el rosa de los botones: 4,95:1;
+  - feedback: 5,53:1 y 5,88:1;
+  - bordes de tarjetas y controles: 3:1 o más.
+- **Foco:** visible, de 3 px en rosa oscuro, y no queda tapado por la cabecera fija.
+- **Objetivos:** de 24 px o más; la casilla de privacidad pasa de 22 a 24 px.
+- **Reflow:** sin desbordamiento a 320 px, ni con el texto al 200 % a 640 px.
+- **Preferencias del sistema:** `prefers-reduced-motion` anula las transiciones y animaciones, y `forced-colors` mantiene los bordes y el foco.
+- **Etiqueta en el nombre:** el enlace de la marca tenía un `aria-label` distinto del texto visible. Ahora el nombre accesible empieza por el texto visible (2.5.3).
+
+**Verificación (07/12/2026, servidor local, Playwright con Chrome).** Se compara con la versión de `effd602`, servida aparte.
+
+| Prueba | Antes (`effd602`) | Después (M-09) |
+|---|---|---|
+| Batería de los nueve juegos con conexión, sin conexión y con fallo de audio | Correcta | Correcta: mismos audios, respuestas, reinicios y puntuaciones. Sin errores de consola salvo los dos sonidos forzados a fallar, y ninguna petición externa |
+| axe-core (WCAG 2.0 a 2.2, A y AA) en la portada, los nueve juegos a 1280 y 390 px y los créditos | `label-content-name-mismatch` en la marca, en Ling y en «Borrar último» | Solo en Ling y «Borrar último», que genera `script.js` (FUN-A11Y-07) |
+| HTML CodeSniffer (WCAG2AA, errores) | La herramienta fallaba por los campos sin `type` | 0 errores |
+| Objetivos menores de 24 px | 2 | 0 |
+| Foco no visible o tapado | 0 | 0 |
+| Reflow a 320 px | Sin desbordamiento | Sin desbordamiento |
+| Texto al 200 % a 640 px | Con desbordamiento | Sin desbordamiento |
+| Animaciones con movimiento reducido | 1 (anillo de la portada) | 0 |
+| Imágenes | 60 de 60 | 65 de 65 sin conexión y CLS 0. Si todas fallan, el emoji aparece en todos los juegos |
+| Puntuación de Memory con y sin movimiento reducido | — | Idéntica en la misma secuencia («Parejas: 1/3 · Movimientos: 2») |
+
+- **Capturas comparativas:** `recursos/m09-trabajo/capturas/antes/` y `despues/`, con 35 cada una:
+  - la página completa a 320, 390, 768, 1024, 1280 y 1920 px;
+  - los nueve juegos a 390, 768 y 1280 px;
+  - los créditos a 390 y 1280 px.
+
+  La vista lado a lado está en `recursos/m09-trabajo/comparativa.html` (configuración `funcaudio-revision`, `http://127.0.0.1:5174/recursos/m09-trabajo/comparativa.html`).
+- **Resultados en bruto:** `recursos/m09-trabajo/accesibilidad-antes.json`, `accesibilidad-despues.json` y `bateria/`.
+
+**Verificación en la preview de Netlify (07/12/2026, PR 6, commit `aae6cf0`, despliegue `6b169ce35e357604fdc9df2c`).** URL: https://deploy-preview-6--funcasor-logopedia.netlify.app
+
+| Comprobación | Resultado |
+|---|---|
+| Archivos servidos | Los 93 archivos de `public/` coinciden byte a byte con el commit, salvo `index.html` y `creditos.html`, que solo difieren por lo que añade Netlify: procesado del formulario, URL limpias (`/creditos`, `/#juegos`) y la barra de las previews. No se sirve ninguna versión antigua |
+| Nueve juegos | Correctos con conexión, sin conexión y con fallo de audio (el reintento recupera el audio); ninguna imagen rota; sin errores de JavaScript salvo los dos sonidos forzados a fallar |
+| Imágenes | Las 65 imágenes servidas son idénticas a las del commit |
+| Fuentes locales | Se cargan Plus Jakarta Sans y Public Sans desde `/fonts/` (`font/woff2`); ninguna petición a servicios de fuentes |
+| Memory | Dorso con la «F», giro al destapar, pulso al acertar y marcador correcto |
+| Pie | Bloque «Autoría y desarrollo» separado de la información institucional, con el texto original |
+| Mapa | Etiquetas junto a su isla, sin solapes |
+| Créditos | `/creditos` responde 200, 65 filas, sección de tipografías y licencias OFL accesibles (200) |
+| Exposición | `recursos/`, `datos/`, `docs/`, `tools/`, `ESTADO.md` y las imágenes pendientes devuelven 404 |
+| Red | Las únicas peticiones externas son las de la barra que Netlify inyecta en las previews |
+
+**Pendiente.**
+
+- FUN-A11Y-07, sobre los nombres accesibles de Ling y «Borrar último»: requiere tocar `script.js`, fuera del alcance de M-09.
+- Auditoría formal WCAG 2.2 AA y validación con NVDA.
+- LEG-01 y CLI-04 siguen abiertas.
 
 ## Modificaciones propuestas, no aplicadas
 

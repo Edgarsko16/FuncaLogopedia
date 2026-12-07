@@ -1,8 +1,8 @@
 # Banco de estímulos de FUNCAUDIO
 
-Actualizado: 06/12/2026
+Actualizado: 07/12/2026
 
-El banco reúne en un solo archivo los estímulos de los juegos: etiqueta, emoji, imagen, audio, licencias y estado de revisión. Se introdujo con M-07 y las imágenes, con M-08 (ver [`modificaciones-accesibles.md`](../modificaciones-accesibles.md)).
+El banco reúne en un solo archivo los estímulos de los juegos: etiqueta, emoji, imagen, audio, licencias y estado de revisión. Se introdujo con M-07 y las imágenes, con M-08 y M-08.1 (ver [`modificaciones-accesibles.md`](../modificaciones-accesibles.md)).
 
 ## Archivos
 
