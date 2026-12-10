@@ -2,7 +2,7 @@
 
 Proyecto: FUNCAUDIO (Servicio de Logopedia de Funcasor)
 Nivel objetivo: WCAG 2.2 AA
-Actualizado: 07/12/2026
+Actualizado: 10/12/2026
 Estado: preparación. La auditoría completa no ha empezado, y este documento no acredita conformidad.
 
 ## Cómo se usa
@@ -52,7 +52,7 @@ Estos hallazgos no son incumplimientos de WCAG 2.2 AA. Se mantienen con toda su 
 | TEC-05 | Diagnóstico del 02/12/2026 | `islas-canarias.png` e `islas-canarias-source.png` se publicaban sin usarse. Ahora están sin publicar en `recursos/imagenes-sin-uso/`. Decisión del 02/12/2026: se conservan en `recursos/` sin publicar. | Baja | Resuelta | M-05 |
 | TEC-06 | H-05 (`propuestas-evolucion.md`) | Los sonidos cotidianos se sustituían por síntesis cuando `navigator.onLine` era falso, aunque los archivos fueran locales, y también, sin avisar, cuando un archivo fallaba. | Alta | Resuelta. Verificada en local con y sin conexión y con fallos de carga simulados (02/12/2026). | M-06 |
 | TEC-07 | Estudio de M-06 (02/12/2026) | `speak()` elige la primera voz en español que ofrece el navegador. En Chrome algunas voces («Google español») funcionan en red. Sin conexión, Identificación, Comprensión, Pares mínimos, Memoria auditiva (palabras y números) y Memory podrían no oírse si esa es la voz elegida. Propuesta: priorizar voces con `localService` y avisar si solo hay voces en red. Las pruebas automáticas simulan la voz, así que no lo cubren. | Media | Abierta, pendiente de comprobar en dispositivos reales | — |
-| TEC-08 | Verificación de M-06 (02/12/2026) | El despliegue de la preview del PR 6 para el commit `5563eb5` sirve el `script.js` anterior (idéntico al de `a1441b1`), aunque Netlify lo marca como correcto. Hay que volver a desplegar y comprobar que la preview incluye M-06. | Media | Resuelta el 02/12/2026 (reintento sin caché). Se repite la comprobación tras cada push; el 06/12/2026, para M-08 (`e7fd9d9`), y el 07/12/2026, para M-09 (`aae6cf0`), los archivos servidos coinciden con el commit | — |
+| TEC-08 | Verificación de M-06 (02/12/2026) | El despliegue de la preview del PR 6 para el commit `5563eb5` sirve el `script.js` anterior (idéntico al de `a1441b1`), aunque Netlify lo marca como correcto. Hay que volver a desplegar y comprobar que la preview incluye M-06. | Media | Resuelta el 02/12/2026 (reintento sin caché). Se repite la comprobación tras cada push; el 06/12/2026, para M-08 (`e7fd9d9`), el 07/12/2026, para M-09 (`aae6cf0`), y el 10/12/2026, para M-09.1 (`4507d36`), los archivos servidos coinciden con el commit | — |
 
 ### Legales
 
@@ -111,12 +111,12 @@ Hay 55 criterios aplicables. El 4.1.1 Procesamiento queda obsoleto en WCAG 2.2. 
 | 2.3.1 Umbral de tres destellos o menos | A | Sin auditar | |
 | 2.4.1 Evitar bloques | A | Sin auditar | Existe el enlace «Saltar al contenido» y `<main>` tiene `tabindex="-1"`. |
 | 2.4.2 Titulado de páginas | A | Sin auditar | Tiene `<title>`. |
-| 2.4.3 Orden del foco | A | Sin auditar | Al hacer clic en una fase se desplaza hasta los juegos; comprobar el foco. |
+| 2.4.3 Orden del foco | A | Sin auditar | Al hacer clic en una fase se desplaza hasta los juegos; comprobar el foco. M-09.1: el menú desplegable no mueve el foco al abrirse; Tab entra en el panel y Escape devuelve el foco al botón. |
 | 2.4.4 Propósito de los enlaces (en contexto) | A | Sin auditar | |
 | 2.4.5 Múltiples vías | AA | Sin auditar | Página única; valorar la excepción. |
 | 2.4.6 Encabezados y etiquetas | AA | Sin auditar | |
 | 2.4.7 Foco visible | AA | Sin auditar | |
-| 2.4.11 Foco no oculto (mínimo) | AA | Sin auditar | M-09: recorrido con tabulador a 1280 y 390 px sin elementos tapados por la cabecera fija. |
+| 2.4.11 Foco no oculto (mínimo) | AA | Sin auditar | M-09: recorrido con tabulador a 1280 y 390 px sin elementos tapados por la cabecera fija. M-09.1: la cabecera flotante es fija a todos los anchos; recorrido con tabulador a 320, 390, 768, 1024, 1280 y 1920 px sin elementos tapados (`scroll-padding-top` de 76 o 70 px). |
 | 2.5.1 Gestos del puntero | A | Sin auditar | |
 | 2.5.2 Cancelación del puntero | A | Sin auditar | |
 | 2.5.3 Etiqueta en el nombre | A | Sin auditar | M-09 corrige el enlace de la marca. FUN-A11Y-07 (Ling y «Borrar último»). Revisar los `aria-label` del mapa y de las cartas de Memory. |
@@ -146,7 +146,7 @@ Hay 55 criterios aplicables. El 4.1.1 Procesamiento queda obsoleto en WCAG 2.2. 
 
 | Criterio | Nivel | Estado | Observaciones previas |
 |---|---|---|---|
-| 4.1.2 Nombre, función, valor | A | Sin auditar | Uso de `aria-pressed` en fases, islas y opciones, sincronizado entre la línea de tiempo y el selector. |
+| 4.1.2 Nombre, función, valor | A | Sin auditar | Uso de `aria-pressed` en fases, islas y opciones, sincronizado entre la línea de tiempo y el selector. M-09.1: botón «Menú» con `aria-expanded` y `aria-controls`; `aria-current` en la sección visible. |
 | 4.1.3 Mensajes de estado | AA | Sin auditar | El feedback y las puntuaciones usan `aria-live`; los errores del formulario no son región viva y se anuncian al recibir el foco. |
 
 ## Plan de auditoría

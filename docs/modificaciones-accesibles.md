@@ -1,7 +1,7 @@
 # Registro de modificaciones
 
 Proyecto: FUNCAUDIO (Servicio de Logopedia de Funcasor)
-Actualizado: 07/12/2026
+Actualizado: 10/12/2026
 
 Cada modificación se identifica como `M-XX`, con numeración correlativa que no se reutiliza. Se enlaza con las incidencias `FUN-A11Y-XX` y con las tareas `TEC`, `LEG` y `CLI` de [`seguimiento-wcag22.md`](seguimiento-wcag22.md).
 
@@ -27,6 +27,7 @@ Criterios de trabajo:
 | M-08 | Contenido | Fotografías e ilustraciones en lugar de los emojis terapéuticos | CLI-04, TEC-04, BE-01 a BE-14 | Ver M-08 | Aplicada y cerrada técnicamente (06/12/2026); CLI-04 pendiente |
 | M-08.1 | Contenido | Cinco imágenes más en lugar de emojis terapéuticos | CLI-04, TEC-04 | Ver M-08.1 | Aplicada (`3652e3d`) y verificada en la preview el 07/12/2026; CLI-04 pendiente |
 | M-09 | Diseño y accesibilidad | Modernización integral del diseño visual | TEC-04, FUN-A11Y-07, criterios 1.4.3, 1.4.10, 1.4.11, 2.4.11 y 2.5.8 | Ver M-09 | Aprobada y aplicada (`aae6cf0`); verificada en la preview el 07/12/2026 |
+| M-09.1 | Diseño y accesibilidad | Refinamiento visual del panel de juegos y cabecera flotante | Criterios 1.4.3, 1.4.10, 1.4.11, 2.4.3, 2.4.11, 2.5.8 y 4.1.2 | Ver M-09.1 | Aplicada (`4507d36`); verificada en la preview el 10/12/2026 |
 
 ## M-01 · Mensaje de error del campo «Correo o teléfono»
 
@@ -413,6 +414,45 @@ Las imágenes pendientes no se publican: esperan en `recursos/estimulos-pendient
 - FUN-A11Y-07, sobre los nombres accesibles de Ling y «Borrar último»: requiere tocar `script.js`, fuera del alcance de M-09.
 - Auditoría formal WCAG 2.2 AA y validación con NVDA.
 - LEG-01 y CLI-04 siguen abiertas.
+
+## M-09.1 · Refinamiento visual y cabecera flotante
+
+- **Estado:** aplicada el 10/12/2026 con la autorización del responsable para el commit y el push a `integracion-local-remoto` si superaba las comprobaciones. El PR 6 sigue abierto y sin fusionar; no se publica en producción mientras LEG-01 siga pendiente.
+- **Objetivo:** elevar la calidad visual del panel de juegos y de la navegación sin rehacer M-09. Las decisiones de diseño están en [`diseno-m09.md`](diseno-m09.md), sección M-09.1.
+- **Archivos:**
+  - `public/styles.css`: nueva cabecera flotante y bloque «M-09.1 · Refinamiento visual» antes de las reglas de movimiento reducido;
+  - `public/index.html`: estructura de la cabecera (`site-header-bar`, botón «Menú», lista de enlaces y botón «Empezar ejercicios»), clase `js` en el `<head>` y carga de `nav.js`;
+  - `public/nav.js` (nuevo, 3 KB): menú desplegable, sombra al desplazarse y `aria-current` de la sección visible. Independiente de `script.js`;
+  - `recursos/m09-trabajo/`: `cabecera.cjs` y sus resultados, `comparativa-m091.cjs` y `.html`, `accesibilidad-m091.json` y `bateria-m091/`. Las capturas no se versionan.
+- **No cambia:** `public/script.js`, `public/estimulos-datos.js` y `datos/` (sin diferencias), los identificadores y atributos `data-*` de los juegos, los estímulos, niveles, respuestas, puntuaciones, audio y ruido. Las 65 imágenes, sus licencias y créditos, el fallback a emoji, el Memory con la «F» y la autoría separada del pie se conservan.
+
+**Cambios.**
+
+- **Cabecera flotante** inspirada en el rediseño de Comer con Gusto (solo estilo y navegación): píldora centrada y separada de los bordes, blanco al 84 % con desenfoque, borde fino, sombra progresiva al desplazarse, enlaces centrados con subrayado animado y botón principal «Empezar ejercicios» (lleva a los juegos). En 980 px o menos, menú desplegable en un panel redondeado con `aria-expanded`, cierre con Escape (devuelve el foco), al elegir un enlace, al pulsar fuera y al salir el foco. Sin JavaScript se ve la navegación completa. La cabecera sigue visible en tableta y móvil, con `scroll-padding-top` ajustado.
+- **Color por habilidad** en el panel de juegos (Erber en azul, con barra de fase 1-5; otros juegos en verde azulado): franja superior, antetítulo en cápsula, borde de las tarjetas y marcadores.
+- **Fotografías más grandes** en un paspartú blanco con filete (hasta 290 px en Identificación y Comprensión), sin recortes.
+- **Condiciones de escucha** reorganizadas como tarjeta de preparación de la sesión.
+- **Marcadores y feedback** más legibles: marcador de 1 rem con filete del color de la habilidad; banda de feedback de 64 px con icono de 38 px y filete lateral por estado (neutro, acierto y reintento), nunca solo con color.
+- **Corrección:** en el catálogo, «Reconocimiento» se partía en «Reconocimient-o» a 1280 px. Ya no se parten las palabras.
+
+**Verificación (10/12/2026, servidor local, Playwright con Chrome).** «Antes» es M-09 (`bf7d782`).
+
+| Prueba | Antes (M-09) | Después (M-09.1) |
+|---|---|---|
+| Batería de los nueve juegos con conexión, sin conexión y con fallo de audio | Correcta | Correcta: misma estructura de resultados, sin imágenes rotas ni peticiones externas, sin errores salvo los dos sonidos forzados a fallar; el reintento recupera el audio |
+| Imágenes | 65 de 65, CLS 0, emoji si fallan | 65 de 65 sin conexión, CLS 0 y emoji en todos los juegos si fallan |
+| axe-core (WCAG 2.0 a 2.2, A y AA) | Solo FUN-A11Y-07 (Ling y «Borrar último») | Igual: solo FUN-A11Y-07 |
+| HTML CodeSniffer (WCAG2AA, errores) | 0 | 0 |
+| Objetivos menores de 24 px / foco no visible o tapado | 0 / 0 | 0 / 0 |
+| Reflow a 320 px y texto al 200 % | Sin desbordamiento | Sin desbordamiento |
+| Animaciones con movimiento reducido | 0 | 0 (también al abrir el menú) |
+| Cabecera (`cabecera.cjs`) a 320, 390, 768, 1024, 1280 y 1920 px | — | Sin desbordamiento ni solapes; menú con `aria-expanded`, Escape, Tab, clic en enlace y clic fuera correctos; enlaces del menú de 56 px; sombra al desplazarse; `aria-current` correcto; 136-148 elementos recorridos con el tabulador por ancho y ninguno tapado por la píldora; «Empezar ejercicios» deja el título de juegos por debajo de la cabecera; sin JavaScript, los cinco enlaces visibles |
+
+- **Capturas:** `recursos/m09-trabajo/capturas/m091-antes/` y `m091-despues/` (35 cada una, a 320, 390, 768, 1024, 1280 y 1920 px, juegos a 390, 768 y 1280 px y créditos) y `m091-cabecera/` (10). Vista lado a lado: `recursos/m09-trabajo/comparativa-m091.html` (configuración `funcaudio-revision`). Se regeneran con `capturas.cjs <ruta> m091-despues` y `cabecera.cjs <ruta> recursos/m09-trabajo/capturas/m091-cabecera`.
+
+**Verificación en la preview de Netlify (10/12/2026, PR 6):** commit `4507d36`, despliegue `6b1aac133b34779cbffa5adb`, «Deploy Preview ready!», https://deploy-preview-6--funcasor-logopedia.netlify.app. Los 92 archivos de `public/` distintos de las páginas HTML (CSS, `nav.js`, `script.js`, datos, las 65 imágenes y las fuentes) son idénticos al commit (SHA-256), así que no se repite TEC-08; `index.html` y `creditos.html` solo difieren por lo que añade Netlify (formulario procesado, `/creditos` y la barra de las previews). Nueve juegos correctos en los tres modos, sin imágenes rotas y sin errores salvo los dos sonidos forzados a fallar; `cabecera.cjs` sin problemas a los seis anchos; `/creditos` responde 200 y las rutas internas (`recursos/`, `datos/`, `docs/`, `tools/`, `ESTADO.md`) devuelven 404. Las únicas peticiones externas son las de la barra de Netlify. Comprobación con `recursos/m09-trabajo/verificar-preview.sh`.
+
+**Pendiente.** FUN-A11Y-07, la auditoría formal WCAG 2.2 AA con NVDA, LEG-01 y CLI-04.
 
 ## Modificaciones propuestas, no aplicadas
 

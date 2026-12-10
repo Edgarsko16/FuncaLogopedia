@@ -1,7 +1,7 @@
 # Estado del proyecto FUNCAUDIO
 
-Actualizado: 07/12/2026
-Fase: actuaciones previas a la auditoría WCAG 2.2 AA. M-01 a M-07 están en la rama `integracion-local-remoto` (PR 6). M-08 (imágenes en los juegos) está aprobada por el responsable y cerrada técnicamente el 06/12/2026; su validación clínica sigue pendiente (CLI-04). M-08.1 (cinco imágenes más) y M-09 (diseño visual) están aprobadas y cerradas técnicamente el 07/12/2026 (`3652e3d` y `aae6cf0`), verificadas en la preview del PR 6. La auditoría completa no ha empezado.
+Actualizado: 10/12/2026
+Fase: actuaciones previas a la auditoría WCAG 2.2 AA. M-01 a M-07 están en la rama `integracion-local-remoto` (PR 6). M-08 (imágenes en los juegos) está aprobada por el responsable y cerrada técnicamente el 06/12/2026; su validación clínica sigue pendiente (CLI-04). M-08.1 (cinco imágenes más) y M-09 (diseño visual) están aprobadas y cerradas técnicamente el 07/12/2026 (`3652e3d` y `aae6cf0`), verificadas en la preview del PR 6. M-09.1 (refinamiento visual y cabecera flotante) está aplicada el 10/12/2026 (ver su sección). La auditoría completa no ha empezado.
 
 ## Resumen
 
@@ -23,7 +23,7 @@ La web funciona con la nueva estructura en local y en la preview de Netlify. Ant
 
 | Ruta | Contenido | ¿Se publica? |
 |---|---|---|
-| `public/` | Web: `index.html`, `styles.css`, `script.js`, `images/`, `sounds/`, `robots.txt`, `sitemap.xml` | Sí, es lo único que publica Netlify |
+| `public/` | Web: `index.html`, `styles.css`, `script.js`, `nav.js` (cabecera, M-09.1), `images/`, `sounds/`, `robots.txt`, `sitemap.xml` | Sí, es lo único que publica Netlify |
 | `docs/` | Seguimiento WCAG, registro de modificaciones, licencias y documentación histórica | No |
 | `recursos/imagenes-sin-uso/` | `islas-canarias.png` e `islas-canarias-source.png`, conservadas sin publicar | No |
 | `public/images/estimulos/`, `public/creditos.html` | 65 imágenes de estímulos (WebP) y su página de créditos (M-08 y M-08.1) | Sí |
@@ -52,6 +52,7 @@ La web funciona con la nueva estructura en local y en la preview de Netlify. Ant
 | M-06 y estudio de estímulos | Commit `5563eb5`, subido el 02/12/2026. |
 | M-07 y trabajo de M-08 del 02/12/2026 | Commit `54fe943`, subido el 06/12/2026. |
 | M-08 completa | Aprobada el 06/12/2026. Commit independiente `e7fd9d9`, subido a `origin/integracion-local-remoto`. Netlify: despliegue `6b15ee5eb739abbe7ec532fc`, «Deploy Preview ready!», verificado el 06/12/2026 (ver M-08). |
+| M-09.1 | Aplicada el 10/12/2026. Commit `4507d36`, más la documentación, subidos a `origin/integracion-local-remoto`. Netlify: despliegue `6b1aac133b34779cbffa5adb`, «Deploy Preview ready!», verificado el 10/12/2026. |
 | M-08.1 y M-09 | Aprobadas el 07/12/2026. Commits independientes `3652e3d` (M-08.1) y `aae6cf0` (M-09), más la documentación, subidos a `origin/integracion-local-remoto`. Netlify: despliegue `6b169ce35e357604fdc9df2c`, «Deploy Preview ready!», verificado el 07/12/2026. |
 | `main` local | Desfasado respecto a `origin/main`. No se usa. |
 | `Pruebas-Integracion` | Rama de respaldo de otro equipo; no existe en este. |
@@ -238,6 +239,18 @@ El responsable las aprobó el 07/12/2026. Están en dos commits independientes, 
   - `node recursos/m09-trabajo/capturas.cjs <ruta> despues`, con el servidor local;
   - para «antes», servir la versión `effd602` y fijar `FUNCAUDIO_URL`.
 
+## M-09.1 · Refinamiento visual y cabecera flotante (10/12/2026)
+
+Refinamiento sobre M-09 con la autorización del responsable para el commit y el push si superaba las comprobaciones. El detalle está en M-09.1, en [`docs/modificaciones-accesibles.md`](docs/modificaciones-accesibles.md); las decisiones de diseño, en [`docs/diseno-m09.md`](docs/diseno-m09.md).
+
+- **Recuperación:** rama sincronizada en `bf7d782`, sin cambios locales. La preview servía ese commit: CSS, JS, datos, las 65 imágenes y las 4 fuentes, idénticos byte a byte.
+- **Cabecera flotante** inspirada en el rediseño de Comer con Gusto (solo estilo y navegación): píldora translúcida con desenfoque, enlaces centrados con subrayado animado, botón principal «Empezar ejercicios», sombra al desplazarse y menú desplegable en 980 px o menos (`public/nav.js`, independiente de `script.js`).
+- **Panel de juegos:** color por habilidad con barra de fase de Erber, fotografías más grandes en paspartú, condiciones de escucha reorganizadas, marcadores y feedback más legibles. Corregido el corte «Reconocimient-o» del catálogo.
+- **No cambia:** `script.js`, `estimulos-datos.js`, `datos/`, estímulos, niveles, respuestas, puntuaciones ni audio. Se conservan las 65 imágenes con sus licencias y créditos, el fallback a emoji, el Memory con la «F» y la autoría separada del pie.
+- **Pruebas en local:** nueve juegos en los tres modos; 65 de 65 imágenes, CLS 0 y emoji si fallan; axe-core solo con FUN-A11Y-07 (ya conocida); HTML CodeSniffer sin errores; objetivos, foco, reflow a 320 px, texto al 200 % y movimiento reducido correctos; batería propia de la cabecera (`recursos/m09-trabajo/cabecera.cjs`) a seis anchos sin problemas.
+- **Capturas:** `recursos/m09-trabajo/capturas/m091-antes/`, `m091-despues/` y `m091-cabecera/` (no se versionan) y `comparativa-m091.html`.
+- **Preview de Netlify (10/12/2026):** commit `4507d36`, despliegue `6b1aac133b34779cbffa5adb`, «Deploy Preview ready!», https://deploy-preview-6--funcasor-logopedia.netlify.app. Los 92 archivos de `public/` distintos de las páginas HTML (CSS, `nav.js`, `script.js`, datos, las 65 imágenes y las fuentes) son idénticos al commit (SHA-256), así que no se repite TEC-08; `index.html` y `creditos.html` solo difieren por lo que añade Netlify (formulario procesado, `/creditos` y la barra de las previews). Nueve juegos correctos en los tres modos, sin imágenes rotas y sin errores salvo los dos sonidos forzados a fallar; `cabecera.cjs` sin problemas a los seis anchos; `/creditos` responde 200 y las rutas internas (`recursos/`, `datos/`, `docs/`, `tools/`, `ESTADO.md`) devuelven 404. Las únicas peticiones externas son las de la barra de Netlify. Comprobación con `recursos/m09-trabajo/verificar-preview.sh`.
+
 ### Punto de partida tras M-09
 
 - Antes de rediseñar cualquier pantalla nueva, hay que leer [`docs/diseno-m09.md`](docs/diseno-m09.md): tokens, contrastes, clases que no se pueden renombrar y puntos de corte.
@@ -245,7 +258,8 @@ El responsable las aprobó el 07/12/2026. Están en dos commits independientes, 
   - `recursos/m09-trabajo/accesibilidad.cjs`;
   - `recursos/m09-trabajo/capturas.cjs <ruta> despues`;
   - `recursos/m09-trabajo/imagenes.cjs`;
-  - la batería `recursos/m08-trabajo/juegos.cjs`, que con `URL_BASE` también prueba la preview.
+  - la batería `recursos/m08-trabajo/juegos.cjs`, que con `URL_BASE` también prueba la preview;
+  - desde M-09.1, `recursos/m09-trabajo/cabecera.cjs` si se toca la cabecera o la navegación.
 - **Siguientes pasos posibles** (cada uno con indicación del responsable):
   - auditoría WCAG 2.2 AA completa, incluida FUN-A11Y-07;
   - decisiones de CLI-04;
@@ -269,7 +283,7 @@ El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/segui
 - TEC-05: resuelta; las imágenes no usadas se conservan en `recursos/` y el registro de licencias en `docs/licencias/`.
 - TEC-06: resuelta con M-06 (sustitución de los sonidos sin conexión).
 - TEC-07: voces sintéticas sin conexión; pendiente de comprobar en dispositivos reales.
-- TEC-08: resuelta el 02/12/2026 (reintento sin caché; la preview sirve M-06). No se repite en M-08 ni en M-09.
+- TEC-08: resuelta el 02/12/2026 (reintento sin caché; la preview sirve M-06). No se repite en M-08, M-09 ni M-09.1.
 
 **Legales** (las debe aportar o confirmar Funcasor; no se redacta contenido legal propio)
 

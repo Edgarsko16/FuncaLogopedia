@@ -1,7 +1,7 @@
 # M-09 · Sistema visual de FUNCAUDIO
 
-Actualizado: 07/12/2026
-Estado: aprobada y cerrada técnicamente el 07/12/2026 (commit `aae6cf0`), verificada en la preview del PR 6.
+Actualizado: 10/12/2026
+Estado: M-09 aprobada y cerrada técnicamente el 07/12/2026 (commit `aae6cf0`), verificada en la preview del PR 6. M-09.1 (refinamiento y cabecera flotante) aplicada el 10/12/2026; ver la sección final.
 
 Este documento recoge las decisiones de diseño de M-09 y las reglas para mantenerlas. El registro de cambios y las pruebas están en [`modificaciones-accesibles.md`](modificaciones-accesibles.md) (M-09).
 
@@ -83,6 +83,44 @@ El rosa claro de la marca (#eb4a8b) solo se usa como decoración: nunca como col
 |---|---|
 | > 1100 px | Composición completa a dos columnas |
 | ≤ 1100 px | El catálogo de juegos pasa a una columna |
-| ≤ 920 px (tableta vertical) | Cabecera no fija, portada, islas y contacto a una columna, Erber en tres columnas |
+| ≤ 980 px (M-09.1) | La navegación pasa al menú desplegable de la píldora |
+| ≤ 920 px (tableta vertical) | Píldora de 70 px (M-09.1; en M-09 la cabecera dejaba de ser fija), portada, islas y contacto a una columna, Erber en tres columnas |
 | ≤ 620 px (móvil) | Indicadores en lista, botones a todo el ancho, Erber en dos columnas, selectores a todo el ancho |
 | ≤ 420 px | Erber y catálogo en una columna, selectores apilados |
+
+## M-09.1 · Refinamiento visual (10/12/2026)
+
+Refinamiento sobre M-09, sin rehacerlo: se conserva lo que ya funcionaba (portada, islas, Erber, contacto, pie, créditos y Memory con la «F») y se cambia solo lo que aportaba claridad en sesión. `script.js` no cambia.
+
+### Referencias
+
+- **Consultada en detalle:** el rediseño de Comer con Gusto (repositorio propio, commit `ae8c048`: `index.html`, `style.css` y `script.js`). Se traslada su patrón de cabecera «Floating Pill Navbar» con glassmorphism y su solución de menú móvil. Solo el estilo y la navegación: ningún texto, color ni dato.
+- **Dirección general:** las galerías y colecciones propuestas (design.dev, lapa.ninja, uiverse.io, motion-primitives, 60fps.design, cta.gallery) se han tomado como orientación de patrones habituales, no como fuente: color por categoría y etiquetas en cápsula, tarjetas de imagen con paspartú, subrayado animado, un único botón principal y sombras que crecen al desplazarse. No se ha copiado ningún diseño, recurso ni código, ni se ha usado ningún recurso de pago.
+
+Se descartaron, por distraer durante la escucha: efectos 3D y de malla (mesh3d), animaciones ligadas al desplazamiento (scroll-driven, GSAP) y fondos en movimiento.
+
+### Cabecera flotante
+
+- Píldora centrada y separada de los bordes (12 px arriba, 16 px a los lados; 10 px en móviles), `border-radius: 999px`, blanco al 84 % con `backdrop-filter: saturate(1.4) blur(14px)`, borde fino y sombra suave. Sin soporte de `backdrop-filter`, el fondo pasa al 96 % para no perder contraste.
+- La franja exterior no captura clics (`pointer-events: none`); solo la píldora es interactiva.
+- Marca a la izquierda (mismo logotipo y texto), enlaces centrados (Islas, Rehabilitación, Juegos, Solicita cita) y botón principal «Empezar ejercicios» a la derecha, que lleva a `#juegos`. «Solicita cita» se conserva como enlace.
+- Subrayado animado (250 ms) en rosa decorativo al pasar o enfocar; la sección visible se marca con `aria-current="true"`, peso 800 y el subrayado fijo (`nav.js`, IntersectionObserver).
+- Sombra progresiva: `nav.js` añade `is-scrolled` al bajar 8 px y la píldora gana borde y sombra (transición de 200 ms).
+- **Menú desplegable (980 px o menos):** botón «Menú» con `aria-expanded` y `aria-controls`; el icono pasa a «X». Panel redondeado bajo la píldora, enlaces de 56 px y el botón principal a todo el ancho, con velo detrás. Se cierra con Escape (el foco vuelve al botón), al elegir un enlace, al pulsar fuera, cuando el foco sale de la cabecera y al pasar a escritorio. El foco no se mueve al abrir: el siguiente Tab entra en el panel (patrón de divulgación).
+- **Sin JavaScript:** la clase `js` la pone un script en línea del `<head>`; sin ella no hay botón y la navegación se muestra completa.
+- **Movimiento reducido:** sin aparición del panel ni transiciones (regla global).
+- `--header-h` vale 76 px en escritorio y 70 px a 920 px o menos (antes 0, porque la cabecera dejaba de ser fija). `scroll-padding-top` usa esa variable, así que el foco y los anclajes quedan por debajo de la píldora a cualquier ancho.
+
+### Panel de juegos
+
+- **Color por habilidad:** variables `--game-accent`, `--game-accent-soft` y `--game-accent-line` en `.games-section`, que se deducen del botón activo del catálogo con `:has()`. Erber en azul y otros juegos en verde azulado, como en el catálogo. Se aplican a la franja superior del panel, al antetítulo (cápsula: 5,5:1 y 5,3:1), al borde de las tarjetas al pasar o enfocar y a los marcadores. Sin `:has()`, queda el aspecto de M-09.
+- **Barra de fase de Erber:** cinco segmentos junto al antetítulo, rellenos hasta la fase del juego (1 a 5). Es decorativa: la fase ya figura en el catálogo.
+- **Fotografías:** tarjetas mínimas de 180 px (antes 160) y tablero de hasta 900 px; tamaño máximo de 290 px en Identificación y Comprensión (antes 240), 210 px en Memoria auditiva (180) y 180 px en Ling (150). La imagen va en un paspartú blanco con filete fino y esquinas de 14 px. Se mantiene `object-fit: contain` (no se recorta ningún estímulo) y el mismo marco para el emoji de reserva.
+- **Condiciones de escucha** (preparación de la sesión): tarjeta blanca, título en su propia línea con icono en cápsula, selectores en fila, estado del ruido en una cápsula a la derecha y nota separada con línea discontinua.
+- **Marcadores:** 1 rem, tipografía de títulos, fondo blanco con filete lateral del color de la habilidad.
+- **Feedback:** banda de 64 px de alto mínimo, texto de 1,12 rem, icono de 38 px y filete lateral de 6 px (gris para la indicación neutra, verde para acierto y ámbar para reintento). Siempre con icono y texto.
+- **Catálogo:** las palabras ya no se parten por cualquier letra («Reconocimient-o» a 1280 px). El grupo de Erber gana ancho (1,4fr) y se usa `hyphens: auto` con `lang="es"` como último recurso.
+
+### Clases nuevas
+
+`site-header-bar`, `menu-toggle`, `menu-toggle-icon`, `menu-toggle-text`, `nav-list`, `nav-cta` (ahora fuera de la lista), `is-open`, `is-scrolled` y `menu-open` (en `<html>`). Las clases que genera `script.js` no cambian.
