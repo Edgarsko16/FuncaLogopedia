@@ -1,11 +1,30 @@
 # Estado del proyecto FUNCAUDIO
 
 Actualizado: 10/12/2026
-Fase: actuaciones previas a la auditoría WCAG 2.2 AA. M-01 a M-07 están en la rama `integracion-local-remoto` (PR 6). M-08 (imágenes en los juegos) está aprobada por el responsable y cerrada técnicamente el 06/12/2026; su validación clínica sigue pendiente (CLI-04). M-08.1 (cinco imágenes más) y M-09 (diseño visual) están aprobadas y cerradas técnicamente el 07/12/2026 (`3652e3d` y `aae6cf0`), verificadas en la preview del PR 6. M-09.1 (refinamiento visual y cabecera flotante) está aplicada el 10/12/2026 (ver su sección). La auditoría completa no ha empezado.
+Fase: **versión experimental en desarrollo** (enfoque decidido el 10/12/2026, ver «Enfoque de desarrollo»). M-01 a M-09.1 están en la rama `integracion-local-remoto` (PR 6). M-08, M-08.1, M-09 y M-09.1 están aprobadas y cerradas técnicamente. M-10 desactiva el formulario y marca la web como experimental para poder publicarla. La fusión del PR 6 espera la aprobación final del responsable. La auditoría WCAG completa, la validación clínica y los requisitos institucionales se abordarán de forma progresiva.
+
+## Enfoque de desarrollo (decidido el 10/12/2026)
+
+FUNCAUDIO es un proyecto experimental que el responsable desarrolla personalmente y usa como herramienta de apoyo en sus sesiones de logopedia. Cuando sea suficientemente maduro, se presentará oficialmente a Funcasor para su valoración.
+
+- **Los requisitos de una publicación institucional definitiva no bloquean** el desarrollo ni la publicación de mejoras experimentales. Se mantienen documentados (legales, clínicos y de accesibilidad) y **no se dan por resueltos**.
+- **La web se identifica como versión experimental en desarrollo**, de forma discreta (etiqueta junto al catálogo de juegos y nota en el bloque de autoría del pie), sin presentarse como una plataforma oficialmente aprobada por Funcasor.
+- **No se recogen datos personales:** el formulario de cita está desactivado (M-10) y su código se conserva en `recursos/formulario-cita/`. Se mantienen los datos de contacto institucionales confirmados (`e8b7750`, 01/11/2026).
+- **Ciclo ágil:** cada mejora es una modificación independiente (`M-XX`) con pruebas, documentación, commit propio y publicación de una versión estable. No se toca la lógica clínica sin decisión del equipo de logopedia.
+- **Abordaje progresivo:** auditoría WCAG 2.2 AA completa (con NVDA), validación clínica (CLI-04) y requisitos de publicación institucional (LEG-01, LEG-02).
+
+### Ciclo de cada versión
+
+1. Rama `integracion-local-remoto` actualizada y sin cambios pendientes.
+2. Cambio acotado, sin tocar la lógica clínica salvo decisión expresa.
+3. Pruebas: `recursos/m08-trabajo/juegos.cjs` (tres modos), `recursos/m09-trabajo/imagenes.cjs`, `accesibilidad.cjs`, `cabecera.cjs` y capturas si cambia el diseño.
+4. Documentación: registro `M-XX` en `docs/modificaciones-accesibles.md`, `ESTADO.md` y, si procede, `docs/seguimiento-wcag22.md`.
+5. Commit propio y push; verificación de la preview con `recursos/m09-trabajo/verificar-preview.sh`.
+6. Publicación en producción solo con la aprobación del responsable, y verificación del despliegue.
 
 ## Resumen
 
-FUNCAUDIO es la web estática del Servicio de Logopedia de Funcasor. Incluye información por islas, un formulario de solicitud de cita y nueve ejercicios de entrenamiento auditivo.
+FUNCAUDIO es la web estática del Servicio de Logopedia de Funcasor, en versión experimental. Incluye información por islas, los datos de contacto y nueve ejercicios de entrenamiento auditivo. El formulario de solicitud de cita está desactivado temporalmente (M-10).
 
 Ya están aplicadas las modificaciones M-01 a M-05:
 
@@ -32,6 +51,7 @@ La web funciona con la nueva estructura en local y en la preview de Netlify. Ant
 | `recursos/revision-estimulos/` | Página interna de revisión visual de los 90 conceptos (M-08) | No |
 | `recursos/estimulos-pendientes/` | 4 imágenes importadas pendientes de decisión (bata, gasa, palo y pata) | No |
 | `recursos/m08-trabajo/` | Consultas, candidatas, selección, decisiones y registro de importación de M-08 y M-08.1 | No |
+| `recursos/formulario-cita/` | Formulario de cita desactivado (HTML, copia de la validación, instrucciones para recuperarlo) y pruebas de M-10 | No |
 | `recursos/m09-trabajo/` | Scripts de pruebas, resultados y comparativa de M-09. Las capturas no se versionan (`.gitignore`) | No |
 | `recursos/muestra-estimulos/` | Muestra inicial de 12 imágenes (02/12/2026), conservada como referencia | No |
 | `tools/estimulos/` | Búsqueda e importación de imágenes de Wikimedia Commons, con verificación de licencia (metodología de EnLogopedia) | No |
@@ -52,7 +72,8 @@ La web funciona con la nueva estructura en local y en la preview de Netlify. Ant
 | M-06 y estudio de estímulos | Commit `5563eb5`, subido el 02/12/2026. |
 | M-07 y trabajo de M-08 del 02/12/2026 | Commit `54fe943`, subido el 06/12/2026. |
 | M-08 completa | Aprobada el 06/12/2026. Commit independiente `e7fd9d9`, subido a `origin/integracion-local-remoto`. Netlify: despliegue `6b15ee5eb739abbe7ec532fc`, «Deploy Preview ready!», verificado el 06/12/2026 (ver M-08). |
-| M-09.1 | Aplicada el 10/12/2026. Commit `4507d36`, más la documentación, subidos a `origin/integracion-local-remoto`. Netlify: despliegue `6b1aac133b34779cbffa5adb`, «Deploy Preview ready!», verificado el 10/12/2026. |
+| M-10 | Versión experimental: formulario desactivado y avisos. Ver la sección M-10. |
+| M-09.1 | Aprobada y cerrada técnicamente el 10/12/2026. Commit `4507d36`, más la documentación, subidos a `origin/integracion-local-remoto`. Netlify: despliegue `6b1aac133b34779cbffa5adb`, «Deploy Preview ready!», verificado el 10/12/2026. |
 | M-08.1 y M-09 | Aprobadas el 07/12/2026. Commits independientes `3652e3d` (M-08.1) y `aae6cf0` (M-09), más la documentación, subidos a `origin/integracion-local-remoto`. Netlify: despliegue `6b169ce35e357604fdc9df2c`, «Deploy Preview ready!», verificado el 07/12/2026. |
 | `main` local | Desfasado respecto a `origin/main`. No se usa. |
 | `Pruebas-Integracion` | Rama de respaldo de otro equipo; no existe en este. |
@@ -128,13 +149,27 @@ Preview del PR 6, commit `43cd87f`: https://deploy-preview-6--funcasor-logopedia
 
 El detalle está en M-05, en [`docs/modificaciones-accesibles.md`](docs/modificaciones-accesibles.md).
 
-## Impacto de fusionar el PR 6 (comprobado el 02/12/2026)
+## Producción (comprobado el 10/12/2026)
+
+**Hallazgo.** La web de producción (https://funcasor-logopedia.netlify.app) **no sirve `main`**: su `styles.css` y su `script.js` coinciden con el commit `e7fd9d9` (M-08) de `integracion-local-remoto`. Por tanto, **producción tiene hoy el formulario «solicitud-cita» activo con Netlify Forms**, sin la información de privacidad de LEG-01. No se sabe cómo llegó ese despliegue a producción (por ejemplo, publicando a mano un despliegue de la preview en el panel de Netlify, o un cambio de la rama de producción); hay que revisarlo en el panel (TEC-09).
+
+Además, GitHub Pages publica `main` (último despliegue, `1b9053e`, del 09/11/2026), que no tiene formulario.
+
+**Qué hacer en el panel de Netlify** (lo hace el responsable; no se ha tocado nada):
+
+1. *Deploys*: comprobar qué despliegue está publicado y la rama de producción (debe ser `main`), y si está activada la publicación automática.
+2. *Forms*: comprobar si hay envíos de «solicitud-cita». Si los hay, contienen datos personales: decidir con Funcasor cómo atenderlos y si se exportan o eliminan (es una decisión con implicaciones de protección de datos).
+3. *Forms*: desactivar la detección de formularios mientras el formulario siga retirado.
+
+## Impacto de fusionar el PR 6 (comprobado el 02/12/2026; histórico)
+
+Superado por M-10: el PR 6 ya no lleva el formulario activo. Se conserva el análisis original:
 
 La web de producción (https://funcasor-logopedia.netlify.app) se publica desde `main` y hoy **no tiene formulario**: sus secciones son inicio, islas, rehabilitación y juegos, y `main` no contiene ningún `<form>`. El PR 6 añade el formulario «solicitud-cita», con Netlify Forms y una casilla que remite a un uso de datos sin información de privacidad.
 
 Por tanto, fusionar el PR 6 desplegaría en público, por primera vez, un formulario activo que recoge datos personales sin la información de LEG-01. **No se fusiona** hasta que Funcasor aporte esa información, o hasta que se decida publicar sin el formulario.
 
-Producción mantiene además un problema que el PR 6 corrige: `sounds/README.md` responde 200.
+Producción mantenía además un problema que el PR 6 corrige: `sounds/README.md` respondía 200. El 10/12/2026 ya devuelve 404, porque producción sirve `e7fd9d9`.
 
 ## M-06 · Audios sin depender de la conexión (02/12/2026)
 
@@ -265,6 +300,17 @@ Refinamiento sobre M-09 con la autorización del responsable para el commit y el
   - decisiones de CLI-04;
   - LEG-01.
 
+## M-10 · Versión experimental: formulario desactivado (10/12/2026)
+
+El detalle está en M-10, en [`docs/modificaciones-accesibles.md`](docs/modificaciones-accesibles.md).
+
+- **Formulario:** retirado de `public/index.html` y sustituido por la tarjeta «Cómo pedir cita» (tres pasos y aviso de no enviar datos de salud). El código se conserva en `recursos/formulario-cita/` (HTML con los atributos de Netlify Forms, copia de la validación e instrucciones para recuperarlo). Los estilos del formulario siguen en `styles.css` sin uso.
+- **`script.js`:** solo cambia `contactForm.addEventListener` por `contactForm?.addEventListener` (tres líneas), porque sin formulario el script se detenía antes de iniciar los juegos. No cambia la lógica clínica.
+- **Avisos discretos:** etiqueta «Versión experimental» junto al título del catálogo de juegos y nota en el bloque «Autoría y desarrollo» del pie: «Versión experimental en desarrollo, creada como herramienta de apoyo para las sesiones de logopedia. No es una plataforma oficial aprobada por Funcasor.»
+- **Contacto:** se mantienen el correo, el teléfono de coordinación, los contactos por isla y la información institucional del pie.
+- **Pruebas en local:** nueve juegos correctos en los tres modos; 65 de 65 imágenes, CLS 0 y emoji si fallan; axe-core solo con FUN-A11Y-07; HTML CodeSniffer sin errores; objetivos, foco, reflow, texto al 200 % y movimiento reducido correctos; cabecera sin problemas a seis anchos. En la página no queda ningún `<form>`, ningún campo fuera de los juegos ni ningún atributo de Netlify Forms.
+- **Fusión del PR 6:** preparada; **espera la aprobación final del responsable**.
+
 ## Pendientes
 
 El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/seguimiento-wcag22.md).
@@ -278,7 +324,8 @@ El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/segui
 **Técnicas**
 
 - TEC-01: exposición pública de documentación. Resuelta con M-05 y verificada en la preview.
-- TEC-03: Netlify Forms (confirmar receptor y detección en el panel, y envío de prueba con aprobación).
+- TEC-03: Netlify Forms. Aplazada mientras el formulario esté desactivado (M-10); se retoma al recuperarlo.
+- TEC-09: producción sirve `e7fd9d9` (M-08) con el formulario activo, no `main`. Revisar en el panel de Netlify la rama de producción, los envíos recibidos y desactivar la detección de formularios.
 - TEC-04: imágenes WebP o AVIF. Hecho para los estímulos (M-08 y M-08.1) y las fuentes WOFF2 (M-09); falta el logotipo y la portada.
 - TEC-05: resuelta; las imágenes no usadas se conservan en `recursos/` y el registro de licencias en `docs/licencias/`.
 - TEC-06: resuelta con M-06 (sustitución de los sonidos sin conexión).
@@ -287,7 +334,9 @@ El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/segui
 
 **Legales** (las debe aportar o confirmar Funcasor; no se redacta contenido legal propio)
 
-- LEG-01: información de privacidad del formulario. Bloquea la publicación.
+- LEG-01: información de privacidad del formulario. Ya no bloquea la versión experimental, porque el formulario está desactivado (M-10); sigue abierta y bloquea su recuperación.
+- LEG-03: aviso legal y política de privacidad del sitio. Hay identificación de Funcasor en el pie (nombre, CIF y domicilio), pero no hay páginas de aviso legal ni de privacidad. La web no usa cookies ni almacenamiento local, ni hace peticiones a terceros (fuentes e imágenes locales). Funcasor debe aportar o confirmar los textos para la publicación institucional.
+- LEG-04: autorización de Funcasor para usar su nombre, logotipo e información institucional en una web experimental de desarrollo personal. Mientras tanto, la web se identifica como versión experimental no aprobada oficialmente.
 - LEG-02: símbolo de AENOR.
 
 **Mejoras clínicas** (requieren decisión del equipo de logopedia; no se toca la lógica terapéutica)
@@ -299,10 +348,11 @@ El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/segui
 
 ## Decisiones pendientes
 
-1. Indicar cuándo empieza la auditoría WCAG 2.2 AA completa (incluida FUN-A11Y-07).
-2. Fusión del PR 6: bloqueada por LEG-01.
-3. Aprobar el envío de prueba del formulario (TEC-03).
-4. Decisiones clínicas CLI-01, CLI-02 y CLI-04 con el equipo de logopedia.
+1. **Aprobar la fusión del PR 6** y la publicación en producción de la versión experimental (M-01 a M-10).
+2. Revisar en el panel de Netlify el despliegue publicado, los envíos recibidos y la detección de formularios (TEC-09).
+3. Indicar cuándo empieza la auditoría WCAG 2.2 AA completa (incluida FUN-A11Y-07).
+4. Recuperar el formulario cuando Funcasor aporte LEG-01 (con envío de prueba, TEC-03).
+5. Decisiones clínicas CLI-01, CLI-02 y CLI-04 con el equipo de logopedia.
 
 ## Próximo paso: auditoría WCAG 2.2 AA
 

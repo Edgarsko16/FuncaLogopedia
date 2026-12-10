@@ -24,10 +24,11 @@ Criterios de trabajo:
 | M-05 | Despliegue | Publicar solo `public/` con `netlify.toml` | TEC-01, TEC-02, TEC-05 | Ver M-05 | Aplicada (`43cd87f`) |
 | M-06 | Funcionamiento | Independencia de conexión para los audios | TEC-06 (H-05) | `public/script.js` | Aplicada (`5563eb5`) |
 | M-07 | Contenido | Banco común de estímulos en JSON | CLI-04, EV-05 | Ver M-07 | Aplicada (`54fe943`) |
-| M-08 | Contenido | Fotografías e ilustraciones en lugar de los emojis terapéuticos | CLI-04, TEC-04, BE-01 a BE-14 | Ver M-08 | Aplicada y cerrada técnicamente (06/12/2026); CLI-04 pendiente |
-| M-08.1 | Contenido | Cinco imágenes más en lugar de emojis terapéuticos | CLI-04, TEC-04 | Ver M-08.1 | Aplicada (`3652e3d`) y verificada en la preview el 07/12/2026; CLI-04 pendiente |
+| M-08 | Contenido | Fotografías e ilustraciones en lugar de los emojis terapéuticos | CLI-04, TEC-04, BE-01 a BE-14 | Ver M-08 | Aprobada y cerrada técnicamente (`e7fd9d9`); CLI-04 pendiente |
+| M-08.1 | Contenido | Cinco imágenes más en lugar de emojis terapéuticos | CLI-04, TEC-04 | Ver M-08.1 | Aprobada y cerrada técnicamente (`3652e3d`); CLI-04 pendiente |
 | M-09 | Diseño y accesibilidad | Modernización integral del diseño visual | TEC-04, FUN-A11Y-07, criterios 1.4.3, 1.4.10, 1.4.11, 2.4.11 y 2.5.8 | Ver M-09 | Aprobada y aplicada (`aae6cf0`); verificada en la preview el 07/12/2026 |
-| M-09.1 | Diseño y accesibilidad | Refinamiento visual del panel de juegos y cabecera flotante | Criterios 1.4.3, 1.4.10, 1.4.11, 2.4.3, 2.4.11, 2.5.8 y 4.1.2 | Ver M-09.1 | Aplicada (`4507d36`); verificada en la preview el 10/12/2026 |
+| M-09.1 | Diseño y accesibilidad | Refinamiento visual del panel de juegos y cabecera flotante | Criterios 1.4.3, 1.4.10, 1.4.11, 2.4.3, 2.4.11, 2.5.8 y 4.1.2 | Ver M-09.1 | Aprobada y cerrada técnicamente (`4507d36`); verificada en la preview el 10/12/2026 |
+| M-10 | Publicación | Versión experimental: formulario de cita desactivado y avisos discretos | LEG-01, LEG-04, TEC-03, TEC-09 | Ver M-10 | Aplicada el 10/12/2026; fusión del PR 6 pendiente de aprobación |
 
 ## M-01 · Mensaje de error del campo «Correo o teléfono»
 
@@ -417,7 +418,7 @@ Las imágenes pendientes no se publican: esperan en `recursos/estimulos-pendient
 
 ## M-09.1 · Refinamiento visual y cabecera flotante
 
-- **Estado:** aplicada el 10/12/2026 con la autorización del responsable para el commit y el push a `integracion-local-remoto` si superaba las comprobaciones. El PR 6 sigue abierto y sin fusionar; no se publica en producción mientras LEG-01 siga pendiente.
+- **Estado:** aprobada y cerrada técnicamente el 10/12/2026 (`4507d36`). La publicación pasa a depender de M-10 y de la aprobación final del responsable.
 - **Objetivo:** elevar la calidad visual del panel de juegos y de la navegación sin rehacer M-09. Las decisiones de diseño están en [`diseno-m09.md`](diseno-m09.md), sección M-09.1.
 - **Archivos:**
   - `public/styles.css`: nueva cabecera flotante y bloque «M-09.1 · Refinamiento visual» antes de las reglas de movimiento reducido;
@@ -453,6 +454,32 @@ Las imágenes pendientes no se publican: esperan en `recursos/estimulos-pendient
 **Verificación en la preview de Netlify (10/12/2026, PR 6):** commit `4507d36`, despliegue `6b1aac133b34779cbffa5adb`, «Deploy Preview ready!», https://deploy-preview-6--funcasor-logopedia.netlify.app. Los 92 archivos de `public/` distintos de las páginas HTML (CSS, `nav.js`, `script.js`, datos, las 65 imágenes y las fuentes) son idénticos al commit (SHA-256), así que no se repite TEC-08; `index.html` y `creditos.html` solo difieren por lo que añade Netlify (formulario procesado, `/creditos` y la barra de las previews). Nueve juegos correctos en los tres modos, sin imágenes rotas y sin errores salvo los dos sonidos forzados a fallar; `cabecera.cjs` sin problemas a los seis anchos; `/creditos` responde 200 y las rutas internas (`recursos/`, `datos/`, `docs/`, `tools/`, `ESTADO.md`) devuelven 404. Las únicas peticiones externas son las de la barra de Netlify. Comprobación con `recursos/m09-trabajo/verificar-preview.sh`.
 
 **Pendiente.** FUN-A11Y-07, la auditoría formal WCAG 2.2 AA con NVDA, LEG-01 y CLI-04.
+
+## M-10 · Versión experimental: formulario desactivado y avisos
+
+- **Estado:** aplicada el 10/12/2026. Prepara la fusión del PR 6, que espera la aprobación final del responsable.
+- **Motivo:** nuevo enfoque de desarrollo (10/12/2026). FUNCAUDIO es un proyecto experimental personal que se usa como apoyo en las sesiones; los requisitos de una publicación institucional definitiva no deben bloquear las versiones experimentales, pero no se recogen datos personales sin la información de LEG-01.
+- **Archivos:**
+  - `public/index.html`: el `<form>` «solicitud-cita» se sustituye por la tarjeta «Cómo pedir cita»; etiqueta «Versión experimental» en el catálogo; nota en el bloque de autoría del pie;
+  - `public/script.js`: `contactForm?.addEventListener` en los tres manejadores del formulario (sin formulario, el script fallaba antes de iniciar los juegos);
+  - `public/styles.css`: bloque «Versión experimental» (tarjeta de pasos, aviso y etiqueta). Los estilos del formulario se conservan sin uso;
+  - `recursos/formulario-cita/`: `formulario.html`, `validacion.js` (copia de referencia), `README.md` con los pasos para recuperarlo y `pruebas/`.
+- **No cambia:** la lógica clínica, los juegos, las 65 imágenes, el audio, el diseño de M-09.1 ni los datos de contacto institucionales.
+
+**Verificación (10/12/2026, servidor local).**
+
+| Prueba | Resultado |
+|---|---|
+| Recogida de datos | 0 formularios, 0 campos fuera de los juegos y 0 atributos de Netlify Forms (`data-netlify`, `netlify-honeypot`, `form-name`) en `index.html` y `creditos.html` |
+| Batería de los nueve juegos (tres modos) | Correcta, sin errores salvo los dos sonidos forzados a fallar y sin peticiones externas |
+| Imágenes | 65 de 65 sin conexión, CLS 0; emoji en todos los juegos si fallan |
+| axe-core / HTML CodeSniffer | Solo FUN-A11Y-07 (conocida) / 0 errores |
+| Objetivos, foco, reflow a 320 px, texto al 200 %, movimiento reducido | Sin incidencias |
+| Cabecera (`cabecera.cjs`) | Sin problemas a 320, 390, 768, 1024, 1280 y 1920 px |
+
+**Hallazgo (TEC-09).** Producción sirve `e7fd9d9` (M-08), con el formulario activo, en lugar de `main`. Al fusionar el PR 6 y publicar `main`, el formulario desaparece de producción. Quedan en el panel de Netlify la revisión de los envíos que pudiera haber y la desactivación de la detección de formularios.
+
+**Pendiente.** LEG-01, LEG-02, LEG-03, LEG-04, TEC-03, TEC-09, CLI-04, FUN-A11Y-07 y la auditoría formal WCAG 2.2 AA.
 
 ## Modificaciones propuestas, no aplicadas
 
