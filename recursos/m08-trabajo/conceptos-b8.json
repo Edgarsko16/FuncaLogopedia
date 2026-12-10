@@ -1,0 +1,10 @@
+[
+  { "id": "agua", "queries": ["running tap water", "water running from faucet", "incategory:\"Water taps\" running"] },
+  { "id": "pila", "ilustracion": true, "queries": ["AA battery svg", "battery illustration svg", "electric battery clipart"] },
+  { "id": "carta", "ilustracion": true, "queries": ["envelope svg", "letter envelope illustration", "closed envelope clipart"] },
+  { "id": "bata", "ilustracion": true, "queries": ["lab coat svg", "bathrobe svg", "white coat illustration"] },
+  { "id": "palo", "ilustracion": true, "queries": ["wooden stick svg", "stick clipart", "walking stick illustration"] },
+  { "id": "gasa", "ilustracion": true, "queries": ["gauze svg", "gauze pad illustration", "bandage gauze clipart"] },
+  { "id": "lata", "ilustracion": true, "queries": ["tin can svg", "food can illustration", "can clipart"] },
+  { "id": "pata", "queries": ["dog leg paw standing", "cat paw resting", "dog foot close up"] }
+]

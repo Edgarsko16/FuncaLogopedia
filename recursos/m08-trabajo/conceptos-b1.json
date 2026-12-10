@@ -1,0 +1,17 @@
+[
+ {"id":"agua","queries":["glass of water","water pouring into glass"]},
+ {"id":"ambulancia","queries":["incategory:\"Ambulances of Spain\"","ambulance vehicle"]},
+ {"id":"aplausos","queries":["hands clapping","applause hands"]},
+ {"id":"barco","queries":["incategory:\"Fishing boats in Spain\"","fishing boat harbour","ferry ship"]},
+ {"id":"bata","queries":["incategory:\"Lab coats\"","white lab coat","bathrobe"]},
+ {"id":"boca","queries":["human mouth lips close-up","smiling mouth teeth"]},
+ {"id":"buho","queries":["incategory:\"Strix aluco\"","owl portrait","barn owl"]},
+ {"id":"capa","queries":["incategory:\"Capes (garment)\"","cape cloak garment"]},
+ {"id":"carta","queries":["envelope letter","incategory:\"Envelopes\""]},
+ {"id":"casa","queries":["house facade white","incategory:\"Houses in the Canary Islands\""]},
+ {"id":"codo","queries":["human elbow","incategory:\"Elbows\""]},
+ {"id":"copa","queries":["incategory:\"Wine glasses\"","empty wine glass"]},
+ {"id":"costa","queries":["coastline beach rocks","incategory:\"Coasts of Tenerife\""]},
+ {"id":"cura","queries":["incategory:\"Adhesive bandages\"","adhesive bandage plaster"]},
+ {"id":"gasa","queries":["incategory:\"Gauze\"","gauze pads medical"]}
+]

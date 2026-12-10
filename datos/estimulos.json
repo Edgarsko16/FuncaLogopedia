@@ -1,0 +1,4127 @@
+{
+  "version": "1.0.0",
+  "actualizado": "07/12/2026",
+  "descripcion": "Banco unificado de estímulos de FUNCAUDIO (M-07). Fuente única: este archivo. tools/estimulos/generar-banco.mjs lo valida y genera public/estimulos-datos.js.",
+  "estados": {
+    "revisionTecnica": {
+      "apta": "La imagen representa el concepto y su licencia está verificada; se muestra en los juegos.",
+      "pendiente": "Hay imagen o candidata, pero requiere una decisión clínica o una imagen mejor; se mantiene el emoji.",
+      "sin-imagen": "Sin imagen todavía; se mantiene el emoji."
+    },
+    "validacionClinica": {
+      "pendiente": "Sin revisar por el equipo de logopedia.",
+      "validada": "Revisada y aceptada por el equipo de logopedia.",
+      "rechazada": "Revisada y rechazada por el equipo de logopedia."
+    }
+  },
+  "categorias": [
+    "animales",
+    "alimentos",
+    "casa",
+    "objetos",
+    "naturaleza",
+    "ropa",
+    "transporte",
+    "cuerpo",
+    "acciones",
+    "ling"
+  ],
+  "conceptos": {
+    "agua": {
+      "etiqueta": "Agua",
+      "tipo": "estimulo",
+      "categoria": "naturaleza",
+      "emoji": "💧",
+      "imagen": {
+        "src": "images/estimulos/naturaleza/agua.webp",
+        "ancho": 480,
+        "alto": 360,
+        "bytes": 12852,
+        "tipo": "foto",
+        "credito": "IMG-agua"
+      },
+      "audio": {
+        "src": "sounds/water-flowing.mp3",
+        "credito": "SND-water"
+      },
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": "M-08.1 (07/12/2026): chorro de agua saliendo de un grifo; encaja con el sonido de agua corriendo. Sustituye al vaso visto desde arriba y a la gota del emoji."
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "ambulancia": {
+      "etiqueta": "Ambulancia",
+      "tipo": "estimulo",
+      "categoria": "transporte",
+      "emoji": "🚑",
+      "imagen": {
+        "src": "images/estimulos/transporte/ambulancia.webp",
+        "ancho": 480,
+        "alto": 344,
+        "bytes": 33924,
+        "tipo": "foto",
+        "credito": "IMG-ambulancia"
+      },
+      "audio": {
+        "src": "sounds/ambulance.wav",
+        "credito": "SND-ambulance"
+      },
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "aplausos": {
+      "etiqueta": "Aplausos",
+      "tipo": "estimulo",
+      "categoria": "acciones",
+      "emoji": "👏",
+      "imagen": {
+        "src": "images/estimulos/acciones/aplausos.webp",
+        "ancho": 480,
+        "alto": 480,
+        "bytes": 6896,
+        "tipo": "ilustracion",
+        "credito": "IMG-aplausos"
+      },
+      "audio": {
+        "src": "sounds/applause.wav",
+        "credito": "SND-applause"
+      },
+      "hallazgos": [],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "avion": {
+      "etiqueta": "Avión",
+      "tipo": "apoyo",
+      "categoria": "ling",
+      "emoji": "✈️",
+      "imagen": {
+        "src": "images/estimulos/ling/avion.webp",
+        "ancho": 480,
+        "alto": 306,
+        "bytes": 3958,
+        "tipo": "foto",
+        "credito": "IMG-avion"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "ilustración (apoyo de Ling)",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "bala": {
+      "etiqueta": "Bala",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "🔫",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-07"
+      ],
+      "representacion": "revisión clínica",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "barco": {
+      "etiqueta": "Barco",
+      "tipo": "estimulo",
+      "categoria": "transporte",
+      "emoji": "⛵",
+      "imagen": {
+        "src": "images/estimulos/transporte/barco.webp",
+        "ancho": 480,
+        "alto": 378,
+        "bytes": 37736,
+        "tipo": "foto",
+        "credito": "IMG-barco"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-10"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": "Barca de pesca sin velas: resuelve BE-10."
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "basta": {
+      "etiqueta": "Basta",
+      "tipo": "estimulo",
+      "categoria": "acciones",
+      "emoji": "✋",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-13"
+      ],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "bata": {
+      "etiqueta": "Bata",
+      "tipo": "estimulo",
+      "categoria": "ropa",
+      "emoji": "🥼",
+      "imagen": {
+        "src": "images/estimulos/ropa/bata.webp",
+        "ancho": 480,
+        "alto": 360,
+        "bytes": 13642,
+        "tipo": "foto",
+        "credito": "IMG-bata"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "pendiente",
+        "motivo": "Salen varias batas en maniquíes; mejor una sola bata."
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "beso": {
+      "etiqueta": "Beso",
+      "tipo": "estimulo",
+      "categoria": "cuerpo",
+      "emoji": "💋",
+      "imagen": {
+        "src": "images/estimulos/cuerpo/beso.webp",
+        "ancho": 480,
+        "alto": 480,
+        "bytes": 9842,
+        "tipo": "ilustracion",
+        "credito": "IMG-beso"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "boca": {
+      "etiqueta": "Boca",
+      "tipo": "estimulo",
+      "categoria": "cuerpo",
+      "emoji": "👄",
+      "imagen": {
+        "src": "images/estimulos/cuerpo/boca.webp",
+        "ancho": 480,
+        "alto": 320,
+        "bytes": 6032,
+        "tipo": "foto",
+        "credito": "IMG-boca"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto sin persona identificable",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "bota": {
+      "etiqueta": "Bota",
+      "tipo": "estimulo",
+      "categoria": "ropa",
+      "emoji": "👢",
+      "imagen": {
+        "src": "images/estimulos/ropa/bota.webp",
+        "ancho": 480,
+        "alto": 409,
+        "bytes": 11456,
+        "tipo": "foto",
+        "credito": "IMG-bota"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "buho": {
+      "etiqueta": "Búho",
+      "tipo": "apoyo",
+      "categoria": "ling",
+      "emoji": "🦉",
+      "imagen": {
+        "src": "images/estimulos/ling/buho.webp",
+        "ancho": 445,
+        "alto": 480,
+        "bytes": 30446,
+        "tipo": "foto",
+        "credito": "IMG-buho"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "ilustración (apoyo de Ling)",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "cama": {
+      "etiqueta": "Cama",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🛌",
+      "imagen": {
+        "src": "images/estimulos/casa/cama.webp",
+        "ancho": 480,
+        "alto": 320,
+        "bytes": 32106,
+        "tipo": "foto",
+        "credito": "IMG-cama"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-05"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": "Resuelve BE-05 junto con cuna."
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "cana": {
+      "etiqueta": "Cana",
+      "tipo": "estimulo",
+      "categoria": "cuerpo",
+      "emoji": "👩‍🦳",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "capa": {
+      "etiqueta": "Capa",
+      "tipo": "estimulo",
+      "categoria": "ropa",
+      "emoji": "🦸",
+      "imagen": {
+        "src": "images/estimulos/ropa/capa.webp",
+        "ancho": 342,
+        "alto": 480,
+        "bytes": 16412,
+        "tipo": "foto",
+        "credito": "IMG-capa"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "carta": {
+      "etiqueta": "Carta",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "✉️",
+      "imagen": {
+        "src": "images/estimulos/objetos/carta.webp",
+        "ancho": 480,
+        "alto": 480,
+        "bytes": 2910,
+        "tipo": "ilustracion",
+        "credito": "IMG-carta"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": "M-08.1 (07/12/2026): ilustración de un sobre abierto con una carta, sin texto. Sustituye al sobre con texto impreso en alemán."
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "casa": {
+      "etiqueta": "Casa",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🏠",
+      "imagen": {
+        "src": "images/estimulos/casa/casa.webp",
+        "ancho": 480,
+        "alto": 319,
+        "bytes": 27070,
+        "tipo": "foto",
+        "credito": "IMG-casa"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "cata": {
+      "etiqueta": "Cata",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍷",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-02"
+      ],
+      "representacion": "revisión clínica",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "cloro": {
+      "etiqueta": "Cloro",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🧴",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-12"
+      ],
+      "representacion": "revisión clínica",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "coche": {
+      "etiqueta": "Coche",
+      "tipo": "estimulo",
+      "categoria": "transporte",
+      "emoji": "🚗",
+      "imagen": {
+        "src": "images/estimulos/transporte/coche.webp",
+        "ancho": 480,
+        "alto": 236,
+        "bytes": 24084,
+        "tipo": "foto",
+        "credito": "IMG-coche"
+      },
+      "audio": {
+        "src": "sounds/car-horn.mp3",
+        "credito": "SND-car"
+      },
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "codo": {
+      "etiqueta": "Codo",
+      "tipo": "estimulo",
+      "categoria": "cuerpo",
+      "emoji": "💪",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto sin persona identificable",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "copa": {
+      "etiqueta": "Copa",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🏆",
+      "imagen": {
+        "src": "images/estimulos/alimentos/copa.webp",
+        "ancho": 360,
+        "alto": 480,
+        "bytes": 6280,
+        "tipo": "foto",
+        "credito": "IMG-copa"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": "M-08.1 (07/12/2026): copa de vino aislada sobre fondo blanco; resuelve BE-14 (el emoji era un trofeo). Contiene vino tinto: valorar en CLI-04 si se prefiere una copa vacía para población infantil."
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "coro": {
+      "etiqueta": "Coro",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "🎶",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-12"
+      ],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "costa": {
+      "etiqueta": "Costa",
+      "tipo": "estimulo",
+      "categoria": "naturaleza",
+      "emoji": "🏖️",
+      "imagen": {
+        "src": "images/estimulos/naturaleza/costa.webp",
+        "ancho": 480,
+        "alto": 319,
+        "bytes": 25934,
+        "tipo": "foto",
+        "credito": "IMG-costa"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "cota": {
+      "etiqueta": "Cota",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "📏",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-12"
+      ],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "cuna": {
+      "etiqueta": "Cuna",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🛏️",
+      "imagen": {
+        "src": "images/estimulos/casa/cuna.webp",
+        "ancho": 480,
+        "alto": 360,
+        "bytes": 65544,
+        "tipo": "foto",
+        "credito": "IMG-cuna"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-05"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": "Resuelve BE-05 junto con cama."
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "cura": {
+      "etiqueta": "Cura",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "🩹",
+      "imagen": {
+        "src": "images/estimulos/objetos/cura.webp",
+        "ancho": 360,
+        "alto": 480,
+        "bytes": 3696,
+        "tipo": "foto",
+        "credito": "IMG-cura"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-02"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "fila": {
+      "etiqueta": "Fila",
+      "tipo": "estimulo",
+      "categoria": "acciones",
+      "emoji": "🚶‍♀️🚶",
+      "imagen": {
+        "src": "images/estimulos/acciones/fila.webp",
+        "ancho": 339,
+        "alto": 480,
+        "bytes": 8916,
+        "tipo": "ilustracion",
+        "credito": "IMG-fila"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "flor": {
+      "etiqueta": "Flor",
+      "tipo": "estimulo",
+      "categoria": "naturaleza",
+      "emoji": "🌸",
+      "imagen": {
+        "src": "images/estimulos/naturaleza/flor.webp",
+        "ancho": 480,
+        "alto": 437,
+        "bytes": 17002,
+        "tipo": "foto",
+        "credito": "IMG-flor"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "foca": {
+      "etiqueta": "Foca",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🦭",
+      "imagen": {
+        "src": "images/estimulos/animales/foca.webp",
+        "ancho": 480,
+        "alto": 320,
+        "bytes": 25304,
+        "tipo": "foto",
+        "credito": "IMG-foca"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "foto": {
+      "etiqueta": "Foto",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🖼️",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-09"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "fresa": {
+      "etiqueta": "Fresa",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍓",
+      "imagen": {
+        "src": "images/estimulos/alimentos/fresa.webp",
+        "ancho": 480,
+        "alto": 321,
+        "bytes": 14586,
+        "tipo": "foto",
+        "credito": "IMG-fresa"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "gasa": {
+      "etiqueta": "Gasa",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "🩹",
+      "imagen": {
+        "src": "images/estimulos/objetos/gasa.webp",
+        "ancho": 480,
+        "alto": 440,
+        "bytes": 17190,
+        "tipo": "foto",
+        "credito": "IMG-gasa"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-02"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "pendiente",
+        "motivo": "Es un apósito de alginato, no una gasa propiamente dicha."
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "gato": {
+      "etiqueta": "Gato",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🐈",
+      "imagen": {
+        "src": "images/estimulos/animales/gato.webp",
+        "ancho": 480,
+        "alto": 320,
+        "bytes": 18474,
+        "tipo": "foto",
+        "credito": "IMG-gato"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "lata": {
+      "etiqueta": "Lata",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🥫",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "libro": {
+      "etiqueta": "Libro",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "📘",
+      "imagen": {
+        "src": "images/estimulos/casa/libro.webp",
+        "ancho": 320,
+        "alto": 480,
+        "bytes": 11284,
+        "tipo": "foto",
+        "credito": "IMG-libro"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "llama": {
+      "etiqueta": "Llama",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🦙",
+      "imagen": {
+        "src": "images/estimulos/animales/llama.webp",
+        "ancho": 480,
+        "alto": 319,
+        "bytes": 15188,
+        "tipo": "foto",
+        "credito": "IMG-llama"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "llave": {
+      "etiqueta": "Llave",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🔑",
+      "imagen": {
+        "src": "images/estimulos/casa/llave.webp",
+        "ancho": 480,
+        "alto": 393,
+        "bytes": 55240,
+        "tipo": "foto",
+        "credito": "IMG-llave"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "lluvia": {
+      "etiqueta": "Lluvia",
+      "tipo": "estimulo",
+      "categoria": "naturaleza",
+      "emoji": "🌧️",
+      "imagen": {
+        "src": "images/estimulos/naturaleza/lluvia.webp",
+        "ancho": 480,
+        "alto": 343,
+        "bytes": 40168,
+        "tipo": "foto",
+        "credito": "IMG-lluvia"
+      },
+      "audio": {
+        "src": "sounds/rain.wav",
+        "credito": "SND-rain"
+      },
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "luna": {
+      "etiqueta": "Luna",
+      "tipo": "estimulo",
+      "categoria": "naturaleza",
+      "emoji": "🌙",
+      "imagen": {
+        "src": "images/estimulos/naturaleza/luna.webp",
+        "ancho": 480,
+        "alto": 384,
+        "bytes": 4598,
+        "tipo": "foto",
+        "credito": "IMG-luna"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "manzana": {
+      "etiqueta": "Manzana",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍎",
+      "imagen": {
+        "src": "images/estimulos/alimentos/manzana.webp",
+        "ancho": 480,
+        "alto": 435,
+        "bytes": 19618,
+        "tipo": "foto",
+        "credito": "IMG-manzana"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": "M-08.1 (07/12/2026): una sola manzana roja, entera y sobre fondo blanco. Sustituye a la cesta con muchas manzanas."
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "mapa": {
+      "etiqueta": "Mapa",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "🗺️",
+      "imagen": {
+        "src": "images/estimulos/objetos/mapa.webp",
+        "ancho": 480,
+        "alto": 333,
+        "bytes": 50902,
+        "tipo": "foto",
+        "credito": "IMG-mapa"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "masa": {
+      "etiqueta": "Masa",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍞",
+      "imagen": {
+        "src": "images/estimulos/alimentos/masa.webp",
+        "ancho": 360,
+        "alto": 480,
+        "bytes": 21294,
+        "tipo": "foto",
+        "credito": "IMG-masa"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-02"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "mata": {
+      "etiqueta": "Mata",
+      "tipo": "estimulo",
+      "categoria": "naturaleza",
+      "emoji": "🌱",
+      "imagen": {
+        "src": "images/estimulos/naturaleza/mata.webp",
+        "ancho": 480,
+        "alto": 360,
+        "bytes": 49984,
+        "tipo": "foto",
+        "credito": "IMG-mata"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "mesa": {
+      "etiqueta": "Mesa",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🍽️",
+      "imagen": {
+        "src": "images/estimulos/casa/mesa.webp",
+        "ancho": 360,
+        "alto": 480,
+        "bytes": 21298,
+        "tipo": "foto",
+        "credito": "IMG-mesa"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-01",
+        "BE-02"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": "Resuelve BE-01."
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "moto": {
+      "etiqueta": "Moto",
+      "tipo": "estimulo",
+      "categoria": "transporte",
+      "emoji": "🏍️",
+      "imagen": {
+        "src": "images/estimulos/transporte/moto.webp",
+        "ancho": 480,
+        "alto": 343,
+        "bytes": 43904,
+        "tipo": "foto",
+        "credito": "IMG-moto"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-03"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "motocicleta": {
+      "etiqueta": "Motocicleta",
+      "tipo": "estimulo",
+      "categoria": "transporte",
+      "emoji": "🏍️",
+      "imagen": {
+        "src": "images/estimulos/transporte/motocicleta.webp",
+        "ancho": 480,
+        "alto": 343,
+        "bytes": 43904,
+        "tipo": "foto",
+        "credito": "IMG-motocicleta"
+      },
+      "audio": {
+        "src": "sounds/motorcycle.wav",
+        "credito": "SND-motorcycle"
+      },
+      "hallazgos": [
+        "BE-03"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": "Misma foto que moto. BE-03 (moto o motocicleta) es una decisión sobre la palabra."
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "paga": {
+      "etiqueta": "Paga",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "💶",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-12"
+      ],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pajaro": {
+      "etiqueta": "Pájaro",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🐦",
+      "imagen": {
+        "src": "images/estimulos/animales/pajaro.webp",
+        "ancho": 480,
+        "alto": 320,
+        "bytes": 8012,
+        "tipo": "foto",
+        "credito": "IMG-pajaro"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-02",
+        "BE-04"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": "Un solo pájaro, distinto de «pájaros» (BE-02 y BE-04)."
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pajaros": {
+      "etiqueta": "Pájaros",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🐦",
+      "imagen": {
+        "src": "images/estimulos/animales/pajaros.webp",
+        "ancho": 480,
+        "alto": 398,
+        "bytes": 84002,
+        "tipo": "foto",
+        "credito": "IMG-pajaros"
+      },
+      "audio": {
+        "src": "sounds/birds.wav",
+        "credito": "SND-birds"
+      },
+      "hallazgos": [
+        "BE-02",
+        "BE-04"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": "Varios pájaros, ligado al sonido birds.wav (BE-04)."
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pala": {
+      "etiqueta": "Pala",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "⛏️",
+      "imagen": {
+        "src": "images/estimulos/objetos/pala.webp",
+        "ancho": 406,
+        "alto": 480,
+        "bytes": 3972,
+        "tipo": "foto",
+        "credito": "IMG-pala"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-06"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": "Resuelve BE-06."
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "palo": {
+      "etiqueta": "Palo",
+      "tipo": "estimulo",
+      "categoria": "naturaleza",
+      "emoji": "🪵",
+      "imagen": {
+        "src": "images/estimulos/naturaleza/palo.webp",
+        "ancho": 480,
+        "alto": 51,
+        "bytes": 2148,
+        "tipo": "foto",
+        "credito": "IMG-palo"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "pendiente",
+        "motivo": "Imagen muy alargada: a tamaño de juego el palo es una línea poco reconocible."
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pan": {
+      "etiqueta": "Pan",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍞",
+      "imagen": {
+        "src": "images/estimulos/alimentos/pan.webp",
+        "ancho": 480,
+        "alto": 223,
+        "bytes": 8110,
+        "tipo": "foto",
+        "credito": "IMG-pan"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-02"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pasa": {
+      "etiqueta": "Pasa",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍇",
+      "imagen": {
+        "src": "images/estimulos/alimentos/pasa.webp",
+        "ancho": 480,
+        "alto": 369,
+        "bytes": 18826,
+        "tipo": "foto",
+        "credito": "IMG-pasa"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pata": {
+      "etiqueta": "Pata",
+      "tipo": "estimulo",
+      "categoria": "cuerpo",
+      "emoji": "🐾",
+      "imagen": {
+        "src": "images/estimulos/cuerpo/pata.webp",
+        "ancho": 480,
+        "alto": 216,
+        "bytes": 14306,
+        "tipo": "foto",
+        "credito": "IMG-pata"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto sin persona identificable",
+      "revisionTecnica": {
+        "estado": "pendiente",
+        "motivo": "La almohadilla muestra una malformación: no es adecuada como estímulo."
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pato": {
+      "etiqueta": "Pato",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🦆",
+      "imagen": {
+        "src": "images/estimulos/animales/pato.webp",
+        "ancho": 480,
+        "alto": 322,
+        "bytes": 23342,
+        "tipo": "foto",
+        "credito": "IMG-pato"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pelo": {
+      "etiqueta": "Pelo",
+      "tipo": "estimulo",
+      "categoria": "cuerpo",
+      "emoji": "💇",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto sin persona identificable",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pelota": {
+      "etiqueta": "Pelota",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "⚽",
+      "imagen": {
+        "src": "images/estimulos/objetos/pelota.webp",
+        "ancho": 224,
+        "alto": 480,
+        "bytes": 17888,
+        "tipo": "foto",
+        "credito": "IMG-pelota"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pena": {
+      "etiqueta": "Pena",
+      "tipo": "estimulo",
+      "categoria": "acciones",
+      "emoji": "😢",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-13"
+      ],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pera": {
+      "etiqueta": "Pera",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍐",
+      "imagen": {
+        "src": "images/estimulos/alimentos/pera.webp",
+        "ancho": 480,
+        "alto": 426,
+        "bytes": 7968,
+        "tipo": "foto",
+        "credito": "IMG-pera"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "perro": {
+      "etiqueta": "Perro",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🐕",
+      "imagen": {
+        "src": "images/estimulos/animales/perro.webp",
+        "ancho": 480,
+        "alto": 320,
+        "bytes": 20980,
+        "tipo": "foto",
+        "credito": "IMG-perro"
+      },
+      "audio": {
+        "src": "sounds/dog-bark.mp3",
+        "credito": "SND-dog"
+      },
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pesa": {
+      "etiqueta": "Pesa",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "🏋️",
+      "imagen": {
+        "src": "images/estimulos/objetos/pesa.webp",
+        "ancho": 480,
+        "alto": 351,
+        "bytes": 34872,
+        "tipo": "foto",
+        "credito": "IMG-pesa"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "peso": {
+      "etiqueta": "Peso",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "⚖️",
+      "imagen": {
+        "src": "images/estimulos/objetos/peso.webp",
+        "ancho": 320,
+        "alto": 480,
+        "bytes": 16434,
+        "tipo": "foto",
+        "credito": "IMG-peso"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pez": {
+      "etiqueta": "Pez",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🐟",
+      "imagen": {
+        "src": "images/estimulos/animales/pez.webp",
+        "ancho": 480,
+        "alto": 283,
+        "bytes": 16144,
+        "tipo": "foto",
+        "credito": "IMG-pez"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pila": {
+      "etiqueta": "Pila",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🔋",
+      "imagen": {
+        "src": "images/estimulos/casa/pila.webp",
+        "ancho": 367,
+        "alto": 480,
+        "bytes": 7642,
+        "tipo": "ilustracion",
+        "credito": "IMG-pila"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": "M-08.1 (07/12/2026): ilustración de una pila genérica, sin marca ni texto. Sustituye a la foto con la marca del fabricante. Los colores recuerdan a una marca conocida: valorar en CLI-04."
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pino": {
+      "etiqueta": "Pino",
+      "tipo": "estimulo",
+      "categoria": "naturaleza",
+      "emoji": "🌲",
+      "imagen": {
+        "src": "images/estimulos/naturaleza/pino.webp",
+        "ancho": 480,
+        "alto": 321,
+        "bytes": 25366,
+        "tipo": "foto",
+        "credito": "IMG-pino"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pisa": {
+      "etiqueta": "Pisa",
+      "tipo": "estimulo",
+      "categoria": "acciones",
+      "emoji": "👣",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-13"
+      ],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "pito": {
+      "etiqueta": "Pito",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "📯",
+      "imagen": {
+        "src": "images/estimulos/objetos/pito.webp",
+        "ancho": 480,
+        "alto": 367,
+        "bytes": 13224,
+        "tipo": "foto",
+        "credito": "IMG-pito"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "plaga": {
+      "etiqueta": "Plaga",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "🐜",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-12"
+      ],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "plato": {
+      "etiqueta": "Plato",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍽️",
+      "imagen": {
+        "src": "images/estimulos/alimentos/plato.webp",
+        "ancho": 476,
+        "alto": 480,
+        "bytes": 19678,
+        "tipo": "foto",
+        "credito": "IMG-plato"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-02"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "presa": {
+      "etiqueta": "Presa",
+      "tipo": "estimulo",
+      "categoria": "objetos",
+      "emoji": "🔒",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-08"
+      ],
+      "representacion": "revisión clínica",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "prisa": {
+      "etiqueta": "Prisa",
+      "tipo": "estimulo",
+      "categoria": "acciones",
+      "emoji": "🏃",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-13"
+      ],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "puerta": {
+      "etiqueta": "Puerta",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🚪",
+      "imagen": {
+        "src": "images/estimulos/casa/puerta.webp",
+        "ancho": 343,
+        "alto": 480,
+        "bytes": 27338,
+        "tipo": "foto",
+        "credito": "IMG-puerta"
+      },
+      "audio": {
+        "src": "sounds/door.wav",
+        "credito": "SND-door"
+      },
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "que-rico": {
+      "etiqueta": "¡qué rico!",
+      "tipo": "apoyo",
+      "categoria": "ling",
+      "emoji": "😋",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "ilustración (apoyo de Ling)",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "rama": {
+      "etiqueta": "Rama",
+      "tipo": "estimulo",
+      "categoria": "naturaleza",
+      "emoji": "🌿",
+      "imagen": {
+        "src": "images/estimulos/naturaleza/rama.webp",
+        "ancho": 480,
+        "alto": 336,
+        "bytes": 12814,
+        "tipo": "foto",
+        "credito": "IMG-rama"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "rata": {
+      "etiqueta": "Rata",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🐀",
+      "imagen": {
+        "src": "images/estimulos/animales/rata.webp",
+        "ancho": 480,
+        "alto": 320,
+        "bytes": 17158,
+        "tipo": "foto",
+        "credito": "IMG-rata"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "raton": {
+      "etiqueta": "Ratón",
+      "tipo": "apoyo",
+      "categoria": "ling",
+      "emoji": "🐭",
+      "imagen": {
+        "src": "images/estimulos/ling/raton.webp",
+        "ancho": 480,
+        "alto": 254,
+        "bytes": 6336,
+        "tipo": "foto",
+        "credito": "IMG-raton"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "ilustración (apoyo de Ling)",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "reloj": {
+      "etiqueta": "Reloj",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🕒",
+      "imagen": {
+        "src": "images/estimulos/casa/reloj.webp",
+        "ancho": 480,
+        "alto": 427,
+        "bytes": 12568,
+        "tipo": "foto",
+        "credito": "IMG-reloj"
+      },
+      "audio": {
+        "src": "sounds/clock.wav",
+        "credito": "SND-clock"
+      },
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "saco": {
+      "etiqueta": "Saco",
+      "tipo": "estimulo",
+      "categoria": "ropa",
+      "emoji": "🧥",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-11"
+      ],
+      "representacion": "revisión clínica",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "serpiente": {
+      "etiqueta": "Serpiente",
+      "tipo": "apoyo",
+      "categoria": "ling",
+      "emoji": "🐍",
+      "imagen": {
+        "src": "images/estimulos/ling/serpiente.webp",
+        "ancho": 480,
+        "alto": 360,
+        "bytes": 43336,
+        "tipo": "foto",
+        "credito": "IMG-serpiente"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "ilustración (apoyo de Ling)",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "silencio": {
+      "etiqueta": "Silencio",
+      "tipo": "apoyo",
+      "categoria": "ling",
+      "emoji": "🤫",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "ilustración (apoyo de Ling)",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "sopa": {
+      "etiqueta": "Sopa",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍲",
+      "imagen": {
+        "src": "images/estimulos/alimentos/sopa.webp",
+        "ancho": 480,
+        "alto": 348,
+        "bytes": 25946,
+        "tipo": "foto",
+        "credito": "IMG-sopa"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "taco": {
+      "etiqueta": "Taco",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🌮",
+      "imagen": {
+        "src": "images/estimulos/alimentos/taco.webp",
+        "ancho": 480,
+        "alto": 360,
+        "bytes": 29700,
+        "tipo": "foto",
+        "credito": "IMG-taco"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "tapa": {
+      "etiqueta": "Tapa",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🫙",
+      "imagen": {
+        "src": "images/estimulos/casa/tapa.webp",
+        "ancho": 480,
+        "alto": 480,
+        "bytes": 11278,
+        "tipo": "foto",
+        "credito": "IMG-tapa"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "taza": {
+      "etiqueta": "Taza",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "☕",
+      "imagen": {
+        "src": "images/estimulos/alimentos/taza.webp",
+        "ancho": 480,
+        "alto": 339,
+        "bytes": 13368,
+        "tipo": "foto",
+        "credito": "IMG-taza"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "telefono": {
+      "etiqueta": "Teléfono",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "☎️",
+      "imagen": {
+        "src": "images/estimulos/casa/telefono.webp",
+        "ancho": 298,
+        "alto": 480,
+        "bytes": 16366,
+        "tipo": "foto",
+        "credito": "IMG-telefono"
+      },
+      "audio": {
+        "src": "sounds/telephone-ring.mp3",
+        "credito": "SND-phone"
+      },
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "timbre": {
+      "etiqueta": "Timbre",
+      "tipo": "estimulo",
+      "categoria": "casa",
+      "emoji": "🔔",
+      "imagen": {
+        "src": "images/estimulos/casa/timbre.webp",
+        "ancho": 480,
+        "alto": 419,
+        "bytes": 42778,
+        "tipo": "foto",
+        "credito": "IMG-timbre"
+      },
+      "audio": {
+        "src": "sounds/doorbell.mp3",
+        "credito": "SND-bell"
+      },
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "toro": {
+      "etiqueta": "Toro",
+      "tipo": "estimulo",
+      "categoria": "animales",
+      "emoji": "🐂",
+      "imagen": {
+        "src": "images/estimulos/animales/toro.webp",
+        "ancho": 480,
+        "alto": 320,
+        "bytes": 32102,
+        "tipo": "foto",
+        "credito": "IMG-toro"
+      },
+      "audio": null,
+      "hallazgos": [],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "velo": {
+      "etiqueta": "Velo",
+      "tipo": "estimulo",
+      "categoria": "ropa",
+      "emoji": "👰",
+      "imagen": null,
+      "audio": null,
+      "hallazgos": [
+        "BE-14"
+      ],
+      "representacion": "ilustración",
+      "revisionTecnica": {
+        "estado": "sin-imagen",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    },
+    "vino": {
+      "etiqueta": "Vino",
+      "tipo": "estimulo",
+      "categoria": "alimentos",
+      "emoji": "🍷",
+      "imagen": {
+        "src": "images/estimulos/alimentos/vino.webp",
+        "ancho": 320,
+        "alto": 480,
+        "bytes": 9684,
+        "tipo": "foto",
+        "credito": "IMG-vino"
+      },
+      "audio": null,
+      "hallazgos": [
+        "BE-02"
+      ],
+      "representacion": "foto",
+      "revisionTecnica": {
+        "estado": "apta",
+        "motivo": ""
+      },
+      "validacionClinica": {
+        "estado": "pendiente",
+        "fecha": null,
+        "observaciones": ""
+      }
+    }
+  },
+  "usos": {
+    "lingSounds": {
+      "a": {
+        "concepto": "avion"
+      },
+      "i": {
+        "concepto": "raton"
+      },
+      "u": {
+        "concepto": "buho"
+      },
+      "s": {
+        "concepto": "serpiente"
+      },
+      "sh": {
+        "concepto": "silencio"
+      },
+      "m": {
+        "concepto": "que-rico"
+      }
+    },
+    "minimalPairVisuals": {
+      "taza": {
+        "concepto": "taza"
+      },
+      "casa": {
+        "concepto": "casa"
+      },
+      "moto": {
+        "concepto": "moto"
+      },
+      "foto": {
+        "concepto": "foto"
+      },
+      "gato": {
+        "concepto": "gato"
+      },
+      "pato": {
+        "concepto": "pato"
+      },
+      "sopa": {
+        "concepto": "sopa"
+      },
+      "copa": {
+        "concepto": "copa"
+      },
+      "luna": {
+        "concepto": "luna"
+      },
+      "cuna": {
+        "concepto": "cuna"
+      },
+      "pila": {
+        "concepto": "pila"
+      },
+      "fila": {
+        "concepto": "fila"
+      },
+      "pata": {
+        "concepto": "pata"
+      },
+      "bata": {
+        "concepto": "bata"
+      },
+      "peso": {
+        "concepto": "peso"
+      },
+      "beso": {
+        "concepto": "beso"
+      },
+      "pino": {
+        "concepto": "pino"
+      },
+      "vino": {
+        "concepto": "vino"
+      },
+      "pala": {
+        "concepto": "pala"
+      },
+      "bala": {
+        "concepto": "bala"
+      },
+      "rata": {
+        "concepto": "rata"
+      },
+      "lata": {
+        "concepto": "lata"
+      },
+      "rama": {
+        "concepto": "rama"
+      },
+      "llama": {
+        "concepto": "llama"
+      },
+      "cama": {
+        "concepto": "cama"
+      },
+      "cana": {
+        "concepto": "cana"
+      },
+      "pasa": {
+        "concepto": "pasa"
+      },
+      "masa": {
+        "concepto": "masa"
+      },
+      "pesa": {
+        "concepto": "pesa"
+      },
+      "presa": {
+        "concepto": "presa"
+      },
+      "pisa": {
+        "concepto": "pisa"
+      },
+      "prisa": {
+        "concepto": "prisa"
+      },
+      "plato": {
+        "concepto": "plato"
+      },
+      "paga": {
+        "concepto": "paga"
+      },
+      "plaga": {
+        "concepto": "plaga"
+      },
+      "coro": {
+        "concepto": "coro"
+      },
+      "cloro": {
+        "concepto": "cloro"
+      },
+      "cata": {
+        "concepto": "cata"
+      },
+      "carta": {
+        "concepto": "carta"
+      },
+      "basta": {
+        "concepto": "basta"
+      },
+      "cota": {
+        "concepto": "cota"
+      },
+      "costa": {
+        "concepto": "costa"
+      },
+      "pelo": {
+        "concepto": "pelo"
+      },
+      "velo": {
+        "concepto": "velo"
+      },
+      "foca": {
+        "concepto": "foca"
+      },
+      "boca": {
+        "concepto": "boca"
+      },
+      "tapa": {
+        "concepto": "tapa"
+      },
+      "capa": {
+        "concepto": "capa"
+      },
+      "toro": {
+        "concepto": "toro"
+      },
+      "gasa": {
+        "concepto": "gasa"
+      },
+      "bota": {
+        "concepto": "bota"
+      },
+      "codo": {
+        "concepto": "codo"
+      },
+      "mapa": {
+        "concepto": "mapa"
+      },
+      "mata": {
+        "concepto": "mata"
+      },
+      "mesa": {
+        "concepto": "mesa"
+      },
+      "pera": {
+        "concepto": "pera"
+      },
+      "pena": {
+        "concepto": "pena"
+      },
+      "saco": {
+        "concepto": "saco"
+      },
+      "taco": {
+        "concepto": "taco"
+      },
+      "cura": {
+        "concepto": "cura"
+      },
+      "pito": {
+        "concepto": "pito"
+      },
+      "palo": {
+        "concepto": "palo"
+      },
+      "manzana": {
+        "concepto": "manzana"
+      },
+      "barco": {
+        "concepto": "barco"
+      }
+    },
+    "identificationTargets": {
+      "dog": {
+        "concepto": "perro"
+      },
+      "car": {
+        "concepto": "coche"
+      },
+      "phone": {
+        "concepto": "telefono"
+      },
+      "fish": {
+        "concepto": "pez"
+      },
+      "bird": {
+        "concepto": "pajaro"
+      },
+      "motorcycle": {
+        "concepto": "moto"
+      },
+      "clock": {
+        "concepto": "reloj"
+      },
+      "boat": {
+        "concepto": "barco"
+      },
+      "door": {
+        "concepto": "puerta"
+      },
+      "cat": {
+        "concepto": "gato"
+      },
+      "duck": {
+        "concepto": "pato"
+      },
+      "house": {
+        "concepto": "casa"
+      },
+      "cup": {
+        "concepto": "taza"
+      },
+      "photo": {
+        "concepto": "foto"
+      },
+      "table": {
+        "concepto": "mesa",
+        "emoji": "🪑"
+      },
+      "strawberry": {
+        "concepto": "fresa"
+      },
+      "ball": {
+        "concepto": "pelota"
+      },
+      "boot": {
+        "concepto": "bota"
+      }
+    },
+    "comprehensionTargets": {
+      "dog": {
+        "concepto": "perro"
+      },
+      "car": {
+        "concepto": "coche"
+      },
+      "phone": {
+        "concepto": "telefono"
+      },
+      "fish": {
+        "concepto": "pez"
+      },
+      "bird": {
+        "concepto": "pajaro"
+      },
+      "motorcycle": {
+        "concepto": "motocicleta"
+      },
+      "clock": {
+        "concepto": "reloj"
+      },
+      "boat": {
+        "concepto": "barco"
+      },
+      "door": {
+        "concepto": "puerta"
+      }
+    },
+    "auditoryMemorySoundVisuals": {
+      "dog": {
+        "concepto": "perro"
+      },
+      "car": {
+        "concepto": "coche"
+      },
+      "phone": {
+        "concepto": "telefono"
+      },
+      "bell": {
+        "concepto": "timbre"
+      },
+      "water": {
+        "concepto": "agua"
+      },
+      "rain": {
+        "concepto": "lluvia"
+      },
+      "applause": {
+        "concepto": "aplausos"
+      },
+      "birds": {
+        "concepto": "pajaros"
+      },
+      "clock": {
+        "concepto": "reloj"
+      },
+      "ambulance": {
+        "concepto": "ambulancia"
+      },
+      "door": {
+        "concepto": "puerta"
+      },
+      "motorcycle": {
+        "concepto": "motocicleta"
+      }
+    },
+    "auditoryMemoryWordVisuals": {
+      "casa": {
+        "concepto": "casa"
+      },
+      "perro": {
+        "concepto": "perro"
+      },
+      "mesa": {
+        "concepto": "mesa"
+      },
+      "coche": {
+        "concepto": "coche"
+      },
+      "reloj": {
+        "concepto": "reloj"
+      },
+      "barco": {
+        "concepto": "barco"
+      },
+      "gato": {
+        "concepto": "gato"
+      },
+      "pato": {
+        "concepto": "pato"
+      },
+      "taza": {
+        "concepto": "taza"
+      },
+      "pelota": {
+        "concepto": "pelota"
+      },
+      "libro": {
+        "concepto": "libro"
+      },
+      "llave": {
+        "concepto": "llave"
+      },
+      "flor": {
+        "concepto": "flor"
+      },
+      "pan": {
+        "concepto": "pan"
+      },
+      "luna": {
+        "concepto": "luna"
+      },
+      "pez": {
+        "concepto": "pez"
+      },
+      "moto": {
+        "concepto": "moto"
+      },
+      "puerta": {
+        "concepto": "puerta"
+      }
+    }
+  },
+  "creditos": {
+    "SND-dog": {
+      "tipo": "audio",
+      "titulo": "Dog barking twice",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-car": {
+      "tipo": "audio",
+      "titulo": "Car double horn",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-phone": {
+      "tipo": "audio",
+      "titulo": "Vintage telephone ringtone",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-bell": {
+      "tipo": "audio",
+      "titulo": "Home standard ding dong",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-water": {
+      "tipo": "audio",
+      "titulo": "Water flowing ambience loop",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-rain": {
+      "tipo": "audio",
+      "titulo": "Light rain loop",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-applause": {
+      "tipo": "audio",
+      "titulo": "Conference audience clapping strongly",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-birds": {
+      "tipo": "audio",
+      "titulo": "Little birds singing in the trees",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-clock": {
+      "tipo": "audio",
+      "titulo": "Tick tock clock close up",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-ambulance": {
+      "tipo": "audio",
+      "titulo": "Europe ambulance siren",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-door": {
+      "tipo": "audio",
+      "titulo": "Creaky door open",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "SND-motorcycle": {
+      "tipo": "audio",
+      "titulo": "Motorcycle engine working",
+      "autor": "Mixkit",
+      "fuente": "Mixkit Free Sound Effects",
+      "url": "https://mixkit.co/free-sound-effects/",
+      "licencia": "Mixkit Sound Effects Free License",
+      "urlLicencia": "https://mixkit.co/license/#sfxFree",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "11/10/2026",
+      "modificaciones": "Renombrado; sin cambios en el audio."
+    },
+    "IMG-gato": {
+      "tipo": "imagen",
+      "concepto": "gato",
+      "archivo": "images/estimulos/animales/gato.webp",
+      "titulo": "File:Felis catus-cat on snow.jpg",
+      "autor": "Von.grzanka",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg",
+      "licencia": "CC BY-SA 3.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 320 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Gato atigrado caminando sobre la nieve; cuerpo entero."
+    },
+    "IMG-pato": {
+      "tipo": "imagen",
+      "concepto": "pato",
+      "archivo": "images/estimulos/animales/pato.webp",
+      "titulo": "File:Male mallard duck 2.jpg",
+      "autor": "Acarpentier",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Male_mallard_duck_2.jpg",
+      "licencia": "CC BY 3.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by/3.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 322 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Pato macho (ánade real) de pie en la orilla: cabeza verde y pico amarillo."
+    },
+    "IMG-pez": {
+      "tipo": "imagen",
+      "concepto": "pez",
+      "archivo": "images/estimulos/animales/pez.webp",
+      "titulo": "File:Carassius wild golden fish 2013 G1.jpg",
+      "autor": "George Chernilevsky",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Carassius_wild_golden_fish_2013_G1.jpg",
+      "licencia": "Public domain",
+      "urlLicencia": "https://commons.wikimedia.org/wiki/Commons:Licensing#Public_domain",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 283 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Pez de colores naranja sobre fondo claro."
+    },
+    "IMG-llama": {
+      "tipo": "imagen",
+      "concepto": "llama",
+      "archivo": "images/estimulos/animales/llama.webp",
+      "titulo": "File:Llama on Machu Picchu.jpg",
+      "autor": "Alexandre Buisse (Nattfodd)",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Llama_on_Machu_Picchu.jpg",
+      "licencia": "CC BY-SA 3.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 319 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Cabeza y cuello de una llama blanca y negra con montañas al fondo."
+    },
+    "IMG-foca": {
+      "tipo": "imagen",
+      "concepto": "foca",
+      "archivo": "images/estimulos/animales/foca.webp",
+      "titulo": "File:Common seal (Phoca vitulina).jpg",
+      "autor": "Charles J. Sharp",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Common_seal_(Phoca_vitulina).jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 320 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Foca tumbada sobre una roca junto al mar."
+    },
+    "IMG-fresa": {
+      "tipo": "imagen",
+      "concepto": "fresa",
+      "archivo": "images/estimulos/alimentos/fresa.webp",
+      "titulo": "File:Big strawberry small strawberry.jpg",
+      "autor": "Dllu",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Big_strawberry_small_strawberry.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 321 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Una fresa grande y otra pequeña sobre fondo blanco."
+    },
+    "IMG-manzana": {
+      "tipo": "imagen",
+      "concepto": "manzana",
+      "archivo": "images/estimulos/alimentos/manzana.webp",
+      "titulo": "File:Red Apple.jpg",
+      "autor": "Abhijit Tembhekar from Mumbai, India",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+      "licencia": "CC BY 2.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "07/12/2026",
+      "modificaciones": "Reducida a 480 × 435 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Una sola manzana roja sobre fondo blanco (M-08.1)."
+    },
+    "IMG-pera": {
+      "tipo": "imagen",
+      "concepto": "pera",
+      "archivo": "images/estimulos/alimentos/pera.webp",
+      "titulo": "File:D'anjou pear.jpg",
+      "autor": "Rhododendrites",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:D%27anjou_pear.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 426 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Pera verde."
+    },
+    "IMG-pan": {
+      "tipo": "imagen",
+      "concepto": "pan",
+      "archivo": "images/estimulos/alimentos/pan.webp",
+      "titulo": "File:Breads of Moskovskaya Oblast. img 008.jpg",
+      "autor": "Dmitry Makeev",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Breads_of_Moskovskaya_Oblast._img_008.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 223 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Barra de pan sobre fondo blanco."
+    },
+    "IMG-luna": {
+      "tipo": "imagen",
+      "concepto": "luna",
+      "archivo": "images/estimulos/naturaleza/luna.webp",
+      "titulo": "File:Harvest Moon in Kolkata September 2026 by Paramanu Sarkar.jpg",
+      "autor": "Paramanu Sarkar",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Harvest_Moon_in_Kolkata_September_2026_by_Paramanu_Sarkar.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 384 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Luna llena sobre fondo negro."
+    },
+    "IMG-flor": {
+      "tipo": "imagen",
+      "concepto": "flor",
+      "archivo": "images/estimulos/naturaleza/flor.webp",
+      "titulo": "File:Leucanthemum vulgare 'Filigran' Flower 2200px.jpg",
+      "autor": "Derek Ramsey (Ram-Man). Coatribución: Chanticleer Garden",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Leucanthemum_vulgare_%27Filigran%27_Flower_2200px.jpg",
+      "licencia": "CC BY-SA 3.0",
+      "urlLicencia": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 437 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Margarita blanca con el centro amarillo."
+    },
+    "IMG-llave": {
+      "tipo": "imagen",
+      "concepto": "llave",
+      "archivo": "images/estimulos/casa/llave.webp",
+      "titulo": "File:Various keys on keyring.jpg",
+      "autor": "Pittigrilli",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Various_keys_on_keyring.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 393 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Varias llaves en un llavero sobre fondo oscuro."
+    },
+    "IMG-reloj": {
+      "tipo": "imagen",
+      "concepto": "reloj",
+      "archivo": "images/estimulos/casa/reloj.webp",
+      "titulo": "File:Matthew Norman carriage clock.jpg",
+      "autor": "Petar Milošević",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Matthew_Norman_carriage_clock.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 427 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Reloj de sobremesa sobre fondo negro, con una pequeña llave al lado."
+    },
+    "IMG-pelota": {
+      "tipo": "imagen",
+      "concepto": "pelota",
+      "archivo": "images/estimulos/objetos/pelota.webp",
+      "titulo": "File:Toy ball.jpg",
+      "autor": "Eshma P",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Toy_ball.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 224 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Pelota pequeña roja y blanca sobre la hierba."
+    },
+    "IMG-coche": {
+      "tipo": "imagen",
+      "concepto": "coche",
+      "archivo": "images/estimulos/transporte/coche.webp",
+      "titulo": "File:Fiat 500 in Emilia-Romagna.jpg",
+      "autor": "Petar Milošević",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Fiat_500_in_Emilia-Romagna.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 236 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Coche rojo pequeño aparcado de perfil en una calle. Sin logotipos legibles a este tamaño."
+    },
+    "IMG-bota": {
+      "tipo": "imagen",
+      "concepto": "bota",
+      "archivo": "images/estimulos/ropa/bota.webp",
+      "titulo": "File:Pair of female red leather boots – Turku Museum Centre, Finland.jpg",
+      "autor": "Turun museokeskus",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Pair_of_female_red_leather_boots_%E2%80%93_Turku_Museum_Centre,_Finland.jpg",
+      "licencia": "CC BY 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 409 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Par de botas de media caña de cuero marrón rojizo con tacón (pieza de museo)."
+    },
+    "IMG-plato": {
+      "tipo": "imagen",
+      "concepto": "plato",
+      "archivo": "images/estimulos/alimentos/plato.webp",
+      "titulo": "File:The way we like our plates at the end of dinner- Dinner on New Year's Day 2024 - The Eighth Day of Christmas - 53435741068.jpg",
+      "autor": "Haydn Blackey",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:The_way_we_like_our_plates_at_the_end_of_dinner-_Dinner_on_New_Year%27s_Day_2024_-_The_Eighth_Day_of_Christmas_-_53435741068.jpg",
+      "licencia": "CC BY-SA 2.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 476 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Plato de barro con un tenedor y un cuchillo encima."
+    },
+    "IMG-raton": {
+      "tipo": "imagen",
+      "concepto": "raton",
+      "archivo": "images/estimulos/ling/raton.webp",
+      "titulo": "File:Мышь 2.jpg",
+      "autor": "George Shuklin",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D1%8B%D1%88%D1%8C_2.jpg",
+      "licencia": "CC BY-SA 1.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/1.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 254 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Ratón sobre fondo blanco."
+    },
+    "IMG-avion": {
+      "tipo": "imagen",
+      "concepto": "avion",
+      "archivo": "images/estimulos/ling/avion.webp",
+      "titulo": "File:N626TM MEDEVAC Flight to KCMH.jpg",
+      "autor": "Sixflashphoto",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:N626TM_MEDEVAC_Flight_to_KCMH.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 306 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Avión pequeño blanco volando en el cielo azul."
+    },
+    "IMG-motocicleta": {
+      "tipo": "imagen",
+      "concepto": "motocicleta",
+      "archivo": "images/estimulos/transporte/motocicleta.webp",
+      "titulo": "File:Honda CMX500 Rebel parked at Hogs for Hospice, Leamington, Ontario, 2025-08-02.jpg",
+      "autor": "Chris Woodrich",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Honda_CMX500_Rebel_parked_at_Hogs_for_Hospice,_Leamington,_Ontario,_2025-08-02.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 343 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Moto verde aparcada de perfil. El logotipo del fabricante aparece de forma incidental. Misma foto que moto: BE-03 es una decisión sobre la palabra, no sobre la imagen."
+    },
+    "IMG-perro": {
+      "tipo": "imagen",
+      "concepto": "perro",
+      "archivo": "images/estimulos/animales/perro.webp",
+      "titulo": "File:Portrait of a labrador retriever.jpg",
+      "autor": "Dktue",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_labrador_retriever.jpg",
+      "licencia": "CC0",
+      "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 320 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Labrador marrón de perfil."
+    },
+    "IMG-taza": {
+      "tipo": "imagen",
+      "concepto": "taza",
+      "archivo": "images/estimulos/alimentos/taza.webp",
+      "titulo": "File:Cup of coffee (Serbian cuisine, Grand kava).jpg",
+      "autor": "Petar Milošević",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Cup_of_coffee_(Serbian_cuisine,_Grand_kava).jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 339 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Taza con platillo vista desde arriba."
+    },
+    "IMG-mesa": {
+      "tipo": "imagen",
+      "concepto": "mesa",
+      "archivo": "images/estimulos/casa/mesa.webp",
+      "titulo": "File:Dining table brown.jpg",
+      "autor": "Vaibhavratnaparkhi",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Dining_table_brown.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 360 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Resuelve BE-01: muestra una mesa, no una silla ni un plato."
+    },
+    "IMG-cama": {
+      "tipo": "imagen",
+      "concepto": "cama",
+      "archivo": "images/estimulos/casa/cama.webp",
+      "titulo": "File:44 Made bed with richly decorated pillows and ornate bedspread.jpg",
+      "autor": "Marek Ślusarczyk (Tupungato)",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:44_Made_bed_with_richly_decorated_pillows_and_ornate_bedspread.jpg",
+      "licencia": "CC BY 3.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by/3.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 320 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Con cuna, resuelve BE-05."
+    },
+    "IMG-moto": {
+      "tipo": "imagen",
+      "concepto": "moto",
+      "archivo": "images/estimulos/transporte/moto.webp",
+      "titulo": "File:Honda CMX500 Rebel parked at Hogs for Hospice, Leamington, Ontario, 2025-08-02.jpg",
+      "autor": "Chris Woodrich",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Honda_CMX500_Rebel_parked_at_Hogs_for_Hospice,_Leamington,_Ontario,_2025-08-02.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 343 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "enlogopedia",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Reutilizada de EnLogopedia. Logotipo del fabricante visible de forma incidental. La etiqueta moto o motocicleta sigue pendiente (BE-03)."
+    },
+    "IMG-cuna": {
+      "tipo": "imagen",
+      "concepto": "cuna",
+      "archivo": "images/estimulos/casa/cuna.webp",
+      "titulo": "File:A cradle - Una cuna - Un berce.JPG",
+      "autor": "Xosema",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:A_cradle_-_Una_cuna_-_Un_berce.JPG",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 360 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Cuna blanca de barrotes. Con cama, resuelve BE-05. Fondo de exterior."
+    },
+    "IMG-pala": {
+      "tipo": "imagen",
+      "concepto": "pala",
+      "archivo": "images/estimulos/objetos/pala.webp",
+      "titulo": "File:Black Diamond Avalanche shovel - 0877.jpg",
+      "autor": "Amada44",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Black_Diamond_Avalanche_shovel_-_0877.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 406 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Pala sobre fondo blanco. Resuelve BE-06 (antes, un pico)."
+    },
+    "IMG-sopa": {
+      "tipo": "imagen",
+      "concepto": "sopa",
+      "archivo": "images/estimulos/alimentos/sopa.webp",
+      "titulo": "File:Traditional Vegetable Soup from Argentina.jpg",
+      "autor": "Horacio Cambeiro",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Traditional_Vegetable_Soup_from_Argentina.jpg",
+      "licencia": "CC BY-SA 3.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 348 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Plato de sopa de verduras con cubiertos."
+    },
+    "IMG-pino": {
+      "tipo": "imagen",
+      "concepto": "pino",
+      "archivo": "images/estimulos/naturaleza/pino.webp",
+      "titulo": "File:20250708 Mirador de Chirche 04.jpg",
+      "autor": "Flocci Nivis",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:20250708_Mirador_de_Chirche_04.jpg",
+      "licencia": "CC BY 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 321 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Pino canario (Pinus canariensis) aislado: referencia cercana para las personas usuarias de Canarias."
+    },
+    "IMG-telefono": {
+      "tipo": "imagen",
+      "concepto": "telefono",
+      "archivo": "images/estimulos/casa/telefono.webp",
+      "titulo": "File:004 2018 07 18 Telefone.jpg",
+      "autor": "Friedrich Haag",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:004_2018_07_18_Telefone.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 298 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Teléfono fijo con cable sobre fondo blanco. Marca pequeña visible."
+    },
+    "IMG-fila": {
+      "tipo": "imagen",
+      "concepto": "fila",
+      "archivo": "images/estimulos/acciones/fila.webp",
+      "titulo": "File:Foremost in queue.svg",
+      "autor": "Smasongarrison (Wikimedia Commons)",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Foremost_in_queue.svg",
+      "licencia": "Public domain",
+      "urlLicencia": "https://commons.wikimedia.org/wiki/Commons:Licensing#Public_domain",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 339 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Ilustración de personas en fila (BE-13: concepto poco fotografiable)."
+    },
+    "IMG-agua": {
+      "tipo": "imagen",
+      "concepto": "agua",
+      "archivo": "images/estimulos/naturaleza/agua.webp",
+      "titulo": "File:Flowingtap.jpg",
+      "autor": "Thegreenj",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Flowingtap.jpg",
+      "licencia": "CC BY-SA 3.0",
+      "urlLicencia": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "07/12/2026",
+      "modificaciones": "Reducida a 480 × 360 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Chorro de agua saliendo de un grifo, en primer plano; encaja con el sonido de agua corriendo (M-08.1)."
+    },
+    "IMG-ambulancia": {
+      "tipo": "imagen",
+      "concepto": "ambulancia",
+      "archivo": "images/estimulos/transporte/ambulancia.webp",
+      "titulo": "File:Chevrolet Damas in the ambulance service. Bukhara, Uzbekistan.jpg",
+      "autor": "Jamshid Nurkulov",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Chevrolet_Damas_in_the_ambulance_service._Bukhara,_Uzbekistan.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 344 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Ambulancia blanca tipo furgoneta; rótulos en turco poco visibles."
+    },
+    "IMG-barco": {
+      "tipo": "imagen",
+      "concepto": "barco",
+      "archivo": "images/estimulos/transporte/barco.webp",
+      "titulo": "File:Blue fishing boat harbour Eretria Euboea Greece.jpg",
+      "autor": "Jebulon",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Blue_fishing_boat_harbour_Eretria_Euboea_Greece.jpg",
+      "licencia": "CC0",
+      "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 378 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Barca de pesca azul en el puerto, sin velas. Resuelve BE-10."
+    },
+    "IMG-bata": {
+      "tipo": "imagen",
+      "concepto": "bata",
+      "archivo": "images/estimulos/ropa/bata.webp",
+      "titulo": "File:Lab coats.jpg",
+      "autor": "Pi. from Leiden, Holland",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Lab_coats.jpg",
+      "licencia": "CC BY 2.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 360 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Varias batas blancas de laboratorio en perchas."
+    },
+    "IMG-boca": {
+      "tipo": "imagen",
+      "concepto": "boca",
+      "archivo": "images/estimulos/cuerpo/boca.webp",
+      "titulo": "File:Pink Pout (16795048267).jpg",
+      "autor": "Sharon & Nikki McCutcheon",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Pink_Pout_(16795048267).jpg",
+      "licencia": "CC BY 2.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 320 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Labios en primer plano, sin persona identificable."
+    },
+    "IMG-buho": {
+      "tipo": "imagen",
+      "concepto": "buho",
+      "archivo": "images/estimulos/ling/buho.webp",
+      "titulo": "File:Сова сіра.jpg",
+      "autor": "Ігор Червоненко",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%B2%D0%B0_%D1%81%D1%96%D1%80%D0%B0.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 445 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Cárabo posado en un tronco (apoyo de Ling)."
+    },
+    "IMG-carta": {
+      "tipo": "imagen",
+      "concepto": "carta",
+      "archivo": "images/estimulos/objetos/carta.webp",
+      "titulo": "File:Paomedia small-n-flat envelope-letter.svg",
+      "autor": "paomedia",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Paomedia_small-n-flat_envelope-letter.svg",
+      "licencia": "CC0",
+      "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "07/12/2026",
+      "modificaciones": "Reducida a 480 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Ilustración de un sobre abierto con una carta, sin texto (M-08.1)."
+    },
+    "IMG-casa": {
+      "tipo": "imagen",
+      "concepto": "casa",
+      "archivo": "images/estimulos/casa/casa.webp",
+      "titulo": "File:Isolated white house in dry grassland at El Dátil, Margarita Island, Venezuela.jpg",
+      "autor": "Wilfredo Rodríguez (Wilfredor)",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Isolated_white_house_in_dry_grassland_at_El_D%C3%A1til,_Margarita_Island,_Venezuela.jpg",
+      "licencia": "CC0",
+      "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 319 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Casa blanca de una planta con palmeras."
+    },
+    "IMG-copa": {
+      "tipo": "imagen",
+      "concepto": "copa",
+      "archivo": "images/estimulos/alimentos/copa.webp",
+      "titulo": "File:Glass wine white background.jpg",
+      "autor": "Paolo Neo",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Glass_wine_white_background.jpg",
+      "licencia": "Public domain",
+      "urlLicencia": "https://commons.wikimedia.org/wiki/Commons:Licensing#Public_domain",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "07/12/2026",
+      "modificaciones": "Reducida a 360 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Copa de vino con vino tinto sobre fondo blanco (M-08.1). Valorar en CLI-04 si se prefiere una copa vacía para población infantil."
+    },
+    "IMG-costa": {
+      "tipo": "imagen",
+      "concepto": "costa",
+      "archivo": "images/estimulos/naturaleza/costa.webp",
+      "titulo": "File:Лисья бухта, восточная граница, Крым, Crimea.jpg",
+      "autor": "Vyacheslav Argenberg",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B8%D1%81%D1%8C%D1%8F_%D0%B1%D1%83%D1%85%D1%82%D0%B0,_%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0,_%D0%9A%D1%80%D1%8B%D0%BC,_Crimea.jpg",
+      "licencia": "CC BY 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 319 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Costa rocosa con el mar en calma."
+    },
+    "IMG-cura": {
+      "tipo": "imagen",
+      "concepto": "cura",
+      "archivo": "images/estimulos/objetos/cura.webp",
+      "titulo": "File:Heftpflaster Cosmopor E 04 (fcm).jpg",
+      "autor": "Frank C. Müller, Baden-Baden",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Heftpflaster_Cosmopor_E_04_(fcm).jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 360 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Tirita blanca sobre fondo neutro."
+    },
+    "IMG-masa": {
+      "tipo": "imagen",
+      "concepto": "masa",
+      "archivo": "images/estimulos/alimentos/masa.webp",
+      "titulo": "File:Xərək çörəyi üçün kündə.jpg",
+      "autor": "Tərxan Paşazadə",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:X%C9%99r%C9%99k_%C3%A7%C3%B6r%C9%99yi_%C3%BC%C3%A7%C3%BCn_k%C3%BCnd%C9%99.jpg",
+      "licencia": "CC BY-SA 3.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 360 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Bola de masa de pan sobre un paño."
+    },
+    "IMG-mata": {
+      "tipo": "imagen",
+      "concepto": "mata",
+      "archivo": "images/estimulos/naturaleza/mata.webp",
+      "titulo": "File:Acer bush on Gurney Drive, Hampstead Garden Suburb - geograph.org.uk - 6823560.jpg",
+      "autor": "David Howard",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Acer_bush_on_Gurney_Drive,_Hampstead_Garden_Suburb_-_geograph.org.uk_-_6823560.jpg",
+      "licencia": "CC BY-SA 2.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 360 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Mata de hojas rojas en un jardín."
+    },
+    "IMG-pajaros": {
+      "tipo": "imagen",
+      "concepto": "pajaros",
+      "archivo": "images/estimulos/animales/pajaros.webp",
+      "titulo": "File:Three House sparrows in Norway.jpg",
+      "autor": "Peulle",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Three_House_sparrows_in_Norway.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 398 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Tres gorriones en el suelo: varios pájaros (BE-04)."
+    },
+    "IMG-palo": {
+      "tipo": "imagen",
+      "concepto": "palo",
+      "archivo": "images/estimulos/naturaleza/palo.webp",
+      "titulo": "File:Walking stick MET 27.3.45.jpeg",
+      "autor": "Metropolitan Museum of Art",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Walking_stick_MET_27.3.45.jpeg",
+      "licencia": "CC0",
+      "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 51 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Un palo de madera fino sobre fondo claro."
+    },
+    "IMG-pasa": {
+      "tipo": "imagen",
+      "concepto": "pasa",
+      "archivo": "images/estimulos/alimentos/pasa.webp",
+      "titulo": "File:2023 Rodzynki (1).jpg",
+      "autor": "Jacek Halicki",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:2023_Rodzynki_(1).jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 369 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Pasas en un plato blanco."
+    },
+    "IMG-pata": {
+      "tipo": "imagen",
+      "concepto": "pata",
+      "archivo": "images/estimulos/cuerpo/pata.webp",
+      "titulo": "File:Cloven paw - Dog.jpg",
+      "autor": "KarærinGodess",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Cloven_paw_-_Dog.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 216 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Pata de perro en primer plano (BE-14)."
+    },
+    "IMG-pesa": {
+      "tipo": "imagen",
+      "concepto": "pesa",
+      "archivo": "images/estimulos/objetos/pesa.webp",
+      "titulo": "File:Kurzhanteln 2 x 15 kg 2v2.jpg",
+      "autor": "Singlespeedfahrer",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Kurzhanteln_2_x_15_kg_2v2.jpg",
+      "licencia": "CC0",
+      "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 351 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Dos mancuernas con discos."
+    },
+    "IMG-peso": {
+      "tipo": "imagen",
+      "concepto": "peso",
+      "archivo": "images/estimulos/objetos/peso.webp",
+      "titulo": "File:Weighing scale BW 2012-01-14 16-44-55 5-01 5-07.jpg",
+      "autor": "Berthold Werner",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Weighing_scale_BW_2012-01-14_16-44-55_5-01_5-07.jpg",
+      "licencia": "CC BY-SA 3.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 320 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Báscula de cocina antigua con peras."
+    },
+    "IMG-pila": {
+      "tipo": "imagen",
+      "concepto": "pila",
+      "archivo": "images/estimulos/casa/pila.webp",
+      "titulo": "File:Battery-303889.svg",
+      "autor": "ClkerFreeVectorImages",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Battery-303889.svg",
+      "licencia": "CC0",
+      "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "07/12/2026",
+      "modificaciones": "Reducida a 367 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Ilustración de una pila genérica, sin marca ni texto (M-08.1)."
+    },
+    "IMG-pito": {
+      "tipo": "imagen",
+      "concepto": "pito",
+      "archivo": "images/estimulos/objetos/pito.webp",
+      "titulo": "File:Ca 1930s British Acme whistle by J Hudson and Co.jpg",
+      "autor": "R. Henrik Nilsson",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Ca_1930s_British_Acme_whistle_by_J_Hudson_and_Co.jpg",
+      "licencia": "CC BY 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 367 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Silbato metálico."
+    },
+    "IMG-capa": {
+      "tipo": "imagen",
+      "concepto": "capa",
+      "archivo": "images/estimulos/ropa/capa.webp",
+      "titulo": "File:Cape MET 1982.135.2 F.jpg",
+      "autor": "Metropolitan Museum of Art",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Cape_MET_1982.135.2_F.jpg",
+      "licencia": "CC0",
+      "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 342 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Capa roja larga sobre maniquí, pieza de museo (CC0)."
+    },
+    "IMG-puerta": {
+      "tipo": "imagen",
+      "concepto": "puerta",
+      "archivo": "images/estimulos/casa/puerta.webp",
+      "titulo": "File:Wooden door in Yazd.jpg",
+      "autor": "Bernard Gagnon",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Wooden_door_in_Yazd.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 343 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Puerta de madera de dos hojas en un muro liso."
+    },
+    "IMG-rama": {
+      "tipo": "imagen",
+      "concepto": "rama",
+      "archivo": "images/estimulos/naturaleza/rama.webp",
+      "titulo": "File:Air Olive 1.JPG",
+      "autor": "Ввласенко",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Air_Olive_1.JPG",
+      "licencia": "CC BY-SA 3.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 336 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Rama de olivo con hojas y aceitunas sobre cielo azul."
+    },
+    "IMG-rata": {
+      "tipo": "imagen",
+      "concepto": "rata",
+      "archivo": "images/estimulos/animales/rata.webp",
+      "titulo": "File:Brown rat (Rattus norvegicus) Drenthe 2.jpg",
+      "autor": "Charles J. Sharp",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Brown_rat_(Rattus_norvegicus)_Drenthe_2.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 320 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Rata parda junto al agua, cuerpo entero."
+    },
+    "IMG-serpiente": {
+      "tipo": "imagen",
+      "concepto": "serpiente",
+      "archivo": "images/estimulos/ling/serpiente.webp",
+      "titulo": "File:Natrix natrix (Karl L).jpg",
+      "autor": "Karl Larsaeus",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Natrix_natrix_(Karl_L).jpg",
+      "licencia": "CC BY 2.5",
+      "urlLicencia": "https://creativecommons.org/licenses/by/2.5",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 360 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Culebra enroscada en la hierba (apoyo de Ling)."
+    },
+    "IMG-taco": {
+      "tipo": "imagen",
+      "concepto": "taco",
+      "archivo": "images/estimulos/alimentos/taco.webp",
+      "titulo": "File:Taco de carne (lomo) con queso en barra, tomate en cubitos y salsa picante.jpg",
+      "autor": "Horacio Cambeiro",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Taco_de_carne_(lomo)_con_queso_en_barra,_tomate_en_cubitos_y_salsa_picante.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 360 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Tacos de carne con tomate en un plato."
+    },
+    "IMG-toro": {
+      "tipo": "imagen",
+      "concepto": "toro",
+      "archivo": "images/estimulos/animales/toro.webp",
+      "titulo": "File:Sungai-Sungai Sabah Bull-01.jpg",
+      "autor": "CEphoto, Uwe Aranas",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Sungai-Sungai_Sabah_Bull-01.jpg",
+      "licencia": "CC BY-SA 3.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 320 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Toro marrón de perfil, cuerpo entero."
+    },
+    "IMG-vino": {
+      "tipo": "imagen",
+      "concepto": "vino",
+      "archivo": "images/estimulos/alimentos/vino.webp",
+      "titulo": "File:St. Magdalener Classico Bottle Glass Wine Tasting Maretsch.jpg",
+      "autor": "ChrisCrea",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Magdalener_Classico_Bottle_Glass_Wine_Tasting_Maretsch.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 320 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Botella de vino tinto con una copa; etiqueta pequeña."
+    },
+    "IMG-beso": {
+      "tipo": "imagen",
+      "concepto": "beso",
+      "archivo": "images/estimulos/cuerpo/beso.webp",
+      "titulo": "File:PEO-couple kiss-5.svg",
+      "autor": "Phantom Open Emoji maintainers and contributors",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:PEO-couple_kiss-5.svg",
+      "licencia": "CC BY 3.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by/3.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Ilustración tipo emoji de dos caras besándose."
+    },
+    "IMG-lluvia": {
+      "tipo": "imagen",
+      "concepto": "lluvia",
+      "archivo": "images/estimulos/naturaleza/lluvia.webp",
+      "titulo": "File:Moody Raindrops In Dark Blue Puddle (2387754376).jpg",
+      "autor": "Pink Sherbet Photography from USA",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Moody_Raindrops_In_Dark_Blue_Puddle_(2387754376).jpg",
+      "licencia": "CC BY 2.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 343 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Gotas de lluvia sobre un charco."
+    },
+    "IMG-mapa": {
+      "tipo": "imagen",
+      "concepto": "mapa",
+      "archivo": "images/estimulos/objetos/mapa.webp",
+      "titulo": "File:1877 Vuillemin Folding Pocket Map of Paris, France - Geographicus - Paris-vuillemin-1877.jpg",
+      "autor": "A. Vuillemin (1877); archivo aportado por Geographicus Rare Antique Maps",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:1877_Vuillemin_Folding_Pocket_Map_of_Paris,_France_-_Geographicus_-_Paris-vuillemin-1877.jpg",
+      "licencia": "Public domain",
+      "urlLicencia": "https://commons.wikimedia.org/wiki/Commons:Licensing#Public_domain",
+      "atribucionObligatoria": false,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 333 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Plano de ciudad en color, desplegado (dominio público)."
+    },
+    "IMG-pajaro": {
+      "tipo": "imagen",
+      "concepto": "pajaro",
+      "archivo": "images/estimulos/animales/pajaro.webp",
+      "titulo": "File:House Sparrow (Passer domesticus), Wildwood by the Lake, Morpeth, Ontario, 2025-07-06.jpg",
+      "autor": "Crisco 1492",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:House_Sparrow_(Passer_domesticus),_Wildwood_by_the_Lake,_Morpeth,_Ontario,_2025-07-06.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 320 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Gorrión posado, un solo pájaro (BE-04)."
+    },
+    "IMG-gasa": {
+      "tipo": "imagen",
+      "concepto": "gasa",
+      "archivo": "images/estimulos/objetos/gasa.webp",
+      "titulo": "File:Alginat Wundauflage gezupft.jpg",
+      "autor": "Korrupt",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Alginat_Wundauflage_gezupft.jpg",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 440 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Gasa blanca sobre fondo claro."
+    },
+    "IMG-aplausos": {
+      "tipo": "imagen",
+      "concepto": "aplausos",
+      "archivo": "images/estimulos/acciones/aplausos.webp",
+      "titulo": "File:Twemoji12 1f44f-1f3fd.svg",
+      "autor": "Twitter, Inc. and other contributors (Twemoji)",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Twemoji12_1f44f-1f3fd.svg",
+      "licencia": "CC BY 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Ilustración de manos aplaudiendo."
+    },
+    "IMG-tapa": {
+      "tipo": "imagen",
+      "concepto": "tapa",
+      "archivo": "images/estimulos/casa/tapa.webp",
+      "titulo": "File:Glass lid.JPG",
+      "autor": "Pogrebnoj-Alexandroff",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Glass_lid.JPG",
+      "licencia": "CC BY-SA 4.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Tapa de cristal de una cazuela."
+    },
+    "IMG-timbre": {
+      "tipo": "imagen",
+      "concepto": "timbre",
+      "archivo": "images/estimulos/casa/timbre.webp",
+      "titulo": "File:Doorbell misplaced (2574417351).jpg",
+      "autor": "Neosnaps",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Doorbell_misplaced_(2574417351).jpg",
+      "licencia": "CC BY 2.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 480 × 419 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Pulsador de timbre de latón en la pared."
+    },
+    "IMG-libro": {
+      "tipo": "imagen",
+      "concepto": "libro",
+      "archivo": "images/estimulos/casa/libro.webp",
+      "titulo": "File:Du Seuil binding 02.jpg",
+      "autor": "Coyau",
+      "fuente": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Du_Seuil_binding_02.jpg",
+      "licencia": "CC BY-SA 3.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+      "atribucionObligatoria": true,
+      "fechaConsulta": "06/12/2026",
+      "modificaciones": "Reducida a 320 × 480 px, fondo blanco y conversión a WebP (calidad 76).",
+      "procedencia": "busqueda-commons",
+      "origen": "commons",
+      "restricciones": "",
+      "observaciones": "Libro antiguo cerrado sobre fondo blanco."
+    }
+  }
+}

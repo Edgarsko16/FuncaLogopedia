@@ -1,0 +1,51 @@
+{
+ "axe": {
+  "violaciones": [
+   {
+    "vista": "ling-1280",
+    "regla": "label-content-name-mismatch",
+    "impacto": "serious",
+    "nodos": [
+     "button[data-answer=\"s\"]",
+     "button[data-answer=\"i\"]",
+     "button[data-answer=\"u\"]",
+     "button[data-answer=\"sh\"]"
+    ]
+   },
+   {
+    "vista": "memoria-auditiva-1280",
+    "regla": "label-content-name-mismatch",
+    "impacto": "serious",
+    "nodos": [
+     "button[data-memory-delete=\"\"]"
+    ]
+   },
+   {
+    "vista": "ling-390",
+    "regla": "label-content-name-mismatch",
+    "impacto": "serious",
+    "nodos": [
+     "button[data-answer=\"a\"]",
+     "button[data-answer=\"sh\"]",
+     "button[data-answer=\"m\"]",
+     "button[data-answer=\"u\"]"
+    ]
+   },
+   {
+    "vista": "memoria-auditiva-390",
+    "regla": "label-content-name-mismatch",
+    "impacto": "serious",
+    "nodos": [
+     "button[data-memory-delete=\"\"]"
+    ]
+   }
+  ],
+  "revisionManual": 22
+ },
+ "htmlcs": [],
+ "objetivosPequenos": [],
+ "foco": [],
+ "reflow320": 0,
+ "texto200": 0,
+ "animacionesConMovimientoReducido": 0
+}

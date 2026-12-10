@@ -1,0 +1,17 @@
+[
+ {"id":"capa","queries":["red cape costume","incategory:\"Cloaks\"","superhero cape"]},
+ {"id":"codo","queries":["elbow arm bent close-up","bent arm elbow skin"]},
+ {"id":"gasa","queries":["gauze bandage roll","sterile gauze swab"]},
+ {"id":"aplausos","ilustracion":true,"queries":["clapping hands icon","incategory:\"Applause icons\"","applause emoji"]},
+ {"id":"puerta","queries":["wooden front door","incategory:\"Doors in the Canary Islands\""]},
+ {"id":"rama","queries":["tree branch with leaves isolated","olive branch"]},
+ {"id":"rata","queries":["incategory:\"Rattus norvegicus\"","brown rat"]},
+ {"id":"serpiente","queries":["incategory:\"Natrix natrix\"","snake grass"]},
+ {"id":"taco","queries":["incategory:\"Tacos\"","mexican taco plate"]},
+ {"id":"tapa","queries":["jar lid","pot lid isolated"]},
+ {"id":"timbre","queries":["doorbell button","incategory:\"Doorbells\""]},
+ {"id":"toro","queries":["incategory:\"Spanish fighting bull\"","bull in field"]},
+ {"id":"velo","ilustracion":true,"queries":["bridal veil icon","wedding veil"]},
+ {"id":"vino","queries":["wine bottle red","bottle of wine isolated"]},
+ {"id":"motocicleta","queries":["motorcycle parked side view"]}
+]

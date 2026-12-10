@@ -1,0 +1,16 @@
+[
+  { "id": "manzana", "queries": ["incategory:\"Red apples\"", "single red apple white background", "incategory:\"Apples on white background\""] },
+  { "id": "agua", "queries": ["incategory:\"Glasses of water\"", "glass of water side view", "water pouring into glass"] },
+  { "id": "bata", "queries": ["incategory:\"Lab coats\"", "white lab coat hanger", "bathrobe on hanger"] },
+  { "id": "carta", "queries": ["incategory:\"Envelopes\"", "white envelope closed", "postal envelope with stamp"] },
+  { "id": "copa", "queries": ["incategory:\"Wine glasses\"", "empty wine glass white background", "stemmed glass isolated"] },
+  { "id": "palo", "queries": ["incategory:\"Wooden sticks\"", "wooden stick isolated", "walking stick wood"] },
+  { "id": "pata", "queries": ["incategory:\"Dog paws\"", "dog paw close-up", "cat paw close up"] },
+  { "id": "pila", "queries": ["incategory:\"AA batteries\"", "AA battery isolated", "incategory:\"Battery icons\""] },
+  { "id": "gasa", "queries": ["incategory:\"Gauze pads\"", "sterile gauze swab", "gauze bandage roll"] },
+  { "id": "cana", "queries": ["incategory:\"Grey hair\"", "white hair strand macro", "gray hair close up head"] },
+  { "id": "codo", "queries": ["bent elbow arm", "incategory:\"Human elbows\"", "elbow joint skin"] },
+  { "id": "lata", "queries": ["incategory:\"Empty cans\"", "tin can white background", "incategory:\"Tin cans\" empty"] },
+  { "id": "pelo", "queries": ["ponytail from behind", "long hair back view", "incategory:\"Human hair\""] },
+  { "id": "velo", "queries": ["incategory:\"Wedding veils\"", "veil on mannequin", "tulle veil white"] }
+]

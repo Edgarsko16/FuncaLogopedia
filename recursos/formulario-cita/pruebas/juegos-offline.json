@@ -1,0 +1,181 @@
+{
+ "modo": "offline",
+ "onLine": false,
+ "resultados": {
+  "deteccion": {
+   "estadoAudio": "Audio detenido. Puedes repetirlo.",
+   "feedbackTrasAudio": "Ahora selecciona tu respuesta.",
+   "respuestasHabilitadas": 2,
+   "feedbackRespuesta": "Inténtalo de nuevo. Vuelve a escuchar el estímulo con atención.",
+   "visuales": {
+    "imagenes": 0,
+    "rotas": [],
+    "conEmoji": 0,
+    "altNoVacio": 0
+   },
+   "audio": {
+    "osciladores": 0,
+    "buffers": [],
+    "voz": 0,
+    "xhr": []
+   }
+  },
+  "discriminacion": {
+   "estadoAudio": "Audio detenido. Puedes repetirlo.",
+   "feedbackTrasAudio": "Ahora selecciona tu respuesta.",
+   "respuestasHabilitadas": 2,
+   "feedbackRespuesta": "Inténtalo de nuevo. Vuelve a escuchar el estímulo con atención.",
+   "visuales": {
+    "imagenes": 0,
+    "rotas": [],
+    "conEmoji": 0,
+    "altNoVacio": 0
+   },
+   "audio": {
+    "osciladores": 2,
+    "buffers": [],
+    "voz": 0,
+    "xhr": []
+   }
+  },
+  "identificacion": {
+   "estadoAudio": "Audio detenido. Puedes repetirlo.",
+   "feedbackTrasAudio": "Ahora selecciona tu respuesta.",
+   "respuestasHabilitadas": 3,
+   "feedbackRespuesta": "Esa palabra no coincide. Vuelve a escuchar y compara las opciones del conjunto cerrado.",
+   "visuales": {
+    "imagenes": 3,
+    "rotas": [],
+    "conEmoji": 0,
+    "altNoVacio": 0
+   },
+   "audio": {
+    "osciladores": 0,
+    "buffers": [],
+    "voz": 1,
+    "xhr": []
+   }
+  },
+  "reconocimiento": {
+   "estadoAudio": "Audio detenido. Puedes repetirlo.",
+   "feedbackTrasAudio": "Ahora selecciona tu respuesta.",
+   "respuestasHabilitadas": 5,
+   "feedbackRespuesta": "Correcto. Has reconocido reloj.",
+   "visuales": {
+    "imagenes": 0,
+    "rotas": [],
+    "conEmoji": 0,
+    "altNoVacio": 0
+   },
+   "audio": {
+    "osciladores": 0,
+    "buffers": [
+     "buffer:11.7"
+    ],
+    "voz": 0,
+    "xhr": [
+     "xhr:sounds/clock.wav"
+    ]
+   }
+  },
+  "comprension": {
+   "estadoAudio": "Audio detenido. Puedes repetirlo.",
+   "feedbackTrasAudio": "Ahora selecciona tu respuesta.",
+   "respuestasHabilitadas": 3,
+   "feedbackRespuesta": "La opción no responde a la pregunta o instrucción. Escúchala otra vez y vuelve a intentarlo.",
+   "visuales": {
+    "imagenes": 3,
+    "rotas": [],
+    "conEmoji": 0,
+    "altNoVacio": 0
+   },
+   "audio": {
+    "osciladores": 0,
+    "buffers": [],
+    "voz": 1,
+    "xhr": []
+   }
+  },
+  "ling": {
+   "estadoAudio": "Audio detenido. Puedes repetirlo.",
+   "feedbackTrasAudio": "Ahora selecciona tu respuesta.",
+   "respuestasHabilitadas": 6,
+   "feedbackRespuesta": "No es ese sonido. Vuelve a escucharlo y compara las opciones.",
+   "visuales": {
+    "imagenes": 4,
+    "rotas": [],
+    "conEmoji": 2,
+    "altNoVacio": 0
+   },
+   "audio": {
+    "osciladores": 2,
+    "buffers": [
+     "buffer:1.0"
+    ],
+    "voz": 0,
+    "xhr": []
+   }
+  },
+  "pares-minimos": {
+   "estadoAudio": "Audio detenido. Puedes repetirlo.",
+   "feedbackTrasAudio": "Ahora selecciona tu respuesta.",
+   "respuestasHabilitadas": 2,
+   "feedbackRespuesta": "Correcto. Has identificado sopa.",
+   "visuales": {
+    "imagenes": 2,
+    "rotas": [],
+    "conEmoji": 0,
+    "altNoVacio": 0
+   },
+   "audio": {
+    "osciladores": 0,
+    "buffers": [],
+    "voz": 1,
+    "xhr": []
+   }
+  },
+  "memoria-auditiva": {
+   "estadoAudio": "Audio detenido. Puedes repetirlo.",
+   "feedbackTrasAudio": "Ahora selecciona tu respuesta.",
+   "respuestasHabilitadas": 4,
+   "feedbackRespuesta": "La secuencia no coincide. Puedes revisar tu selección y volver a escucharla; la solución no se mostrará.",
+   "visuales": {
+    "imagenes": 6,
+    "rotas": [],
+    "conEmoji": 0,
+    "altNoVacio": 0
+   },
+   "audio": {
+    "osciladores": 0,
+    "buffers": [
+     "buffer:8.6",
+     "buffer:4.1"
+    ],
+    "voz": 0,
+    "xhr": [
+     "xhr:sounds/applause.wav",
+     "xhr:sounds/doorbell.mp3"
+    ]
+   }
+  },
+  "memory": {
+   "marcador": "Parejas: 0/3 · Movimientos: 1",
+   "visuales": {
+    "imagenes": 0,
+    "rotas": [],
+    "conEmoji": 0,
+    "altNoVacio": 0
+   },
+   "audio": {
+    "osciladores": 0,
+    "buffers": [],
+    "voz": 2,
+    "xhr": []
+   }
+  }
+ },
+ "recuperacion": null,
+ "errores": [],
+ "peticionesExternas": [],
+ "sonidosForzadosAFallar": 0
+}

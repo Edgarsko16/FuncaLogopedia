@@ -1,0 +1,9 @@
+# Configuración de despliegue en Netlify.
+# Solo se publica public/. La documentación (docs/, ESTADO.md), las herramientas
+# (tools/), la configuración de desarrollo y los recursos no publicados
+# (recursos/) quedan fuera del sitio.
+
+[build]
+  publish = "public"
+  # Sitio estático sin paso de compilación.
+  command = ""

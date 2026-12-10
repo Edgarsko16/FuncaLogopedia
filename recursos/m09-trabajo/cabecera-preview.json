@@ -1,0 +1,179 @@
+{
+ "anchos": {
+  "320": {
+   "overflow": 0,
+   "pildora": {
+    "x": 10,
+    "y": 12,
+    "w": 300,
+    "h": 62
+   },
+   "modo": "menú",
+   "inicial": "false",
+   "abierto": "true",
+   "panelVisible": true,
+   "focoTrasTab": "Islas",
+   "alturaEnlaces": 56,
+   "trasEscape": {
+    "expanded": "false",
+    "foco": "menu-toggle"
+   },
+   "trasEnlace": "false",
+   "trasClicFuera": "false",
+   "scrollBloqueado": false,
+   "sombra": true,
+   "juegos": {
+    "tituloTop": 150,
+    "cabeceraBottom": 74
+   },
+   "ariaCurrent": "#juegos",
+   "foco": {
+    "recorridos": 126,
+    "tapados": 0
+   },
+   "errores": []
+  },
+  "390": {
+   "overflow": 0,
+   "pildora": {
+    "x": 10,
+    "y": 12,
+    "w": 370,
+    "h": 62
+   },
+   "modo": "menú",
+   "inicial": "false",
+   "abierto": "true",
+   "panelVisible": true,
+   "focoTrasTab": "Islas",
+   "alturaEnlaces": 56,
+   "trasEscape": {
+    "expanded": "false",
+    "foco": "menu-toggle"
+   },
+   "trasEnlace": "false",
+   "trasClicFuera": "false",
+   "scrollBloqueado": false,
+   "sombra": true,
+   "juegos": {
+    "tituloTop": 150,
+    "cabeceraBottom": 74
+   },
+   "ariaCurrent": "#juegos",
+   "foco": {
+    "recorridos": 126,
+    "tapados": 0
+   },
+   "errores": []
+  },
+  "768": {
+   "overflow": 0,
+   "pildora": {
+    "x": 16,
+    "y": 12,
+    "w": 736,
+    "h": 62
+   },
+   "modo": "menú",
+   "inicial": "false",
+   "abierto": "true",
+   "panelVisible": true,
+   "focoTrasTab": "Islas",
+   "alturaEnlaces": 56,
+   "trasEscape": {
+    "expanded": "false",
+    "foco": "menu-toggle"
+   },
+   "trasEnlace": "false",
+   "trasClicFuera": "false",
+   "scrollBloqueado": false,
+   "sombra": true,
+   "juegos": {
+    "tituloTop": 155,
+    "cabeceraBottom": 74
+   },
+   "ariaCurrent": "#juegos",
+   "foco": {
+    "recorridos": 126,
+    "tapados": 0
+   },
+   "errores": []
+  },
+  "1024": {
+   "overflow": 0,
+   "pildora": {
+    "x": 16,
+    "y": 12,
+    "w": 992,
+    "h": 64
+   },
+   "modo": "escritorio",
+   "enlacesVisibles": 5,
+   "solapes": 0,
+   "sombra": true,
+   "juegos": {
+    "tituloTop": 185,
+    "cabeceraBottom": 76
+   },
+   "ariaCurrent": "#juegos",
+   "foco": {
+    "recorridos": 115,
+    "tapados": 0
+   },
+   "errores": []
+  },
+  "1280": {
+   "overflow": 0,
+   "pildora": {
+    "x": 16,
+    "y": 12,
+    "w": 1248,
+    "h": 64
+   },
+   "modo": "escritorio",
+   "enlacesVisibles": 5,
+   "solapes": 0,
+   "sombra": true,
+   "juegos": {
+    "tituloTop": 207,
+    "cabeceraBottom": 76
+   },
+   "ariaCurrent": "#juegos",
+   "foco": {
+    "recorridos": 115,
+    "tapados": 0
+   },
+   "errores": []
+  },
+  "1920": {
+   "overflow": 0,
+   "pildora": {
+    "x": 256,
+    "y": 12,
+    "w": 1408,
+    "h": 64
+   },
+   "modo": "escritorio",
+   "enlacesVisibles": 5,
+   "solapes": 0,
+   "sombra": true,
+   "juegos": {
+    "tituloTop": 212,
+    "cabeceraBottom": 76
+   },
+   "ariaCurrent": "#juegos",
+   "foco": {
+    "recorridos": 115,
+    "tapados": 0
+   },
+   "errores": []
+  }
+ },
+ "problemas": [],
+ "reducido": 0,
+ "sinJS": {
+  "enlacesVisibles": 5,
+  "botonMenu": false,
+  "overflow": 0
+ }
+}

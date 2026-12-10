@@ -1,0 +1,208 @@
+{
+ "modo": "online",
+ "onLine": true,
+ "resultados": {
+  "deteccion": {
+   "estadoAudio": "Audio detenido. Puedes repetirlo.",
+   "feedbackTrasAudio": "Ahora selecciona tu respuesta.",
+   "respuestasHabilitadas": 2,
+   "feedbackRespuesta": "Correcto. Esta respuesta refleja la habilidad auditiva trabajada.",
+   "visuales": {
+    "imagenes": 0,
+    "rotas": [],
+    "conEmoji": 0,
+    "altNoVacio": 0
+   },
+   "audio": {
+    "osciladores": 1,
+    "buffers": [],
+    "voz": 0,
+    "xhr": []
+   }
+  },
+  "discriminacion": {
+   "estadoAudio": "Audio detenido. Puedes repetirlo.",
+   "feedbackTrasAudio": "Ahora selecciona tu respuesta.",
+   "respuestasHabilitadas": 2,
+   "feedbackRespuesta": "Correcto. Esta respuesta refleja la habilidad auditiva trabajada.",
+   "visuales": {
+    "imagenes": 0,
+    "rotas": [],
+    "conEmoji": 0,
+    "altNoVacio": 0
+   },
+   "audio": {
+    "osciladores": 2,
+    "buffers": [],
+    "voz": 0,
+    "xhr": []
+   }
+  },
+  "identificacion": {
+   "estadoAudio": "Audio detenido. Puedes repetirlo.",
+   "feedbackTrasAudio": "Ahora selecciona tu respuesta.",
+   "respuestasHabilitadas": 3,
+   "feedbackRespuesta": "Correcto. Has identificado reloj.",
+   "visuales": {
+    "imagenes": 3,
+    "rotas": [],
+    "conEmoji": 0,
+    "altNoVacio": 0
+   },
+   "audio": {
+    "osciladores": 0,
+    "buffers": [],
+    "voz": 1,
+    "xhr": []
+   }
+  },
+  "reconocimiento": {
+   "estadoAudio": "Audio detenido. Puedes repetirlo.",
+   "feedbackTrasAudio": "Ahora selecciona tu respuesta.",
+   "respuestasHabilitadas": 3,
+   "feedbackRespuesta": "Esa opción no coincide con el estímulo. Vuelve a escucharlo y compara las alternativas.",
+   "visuales": {
+    "imagenes": 0,
+    "rotas": [],
+    "conEmoji": 0,
+    "altNoVacio": 0
+   },
+   "audio": {
+    "osciladores": 0,
+    "buffers": [
+     "buffer:1.6"
+    ],
+    "voz": 0,
+    "xhr": [
+     "xhr:sounds/dog-bark.mp3"
+    ]
+   }
+  },
+  "comprension": {
+   "estadoAudio": "Audio detenido. Puedes repetirlo.",
+   "feedbackTrasAudio": "Ahora selecciona tu respuesta.",
+   "respuestasHabilitadas": 3,
+   "feedbackRespuesta": "Correcto. Has seleccionado reloj.",
+   "visuales": {
+    "imagenes": 3,
+    "rotas": [],
+    "conEmoji": 0,
+    "altNoVacio": 0
+   },
+   "audio": {
+    "osciladores": 0,
+    "buffers": [],
+    "voz": 1,
+    "xhr": []
+   }
+  },
+  "ling": {
+   "estadoAudio": "Audio detenido. Puedes repetirlo.",
+   "feedbackTrasAudio": "Ahora selecciona tu respuesta.",
+   "respuestasHabilitadas": 6,
+   "feedbackRespuesta": "No es ese sonido. Vuelve a escucharlo y compara las opciones.",
+   "visuales": {
+    "imagenes": 4,
+    "rotas": [],
+    "conEmoji": 2,
+    "altNoVacio": 0
+   },
+   "audio": {
+    "osciladores": 2,
+    "buffers": [
+     "buffer:1.0"
+    ],
+    "voz": 0,
+    "xhr": []
+   }
+  },
+  "pares-minimos": {
+   "estadoAudio": "Audio detenido. Puedes repetirlo.",
+   "feedbackTrasAudio": "Ahora selecciona tu respuesta.",
+   "respuestasHabilitadas": 2,
+   "feedbackRespuesta": "Correcto. Has identificado taza.",
+   "visuales": {
+    "imagenes": 2,
+    "rotas": [],
+    "conEmoji": 0,
+    "altNoVacio": 0
+   },
+   "audio": {
+    "osciladores": 0,
+    "buffers": [],
+    "voz": 1,
+    "xhr": []
+   }
+  },
+  "memoria-auditiva": {
+   "estadoAudio": "Audio detenido. Puedes repetirlo.",
+   "feedbackTrasAudio": "Ahora selecciona tu respuesta.",
+   "respuestasHabilitadas": 4,
+   "feedbackRespuesta": "La secuencia no coincide. Puedes revisar tu selección y volver a escucharla; la solución no se mostrará.",
+   "visuales": {
+    "imagenes": 6,
+    "rotas": [],
+    "conEmoji": 0,
+    "altNoVacio": 0
+   },
+   "audio": {
+    "osciladores": 0,
+    "buffers": [
+     "buffer:8.3",
+     "buffer:1.6"
+    ],
+    "voz": 0,
+    "xhr": [
+     "xhr:sounds/birds.wav"
+    ]
+   }
+  },
+  "memory": {
+   "marcador": "Parejas: 0/3 · Movimientos: 1",
+   "visuales": {
+    "imagenes": 0,
+    "rotas": [],
+    "conEmoji": 0,
+    "altNoVacio": 0
+   },
+   "audio": {
+    "osciladores": 0,
+    "buffers": [],
+    "voz": 2,
+    "xhr": []
+   }
+  }
+ },
+ "recuperacion": null,
+ "errores": [],
+ "peticionesExternas": [
+  "https://app.netlify.com/cdp/?deployID=6b1ab0a3e5f46341352eabc2&siteID=84b5c5f9-7e21-48a1-9489-85283b9fded0&vcs=github",
+  "https://app.netlify.com/cdp/_next/static/css/31b2c2787b77df7c.css",
+  "https://app.netlify.com/cdp/_next/static/chunks/webpack-1f2a8d4c319b1fa8.js",
+  "https://app.netlify.com/cdp/_next/static/chunks/framework-8b7974553b1447ee.js",
+  "https://app.netlify.com/cdp/_next/static/chunks/main-869b4757a40282e1.js",
+  "https://app.netlify.com/cdp/_next/static/chunks/pages/_app-9ab38573d6dfa76c.js",
+  "https://app.netlify.com/cdp/_next/static/chunks/643-2b1a3abfdcd5e75a.js",
+  "https://app.netlify.com/cdp/_next/static/chunks/120-463094f9236754a0.js",
+  "https://app.netlify.com/cdp/_next/static/chunks/126-b730904b2e7ca73c.js",
+  "https://app.netlify.com/cdp/_next/static/chunks/pages/index-56110c633fe60cc6.js",
+  "https://app.netlify.com/cdp/_next/static/wGqZsSF6Q_M6wjGSOn6ec/_buildManifest.js",
+  "https://app.netlify.com/cdp/_next/static/wGqZsSF6Q_M6wjGSOn6ec/_ssgManifest.js",
+  "https://app.netlify.com/.netlify/scripts/rum",
+  "https://cdn.segment.com/analytics.js/v1/PzoD1qlC1wpvDGhNckresPQM3zcX8I1s/analytics.min.js",
+  "https://cdn.segment.com/v1/projects/PzoD1qlC1wpvDGhNckresPQM3zcX8I1s/settings",
+  "https://sessions.bugsnag.com/",
+  "https://cdn.segment.com/analytics-next/bundles/ajs-destination.bundle.40628baed746e9904edc.js",
+  "https://cdn.segment.com/analytics-next/bundles/schemaFilter.bundle.a6a77355d52c20e3a83d.js",
+  "https://app.netlify.com/access-control/bb-api/api/v1/cdp/deploys/6b1ab0a3e5f46341352eabc2/views",
+  "https://app.netlify.com/cdp/_next/static/chunks/773.a190c30d63c7697f.js",
+  "https://app.netlify.com/cdp/_next/static/chunks/492.8dd01dd26c155eac.js",
+  "https://app.netlify.com/cdp/img/logo/netlify.svg",
+  "https://app.netlify.com/cdp/video/deploy-previews-feedback-v2.mp4",
+  "https://app.netlify.com/cdp/video/deploy-previews-workflow-v2.mp4",
+  "https://app.netlify.com/cdp/video/deploy-previews-notifications-v2.mp4",
+  "https://app.netlify.com/cdp/_next/static/media/pacaembuvar-ascii-hint.e5a6cc15.woff2",
+  "https://app.netlify.com/cdp/_next/static/media/mulishvar-ascii-hint.b85fdd43.woff2"
+ ],
+ "sonidosForzadosAFallar": 0
+}
