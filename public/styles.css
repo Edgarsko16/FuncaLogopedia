@@ -318,35 +318,64 @@ h4 {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6L13 5z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* ----------------------------------------------------------------- Cabecera */
+/* ----------------------------------------------------------------- Cabecera
+   M-09.1 · Cabecera flotante en forma de píldora: centrada, separada de los bordes,
+   blanco translúcido con desenfoque y sombra que crece al desplazarse (nav.js).
+   La franja exterior es transparente y no captura clics; solo la píldora es interactiva. */
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 30;
+  padding: 12px 16px 0;
+  pointer-events: none;
+}
+
+.site-header-bar {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  min-height: var(--header-h);
-  padding: 10px max(var(--section-x), calc((100% - var(--content)) / 2));
-  background: rgba(255, 255, 255, 0.92);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: saturate(1.4) blur(14px);
+  gap: 20px;
+  width: min(var(--content) + 48px, 100%);
+  min-height: calc(var(--header-h) - 12px);
+  margin-inline: auto;
+  padding: 6px 8px 6px 10px;
+  border: 1px solid rgba(201, 212, 220, 0.9);
+  border-radius: 999px;
+  /* Sin backdrop-filter, casi opaco para garantizar el contraste */
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 1px 2px rgba(23, 33, 45, 0.04);
+  pointer-events: auto;
+  transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .site-header-bar {
+    background: rgba(255, 255, 255, 0.84);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+  }
+}
+
+.site-header.is-scrolled .site-header-bar {
+  border-color: var(--line-strong);
+  box-shadow: 0 2px 6px rgba(23, 33, 45, 0.05), 0 14px 36px rgba(23, 33, 45, 0.12);
 }
 
 .brand {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 12px;
   min-height: 44px;
-  border-radius: 12px;
+  padding-right: 6px;
+  border-radius: 999px;
 }
 
 .brand-mark {
   width: 44px;
   height: 44px;
   object-fit: contain;
-  border-radius: 12px;
+  border-radius: 50%;
   border: 1px solid var(--line);
   background: #fff;
 }
@@ -368,47 +397,253 @@ h4 {
   letter-spacing: 0;
 }
 
+/* Escritorio: enlaces centrados entre la marca y el botón principal */
 .nav-links {
   display: flex;
+  flex: 1;
   align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--paper);
+  gap: 16px;
 }
 
-.nav-links a {
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 10px 16px;
+  padding: 10px 14px;
   border-radius: 999px;
   color: var(--ink-soft);
-  font-size: 0.94rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   font-weight: 600;
   white-space: nowrap;
-  transition: background-color 160ms ease, color 160ms ease;
+  transition: color 160ms ease;
 }
 
-/* Hover: rosa claro con texto rosa profundo (8,5:1) */
-.nav-links a:hover,
-.nav-links a:focus-visible {
-  background: var(--brand-soft);
+/* Subrayado animado (decorativo): el estado activo también se indica con aria-current y peso */
+.nav-list a::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 6px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+
+.nav-list a:hover,
+.nav-list a:focus-visible,
+.nav-list a[aria-current="true"] {
   color: var(--brand-deep);
 }
 
-.nav-links .nav-cta {
-  margin-left: 4px;
-  background: var(--brand-strong);
-  color: #fff;
-  font-weight: 700;
+.nav-list a:hover::after,
+.nav-list a:focus-visible::after,
+.nav-list a[aria-current="true"]::after {
+  transform: scaleX(1);
 }
 
-.nav-links .nav-cta:hover,
-.nav-links .nav-cta:focus-visible {
+.nav-list a[aria-current="true"] {
+  font-weight: 800;
+}
+
+/* Botón principal: acceso directo a los ejercicios (texto blanco: 4,95:1) */
+.nav-cta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 20px 10px 22px;
+  border-radius: 999px;
+  background: var(--brand-strong);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(209, 40, 110, 0.22);
+  transition: background-color 160ms ease;
+}
+
+.nav-cta::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.nav-cta:hover,
+.nav-cta:focus-visible {
   background: var(--brand-dark);
   color: #fff;
+}
+
+/* Botón del menú (solo en pantallas estrechas y con JavaScript) */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-left: auto;
+  padding: 8px 18px 8px 14px;
+  border: 2px solid var(--ink-soft);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  border-color: var(--brand-dark);
+  color: var(--brand-deep);
+}
+
+.menu-toggle-icon {
+  position: relative;
+  display: inline-block;
+  width: 20px;
+  height: 14px;
+}
+
+.menu-toggle-icon::before,
+.menu-toggle-icon::after,
+.menu-toggle-icon span {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.menu-toggle-icon::before { top: 0; }
+.menu-toggle-icon span { top: 6px; }
+.menu-toggle-icon::after { top: 12px; }
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon::before { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span { opacity: 0; }
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* Menú desplegable: panel redondeado bajo la píldora */
+@media (max-width: 980px) {
+  .js .menu-toggle {
+    display: inline-flex;
+  }
+
+  .js .nav-links {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    max-height: calc(100dvh - var(--header-h) - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 10px clamp(16px, 4vw, 28px) 20px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: #fff;
+    box-shadow: 0 30px 60px -24px rgba(23, 33, 45, 0.35);
+  }
+
+  .js .nav-links.is-open {
+    display: flex;
+  }
+
+  .js .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+  }
+
+  .js .nav-list a {
+    display: flex;
+    min-height: 56px;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    font-size: clamp(1.15rem, 1rem + 1vw, 1.45rem);
+    letter-spacing: -0.015em;
+  }
+
+  .js .nav-list a::after {
+    left: 4px;
+    right: auto;
+    bottom: 10px;
+    width: 40px;
+  }
+
+  .js .nav-cta {
+    justify-content: center;
+    min-height: 56px;
+    font-size: 1.02rem;
+  }
+
+  /* Velo bajo el panel: atenúa la página mientras el menú está abierto */
+  html.menu-open {
+    overflow: hidden;
+  }
+
+  html.menu-open body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    background: rgba(23, 33, 45, 0.32);
+  }
+
+  html.menu-open .site-header-bar {
+    background: #fff;
+  }
+
+  /* Sin JavaScript: la navegación se muestra completa y se ajusta en varias líneas */
+  html:not(.js) .site-header-bar {
+    flex-wrap: wrap;
+    border-radius: var(--radius-lg);
+  }
+
+  html:not(.js) .nav-links,
+  html:not(.js) .nav-list {
+    flex-wrap: wrap;
+    margin: 0;
+  }
+}
+
+/* Aparición breve del panel, solo si no se pide movimiento reducido */
+@media (max-width: 980px) and (prefers-reduced-motion: no-preference) {
+  .js .nav-links.is-open {
+    animation: menu-in 180ms ease-out both;
+  }
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
 }
 
 /* ----------------------------------------------------------------- Portada */
@@ -2559,28 +2794,9 @@ h4 {
 
 /* Tableta vertical */
 @media (max-width: 920px) {
+  /* M-09.1: la cabecera flotante sigue visible; píldora algo más baja */
   :root {
-    --header-h: 0px;
-  }
-
-  .site-header {
-    position: static;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    padding: 14px 20px;
-  }
-
-  .nav-links {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    border-radius: 24px;
-  }
-
-  .nav-links a {
-    flex: 1 0 auto;
-    justify-content: center;
-    padding: 10px 12px;
+    --header-h: 70px;
   }
 
   .hero,
@@ -2727,12 +2943,31 @@ h4 {
 /* Móviles estrechos (320-420 px) */
 @media (max-width: 420px) {
   .site-header {
-    padding-inline: 12px;
+    padding-inline: 10px;
   }
 
-  .nav-links a {
-    padding: 10px 9px;
-    font-size: 0.86rem;
+  .menu-toggle {
+    padding-inline: 12px 14px;
+  }
+
+  .site-header-bar {
+    gap: 10px;
+  }
+
+  /* La marca puede partirse en dos líneas para que quepa el botón del menú a 320 px */
+  .brand {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-text {
+    font-size: 0.95rem;
   }
 
   .brand-text small {
@@ -2776,6 +3011,270 @@ h4 {
 @media (min-width: 1600px) {
   :root {
     --content: 1360px;
+  }
+}
+
+/* ================================================================= M-09.1 · Refinamiento visual
+   Solo CSS: no cambia script.js, los estímulos, los niveles ni las puntuaciones.
+   Las decisiones están en docs/diseno-m09.md (sección M-09.1). */
+
+/* --- 1. Color por habilidad ---
+   Erber en azul, con una barra de fase (1 a 5); otros juegos en verde azulado.
+   Se deduce del botón activo del catálogo con :has(). Sin :has() se mantiene el aspecto de M-09. */
+.games-section {
+  --game-accent: var(--blue);
+  --game-accent-soft: var(--blue-soft);
+  --game-accent-line: #cdd9f3;
+  --phase: 0;
+}
+
+.games-section:has(.others .game-tab.active) {
+  --game-accent: var(--teal-strong);
+  --game-accent-soft: var(--teal-soft);
+  --game-accent-line: #b5e0d9;
+}
+
+.games-section:has(.game-tab.active[data-game="deteccion"]) { --phase: 1; }
+.games-section:has(.game-tab.active[data-game="discriminacion"]) { --phase: 2; }
+.games-section:has(.game-tab.active[data-game="identificacion"]) { --phase: 3; }
+.games-section:has(.game-tab.active[data-game="reconocimiento"]) { --phase: 4; }
+.games-section:has(.game-tab.active[data-game="comprension"]) { --phase: 5; }
+
+/* Franja superior del panel con el color de la habilidad */
+.game-shell {
+  background:
+    linear-gradient(var(--game-accent), var(--game-accent)) top / 100% 6px no-repeat,
+    var(--panel);
+}
+
+/* Antetítulo del juego como etiqueta: 5,5:1 (azul) y 5,3:1 (verde) sobre su fondo */
+.game-header .panel-kicker {
+  flex-wrap: wrap;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--game-accent-soft);
+  color: var(--game-accent);
+  line-height: 1.3;
+}
+
+/* Barra de fase de Erber (decorativa: la fase ya figura en el catálogo y en el antetítulo) */
+.games-section:has(.erber .game-tab.active) .game-header .panel-kicker::after {
+  content: "";
+  flex: none;
+  width: 62px;
+  height: 6px;
+  background: linear-gradient(90deg, var(--game-accent) calc(var(--phase) * 13px - 3px), var(--game-accent-line) 0);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 13px);
+  mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 13px);
+}
+
+/* Las tarjetas de respuesta toman el color de la habilidad al pasar o enfocar */
+.identification-target:hover,
+.comprehension-target:hover,
+.minimal-pair-target:hover,
+.auditory-memory-option:hover,
+.ling-option:hover,
+.identification-target:focus-visible,
+.comprehension-target:focus-visible,
+.minimal-pair-target:focus-visible,
+.auditory-memory-option:focus-visible,
+.ling-option:focus-visible {
+  border-color: var(--game-accent);
+}
+
+.identification-target:active,
+.comprehension-target:active,
+.minimal-pair-target:active,
+.auditory-memory-option:active,
+.ling-option:active {
+  background: var(--game-accent-soft);
+}
+
+/* --- 2. Fotografías con más protagonismo ---
+   Tarjetas algo mayores y la imagen en un paspartú blanco con filete fino.
+   Se mantiene object-fit: contain (no se recorta ningún estímulo) y el mismo marco para el emoji. */
+.closed-set,
+.comprehension-board {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  width: min(100%, 900px);
+}
+
+.identification-target .target-symbol,
+.comprehension-target .target-symbol {
+  --stimulus-size: 290px;
+}
+
+.auditory-memory-symbol {
+  --stimulus-size: 210px;
+}
+
+.ling-symbol {
+  --stimulus-size: 180px;
+}
+
+.identification-target,
+.comprehension-target,
+.minimal-pair-target,
+.auditory-memory-option,
+.ling-option {
+  padding: 10px 10px 16px;
+}
+
+.target-symbol,
+.minimal-pair-symbol,
+.auditory-memory-symbol,
+.ling-symbol {
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.target-symbol .stimulus-image,
+.minimal-pair-symbol .stimulus-image,
+.auditory-memory-symbol .stimulus-image,
+.ling-symbol .stimulus-image {
+  border-radius: 14px;
+}
+
+/* --- 3. Preparación de la sesión: condiciones de escucha --- */
+.listening-conditions {
+  gap: 12px 20px;
+  padding: 16px 20px;
+  background: #fff;
+  border-color: var(--line-strong);
+}
+
+.listening-conditions-title {
+  flex-basis: 100%;
+  font-size: 1.02rem;
+}
+
+.listening-conditions-title::before {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--teal-soft);
+  -webkit-mask: none;
+  mask: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23136c68' d='M3 10v4h2v-4H3Zm4-4v12h2V6H7Zm4-4v20h2V2h-2Zm4 6v8h2V8h-2Zm4 2v4h2v-4h-2Z'/%3E%3C/svg%3E");
+  background-position: center;
+  background-size: 18px;
+  background-repeat: no-repeat;
+}
+
+.noise-status {
+  min-height: 32px;
+  margin-left: auto;
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.noise-status.is-playing {
+  border-color: #b5e0d9;
+  background: var(--ok-bg);
+}
+
+.noise-note {
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+/* --- 4. Marcadores: más grandes y con el color de la habilidad --- */
+.minimal-pair-score,
+.auditory-memory-score {
+  min-height: 48px;
+  padding: 10px 16px 10px 14px;
+  border: 1px solid var(--game-accent-line);
+  border-left: 4px solid var(--game-accent);
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+}
+
+.minimal-pair-score::before,
+.auditory-memory-score::before {
+  width: 20px;
+  height: 20px;
+  background: var(--game-accent);
+}
+
+/* --- 5. Feedback: banda más visible, con filete lateral; el estado no depende solo del color --- */
+.feedback:not(:empty) {
+  min-height: 64px;
+  padding: 12px 20px 12px 16px;
+  border: 1px solid var(--line-strong);
+  border-left: 6px solid var(--ink-soft);
+  background: #fff;
+  font-size: 1.12rem;
+}
+
+.feedback:not(:empty)::before {
+  width: 38px;
+  height: 38px;
+}
+
+.feedback.ok {
+  border-color: #b5e0d9;
+  border-left-color: var(--ok-text);
+  background: var(--ok-bg);
+}
+
+.feedback.retry {
+  border-color: #f0d3ab;
+  border-left-color: var(--retry-text);
+  background: var(--retry-bg);
+}
+
+/* --- 6. Catálogo: sin cortes dentro de las palabras --- */
+.game-menu {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+}
+
+.game-tab {
+  overflow-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+@media (max-width: 1100px) {
+  .game-menu {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .game-tab {
+    gap: 8px;
+    padding-left: 6px;
+    font-size: 0.9rem;
+  }
+
+  .game-tab-step,
+  .game-tab-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .listening-conditions {
+    padding: 14px 16px;
+  }
+
+  .noise-status {
+    margin-left: 0;
+  }
+
+  .minimal-pair-score,
+  .auditory-memory-score {
+    flex: 1 1 100%;
+  }
+
+  .feedback:not(:empty) {
+    font-size: 1.04rem;
   }
 }
 
