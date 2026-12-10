@@ -549,8 +549,9 @@ exerciseVolume.addEventListener("input", () => {
   if (masterGain && audioContext) masterGain.gain.setTargetAtTime(volumeLevel, audioContext.currentTime, 0.02);
 });
 
+// Formulario de cita desactivado temporalmente: si no existe, no se enlazan sus eventos.
 const contactForm = document.querySelector(".contact-form");
-contactForm.addEventListener("submit", (event) => {
+contactForm?.addEventListener("submit", (event) => {
   let firstInvalid = null;
   contactForm.querySelectorAll("[required]").forEach((field) => {
     const error = document.querySelector(`#${field.id}-error`);
@@ -573,13 +574,13 @@ contactForm.addEventListener("submit", (event) => {
   }
 });
 
-contactForm.addEventListener("input", (event) => {
+contactForm?.addEventListener("input", (event) => {
   const field = event.target;
   const error = field.id && document.querySelector(`#${field.id}-error`);
   if (error) error.textContent = "";
   if (field.id) field.removeAttribute("aria-invalid");
 });
-contactForm.addEventListener("change", (event) => {
+contactForm?.addEventListener("change", (event) => {
   const field = event.target;
   const error = field.id && document.querySelector(`#${field.id}-error`);
   if (error) error.textContent = "";

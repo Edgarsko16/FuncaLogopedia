@@ -1,0 +1,35 @@
+{
+ "imagenes": {
+  "total": 65,
+  "cargadas": 65
+ },
+ "cls": 0,
+ "fallo": {
+  "identificacion": {
+   "simbolos": 3,
+   "conImagen": 0,
+   "vacios": 0
+  },
+  "comprension": {
+   "simbolos": 0,
+   "conImagen": 0,
+   "vacios": 0
+  },
+  "ling": {
+   "simbolos": 6,
+   "conImagen": 0,
+   "vacios": 0
+  },
+  "pares-minimos": {
+   "simbolos": 2,
+   "conImagen": 0,
+   "vacios": 0
+  },
+  "memoria-auditiva": {
+   "simbolos": 4,
+   "conImagen": 0,
+   "vacios": 0
+  }
+ },
+ "erroresJS": []
+}

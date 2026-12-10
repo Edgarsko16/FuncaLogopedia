@@ -179,6 +179,7 @@
     <section class="section games-section" id="juegos">
       <div class="section-heading">
         <p class="eyebrow">Juegos y ejercicios</p>
+        <p class="experimental-badge">Versión experimental</p>
         <h2>Elige una habilidad o un juego para practicar la escucha</h2>
         <p class="section-intro">Los juegos de Erber siguen la progresión de habilidades auditivas. Los otros juegos trabajan aspectos complementarios: la comprobación diaria de la audición, los contrastes entre fonemas y la memoria.</p>
       </div>
@@ -257,18 +258,17 @@
         <p>Ofrecemos sesiones de Logopedia online. Para pedir información, llama al teléfono de coordinación.</p>
         <p>Atendemos en Tenerife, Gran Canaria, La Palma y online.</p>
       </div>
-      <form class="contact-form" name="solicitud-cita" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-        <input type="hidden" name="form-name" value="solicitud-cita">
-        <p class="honeypot" hidden><label>No rellenes este campo: <input name="bot-field"></label></p>
-        <div class="form-field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="nombre-error"><span class="field-error" id="nombre-error"></span></div>
-        <div class="form-field"><label for="contacto-dato">Correo o teléfono</label><input id="contacto-dato" name="contacto" type="text" autocomplete="email" required aria-describedby="contacto-ayuda contacto-dato-error"><small id="contacto-ayuda">Escribe al menos una forma de contacto.</small><span class="field-error" id="contacto-dato-error"></span></div>
-        <div class="form-field"><label for="isla">Isla o modalidad</label><select id="isla" name="isla" required aria-describedby="isla-error"><option value="">Elige una opción</option><option>Tenerife</option><option>Gran Canaria</option><option>La Palma</option><option>Online</option></select><span class="field-error" id="isla-error"></span></div>
-        <div class="form-field"><label for="motivo">Motivo de consulta</label><select id="motivo" name="motivo" required aria-describedby="motivo-error"><option value="">Elige una opción</option><option>Logopedia</option><option>Rehabilitación auditiva</option><option>Intervención temprana</option><option>Apoyo educativo</option><option>Orientación familiar</option><option>Otro motivo</option></select><span class="field-error" id="motivo-error"></span></div>
-        <p class="form-privacy-note">No envíes datos de salud, diagnósticos ni informes médicos mediante este formulario.</p>
-        <div class="form-field"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="5" required aria-describedby="mensaje-error"></textarea><span class="field-error" id="mensaje-error"></span></div>
-        <div class="form-field privacy-field"><input id="privacidad" name="privacidad" type="checkbox" required aria-describedby="privacidad-error"><label for="privacidad">Acepto que Funcasor use los datos que envío para responder a esta solicitud.</label><span class="field-error" id="privacidad-error"></span></div>
-        <button class="button primary" type="submit">Enviar solicitud</button>
-      </form>
+      <!-- Formulario de solicitud de cita desactivado temporalmente (LEG-01, TEC-03).
+           Su código se conserva en recursos/formulario-cita/ para recuperarlo. -->
+      <div class="contact-next">
+        <h3>Cómo pedir cita</h3>
+        <ol class="contact-steps">
+          <li><strong>Llama o escribe</strong> al teléfono de coordinación o al correo de Funcasor.</li>
+          <li><strong>Consulta tu isla</strong> en el <a href="#islas">mapa de atención</a> para ver sus teléfonos y correos.</li>
+          <li><strong>Indica la isla o la modalidad online</strong> y el motivo de la consulta.</li>
+        </ol>
+        <p class="contact-note">No incluyas datos de salud, diagnósticos ni informes médicos en el primer contacto.</p>
+      </div>
     </div>
   </section>
 
@@ -300,6 +300,7 @@
     <div class="footer-credit">
       <p class="footer-title">Autoría y desarrollo</p>
       <p class="site-credit">Web desarrollada por Edgar José Naranjo González, logopeda del Servicio de Logopedia en Gran Canaria.</p>
+      <p class="experimental-note">Versión experimental en desarrollo, creada como herramienta de apoyo para las sesiones de logopedia. No es una plataforma oficial aprobada por Funcasor.</p>
     </div>
     <div class="footer-bottom">
       <span><b>© 2026 Funcasor. Todos los derechos reservados.</b></span>
