@@ -3399,6 +3399,19 @@ h4 {
 
 /* Modo de alto contraste de Windows: bordes y foco con colores del sistema */
 @media (forced-colors: active) {
+  .game-shell select {
+    appearance: auto;
+    background-image: none;
+  }
+
+  .game-shell :focus-visible,
+  .phase:focus-visible,
+  .game-tab:focus-visible,
+  #game-title:focus {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+
   .game-actions button[data-play]::before,
   .stage-symbol.prompt::before,
   .feedback::before {
@@ -3409,5 +3422,64 @@ h4 {
   .game-tab.active,
   .island.active span {
     outline: 3px solid CanvasText;
+  }
+
+  .phase.active:focus-visible,
+  .game-tab.active:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+.game-shell,
+.game-header > *,
+.game-stage > *,
+.listening-conditions > *,
+.game-actions > *,
+.game-shell .level-control select {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.game-shell {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+
+.game-header .icon-button {
+  flex-shrink: 0;
+}
+
+.game-shell .level-control {
+  flex-wrap: wrap;
+}
+
+.game-shell button {
+  white-space: normal;
+}
+
+.game-shell [hidden] {
+  display: none;
+}
+
+#game-title:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (min-width: 981px) {
+  .nav-links,
+  .nav-list {
+    min-width: 0;
+  }
+
+  .nav-list a,
+  .nav-cta {
+    white-space: normal;
+  }
+}
+
+@media (forced-colors: active) {
+  #game-title:focus {
+    outline-color: Highlight;
   }
 }
