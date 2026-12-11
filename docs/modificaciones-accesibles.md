@@ -1,7 +1,7 @@
 # Registro de modificaciones
 
 Proyecto: FUNCAUDIO (Servicio de Logopedia de Funcasor)
-Actualizado: 10/12/2026
+Actualizado: 11/12/2026
 
 Cada modificación se identifica como `M-XX`, con numeración correlativa que no se reutiliza. Se enlaza con las incidencias `FUN-A11Y-XX` y con las tareas `TEC`, `LEG` y `CLI` de [`seguimiento-wcag22.md`](seguimiento-wcag22.md).
 
@@ -479,7 +479,62 @@ Las imágenes pendientes no se publican: esperan en `recursos/estimulos-pendient
 
 **Hallazgo (TEC-09).** Producción sirve `e7fd9d9` (M-08), con el formulario activo, en lugar de `main`. Al fusionar el PR 6 y publicar `main`, el formulario desaparece de producción. Quedan en el panel de Netlify la revisión de los envíos que pudiera haber y la desactivación de la detección de formularios.
 
-**Pendiente.** LEG-01, LEG-02, LEG-03, LEG-04, TEC-03, TEC-09, CLI-04, FUN-A11Y-07 y la auditoría formal WCAG 2.2 AA.
+**Pendiente tras M-10.** LEG-01, LEG-02, LEG-03, LEG-04, TEC-03, TEC-09, CLI-04, FUN-A11Y-07 y la auditoría formal WCAG 2.2 AA. M-11 resuelve después FUN-A11Y-07 técnicamente, a falta de validación final con NVDA.
+
+## M-11 · Nombres accesibles de Ling y Memoria auditiva
+
+- **Estado:** aplicada, verificada y subida el 11/12/2026 (commit `b57a1b8`).
+- **Tarea:** FUN-A11Y-07 (WCAG 2.2, criterio 2.5.3 Etiqueta en el nombre).
+- **Archivo:** `public/script.js`.
+- **Cambio:** «Borrar último» conserva ese comienzo en su nombre accesible, y cada opción de Ling incluye en el mismo orden la letra, el fonema y el ejemplo que se ven en la tarjeta.
+- **No cambia:** lógica clínica, estímulos, respuestas, audio, niveles ni puntuaciones.
+- **Verificación local (11/12/2026):** axe-core sin infracciones; HTML CodeSniffer sin errores; objetivos de 24 px, foco, reflow a 320 px, texto al 200 % y movimiento reducido correctos. Los nueve juegos pasan la batería en modo normal, sin conexión y con fallo de audio; el reintento recupera el sonido. Queda pendiente la validación final con NVDA dentro de la auditoría formal.
+
+## M-12 · Idioma de los nombres de archivo en los créditos
+
+- **Tarea:** FUN-A11Y-09 (WCAG 2.2, criterio 3.1.2 Idioma de las partes).
+- **Archivos:** `tools/estimulos/generar-banco.mjs` y `public/creditos.html`.
+- **Cambio:** se elimina el `lang="en"` fijo de los enlaces a archivos originales. Los nombres propios de archivo pueden estar en distintos idiomas y se conservan completos para acreditar su procedencia, sin declarar un idioma incorrecto.
+- **Verificación local (11/12/2026):** banco válido (90 conceptos y 127 usos); página regenerada; axe-core sin infracciones; HTML CodeSniffer sin errores; objetivos, foco, reflow a 320 px, texto al 200 % y movimiento reducido correctos.
+
+## M-13 · Espaciado, foco y colores forzados
+
+Aprobación técnica del 11/12/2026. CSS registrado en `c1dcfc8`. El enfoque del título desde una fase comparte el código de transición de M-14.
+
+- FUN-A11Y-10. El panel puede reducir su ancho sin expandir la columna ni sacar controles del área visible. Las etiquetas y botones pueden redistribuirse. La cabecera de escritorio también permite el ajuste de texto bajo espaciado ampliado.
+- Las fases de Erber enfocan el título del ejercicio al llevar a la sección de juegos. En colores forzados, los selectores recuperan la flecha nativa y el foco usa un color del sistema.
+- Verificación en Chrome con seis anchos de 320 a 1920 px, los nueve juegos y los cuatro ajustes de 1.4.12 simultáneos, con y sin colores forzados. La comprobación de tema nativo y NVDA sigue pendiente.
+
+## M-14 · Avance entre ejercicios y exposición en Memory
+
+Aprobación técnica del 11/12/2026. La revisión de cierre verificó la cancelación al reiniciar, cambiar de nivel, cambiar de juego y sustituir un plazo pendiente.
+
+- FUN-A11Y-08. «Prepara la sesión» ofrece avance manual por defecto o automático a 2,2, 5 y 10 s. En manual el mensaje se mantiene hasta avanzar o iniciar otra acción pertinente. El botón «Siguiente ejercicio» lleva el foco a la reproducción de la nueva ronda.
+- Memory ofrece los plazos originales (1,4 s y 2 s en escucha), 3, 5 o 10 s, y ocultación manual. Se mantiene el bloqueo de la tercera carta hasta resolver la pareja. Las preferencias duran mientras la página está abierta.
+- Los temporizadores se cancelan al cambiar de ronda o juego. Cambiar una preferencia mientras hay una transición pendiente aplica el nuevo plazo desde el cambio. El anuncio de feedback con NVDA sigue pendiente.
+- Evidencia local en `recursos/m09-trabajo/temporizacion.cjs`. Las capturas se guardan bajo `recursos/m09-trabajo/capturas/m13-m14/`.
+
+## M-15 · Fiabilidad de audio y preparación de sesión
+
+Aprobada para cierre técnico y publicación experimental el 11/12/2026.
+
+- Implementada localmente para revisión. AudioContext se inicia desde una interacción y debe estar en `running`. Una reproducción nueva invalida el intento anterior antes de preparar el audio. Una interrupción cancela sonido y ruido, y un fallo deja las respuestas deshabilitadas hasta repetir con éxito.
+- Memory de escucha conserva una sola carta pendiente, boca abajo y sin movimiento. La repetición de su pista usa la misma carta. El movimiento se registra con dos cartas cuyas pistas terminaron. Se mantienen los plazos configurados de M-14 una vez resuelta la pareja.
+- «Prepara la sesión» incluye pruebas voluntarias de sonido y voz, selección de voz española y velocidad inicial 0,82. La prueba completada solicita confirmar que se ha oído. Se prefiere una voz local y se refresca el catálogo con `voiceschanged`.
+- Baterías locales: nueve juegos en normal, sin conexión simulada y con fallo de recursos; suspensión, cierre, reintento, fallo del ruido, catálogo que se llena y recuperación de Memory en `audio-fiabilidad.cjs`; plazos, puntuación y espaciado en `temporizacion.cjs`; 65 imágenes con fallback; axe-core y HTML CodeSniffer. La voz en las pruebas funcionales está simulada. La causa de la incidencia real del 10/12 sigue abierta.
+
+## M-16 · Selección de voces del dispositivo
+
+Aprobada para cierre técnico y publicación experimental el 11/12/2026.
+
+- 19 estímulos reales, dos juegos de muestras pregeneradas (DaveFX y Dora) y comparación con el catálogo de voz del navegador. Se ejecuta localmente y sus WAV se excluyen de Git y de `public/`.
+- Decisión tras la escucha: mantener Helena, Laura y Pablo y el selector de voces españolas del dispositivo. Si faltan se informa en el panel. Si desaparece la voz seleccionada, se conserva su selección como no disponible y se pide reintentar con una elección expresa. El intento conserva la voz y la velocidad iniciales durante las secuencias. Se descartan Piper, Kokoro, grabaciones propias y servicios de pago. No se generará un banco externo en esta fase. El [piloto interno](../recursos/m16-trabajo/README.md) conserva la evidencia. Ling sigue con sus sonidos actuales.
+
+## Cierre local de M-15 · Precarga y favicon
+
+- Precarga silenciosa en dos colas asíncronas. Se priorizan murmullo, sonidos cortos y los buffers de Ling. Las peticiones comparten su promesa por URL y un fallo deja el recurso disponible para reintento. Los 12 originales suman 15.120.457 bytes y, en Chrome, sus buffers decodificados ocupan 43.983.000 bytes. El contexto offline no emite sonido ni desbloquea el contexto de salida.
+- «Empezar ejercicios» y los selectores de fase o juego intentan activar el audio con el gesto real. Se comparte `resume()` por contexto y se exige estado `running`. Preparación, activación, voz y prueba audible tienen estados separados. Si falla la lluvia se invalida el intento, sin sustituirla por otro ruido.
+- Favicon SVG en portada, créditos y su generador. Se reutilizó la geometría y los colores muestreados de la marca de cabecera, con base blanca y un nombre de recurso nuevo para independizarlo de la caché del icono anterior. La portada, la cabecera y Memory conservan sus gráficos.
 
 ## Modificaciones propuestas, no aplicadas
 
