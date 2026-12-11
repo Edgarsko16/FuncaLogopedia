@@ -880,7 +880,7 @@ function renderAuditoryMemory() {
     ${auditoryMemoryState.mode === "numbers" ? auditoryMemoryNumberOrderControl() : ""}
     ${auditoryMemoryPauseControl()}
     ${playButton("Escuchar secuencia")}
-    <button type="button" data-memory-delete aria-label="Borrar el último elemento seleccionado">Borrar último</button>
+    <button type="button" data-memory-delete aria-label="Borrar último elemento seleccionado">Borrar último</button>
     <button type="button" data-memory-confirm>Confirmar secuencia</button>
     <button type="button" data-toggle-memory-text aria-pressed="${auditoryMemoryState.showText}">${auditoryMemoryState.showText ? "Ocultar apoyo textual" : "Activar apoyo textual"}</button>
     <span class="auditory-memory-score" id="auditory-memory-score" aria-live="polite">${auditoryMemoryScoreText()}</span>
@@ -1989,7 +1989,7 @@ function renderLing() {
 function lingOptionMarkup(key) {
   const sound = lingSounds[key];
   return `
-    <button type="button" class="ling-option" data-answer="${key}" aria-label="${sound.label}, como en ${sound.hint}">
+    <button type="button" class="ling-option" data-answer="${key}" aria-label="${sound.label} ${sound.phoneme} · ${sound.hint}">
       <span class="ling-symbol" aria-hidden="true">${stimulusMedia(sound)}</span>
       <strong>${sound.label}</strong>
       <small aria-hidden="true">${sound.phoneme} · ${sound.hint}</small>

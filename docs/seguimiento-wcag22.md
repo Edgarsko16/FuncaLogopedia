@@ -35,7 +35,7 @@ Estado: preparación. La auditoría completa no ha empezado, y este documento no
 | FUN-A11Y-04 | Retirada: reclasificada como **CLI-01**. | — | — | — | — |
 | FUN-A11Y-05 | Retirada: reclasificada como **CLI-02**. | — | — | — | — |
 | FUN-A11Y-06 | El campo «Correo o teléfono» declara `autocomplete="email"` pero admite también un teléfono. Posible incumplimiento, porque el propósito declarado no coincide del todo con el uso. Se confirmará en la auditoría. | 1.3.5 | Baja | Abierta, por confirmar | — |
-| FUN-A11Y-07 | axe-core (comprobación preventiva de M-09, 07/12/2026) marca `label-content-name-mismatch` en botones que genera `script.js`: «Borrar último» de Memoria auditiva tiene el nombre «Borrar el último elemento seleccionado», que no contiene el texto visible, y las opciones de Ling («M, como en mamá») no reproducen el texto visible completo (letra, fonema y ejemplo). Existía ya en `effd602`. Propuesta: que el nombre accesible empiece por el texto visible. Requiere cambiar `script.js`, fuera del alcance de M-09. | 2.5.3 | Media | Abierta, por confirmar en la auditoría | — |
+| FUN-A11Y-07 | M-11 hace que los nombres accesibles de «Borrar último» y de las opciones de Ling empiecen por todo el texto visible. La batería preventiva de axe-core deja de detectar `label-content-name-mismatch` en la portada y los nueve juegos a 1280 y 390 px. | 2.5.3 | Media | Resuelta técnicamente el 11/12/2026; pendiente de validación final con NVDA | M-11 |
 
 ## Tareas fuera de WCAG
 
@@ -122,7 +122,7 @@ Hay 55 criterios aplicables. El 4.1.1 Procesamiento queda obsoleto en WCAG 2.2. 
 | 2.4.11 Foco no oculto (mínimo) | AA | Sin auditar | M-09: recorrido con tabulador a 1280 y 390 px sin elementos tapados por la cabecera fija. M-09.1: la cabecera flotante es fija a todos los anchos; recorrido con tabulador a 320, 390, 768, 1024, 1280 y 1920 px sin elementos tapados (`scroll-padding-top` de 76 o 70 px). |
 | 2.5.1 Gestos del puntero | A | Sin auditar | |
 | 2.5.2 Cancelación del puntero | A | Sin auditar | |
-| 2.5.3 Etiqueta en el nombre | A | Sin auditar | M-09 corrige el enlace de la marca. FUN-A11Y-07 (Ling y «Borrar último»). Revisar los `aria-label` del mapa y de las cartas de Memory. |
+| 2.5.3 Etiqueta en el nombre | A | Comprobación preventiva superada; auditoría formal pendiente | M-09 corrige el enlace de la marca y M-11 corrige Ling y «Borrar último» (FUN-A11Y-07). Axe-core no detecta infracciones. Revisar con NVDA los `aria-label` del mapa y de las cartas de Memory. |
 | 2.5.4 Activación mediante movimiento | A | No aplica (provisional) | No se ha detectado. |
 | 2.5.7 Movimientos de arrastre | AA | No aplica (provisional) | No se ha detectado arrastre. |
 | 2.5.8 Tamaño del objetivo (mínimo) | AA | Sin auditar | M-09: ningún objetivo menor de 24 px (la casilla de privacidad pasa de 22 a 24 px); los enlaces dentro de párrafos están exentos. |

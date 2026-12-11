@@ -1,7 +1,7 @@
 # Estado del proyecto FUNCAUDIO
 
-Actualizado: 10/12/2026
-Fase: **versión experimental en desarrollo** (enfoque decidido el 10/12/2026, ver «Enfoque de desarrollo»). M-01 a M-09.1 están en la rama `integracion-local-remoto` (PR 6). M-08, M-08.1, M-09 y M-09.1 están aprobadas y cerradas técnicamente. M-10 desactiva el formulario y marca la web como experimental para poder publicarla. La fusión del PR 6 espera la aprobación final del responsable. La auditoría WCAG completa, la validación clínica y los requisitos institucionales se abordarán de forma progresiva.
+Actualizado: 11/12/2026
+Fase: **versión experimental en desarrollo** (enfoque decidido el 10/12/2026, ver «Enfoque de desarrollo»). M-01 a M-11 están en la rama `integracion-local-remoto` (PR 6); M-11 está aplicada y verificada en local, aún sin commit. M-08, M-08.1, M-09 y M-09.1 están aprobadas y cerradas técnicamente. M-10 desactiva el formulario y marca la web como experimental para poder publicarla. La fusión del PR 6 espera la aprobación final del responsable. La auditoría WCAG completa, la validación clínica y los requisitos institucionales se abordarán de forma progresiva.
 
 ## Enfoque de desarrollo (decidido el 10/12/2026)
 
@@ -73,6 +73,7 @@ La web funciona con la nueva estructura en local y en la preview de Netlify. Ant
 | M-07 y trabajo de M-08 del 02/12/2026 | Commit `54fe943`, subido el 06/12/2026. |
 | M-08 completa | Aprobada el 06/12/2026. Commit independiente `e7fd9d9`, subido a `origin/integracion-local-remoto`. Netlify: despliegue `6b15ee5eb739abbe7ec532fc`, «Deploy Preview ready!», verificado el 06/12/2026 (ver M-08). |
 | M-10 | Versión experimental: formulario desactivado y avisos. Ver la sección M-10. |
+| M-11 | FUN-A11Y-07 resuelta técnicamente: los nombres accesibles de Ling y «Borrar último» contienen el texto visible. Pruebas locales superadas; falta la validación final con NVDA. |
 | M-09.1 | Aprobada y cerrada técnicamente el 10/12/2026. Commit `4507d36`, más la documentación, subidos a `origin/integracion-local-remoto`. Netlify: despliegue `6b1aac133b34779cbffa5adb`, «Deploy Preview ready!», verificado el 10/12/2026. |
 | M-08.1 y M-09 | Aprobadas el 07/12/2026. Commits independientes `3652e3d` (M-08.1) y `aae6cf0` (M-09), más la documentación, subidos a `origin/integracion-local-remoto`. Netlify: despliegue `6b169ce35e357604fdc9df2c`, «Deploy Preview ready!», verificado el 07/12/2026. |
 | `main` local | Desfasado respecto a `origin/main`. No se usa. |
@@ -319,7 +320,7 @@ El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/segui
 
 - FUN-A11Y-01: resuelta con M-01; pendiente de validación final con NVDA.
 - FUN-A11Y-06: posible incumplimiento de 1.3.5; se confirmará en la auditoría.
-- FUN-A11Y-07: nombres accesibles de Ling y «Borrar último» que no coinciden con el texto visible (2.5.3); por confirmar.
+- FUN-A11Y-07: resuelta técnicamente con M-11; pendiente de validación final con NVDA.
 
 **Técnicas**
 
@@ -348,9 +349,9 @@ El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/segui
 
 ## Decisiones pendientes
 
-1. **Aprobar la fusión del PR 6** y la publicación en producción de la versión experimental (M-01 a M-10).
+1. **Aprobar la fusión del PR 6** y la publicación en producción de la versión experimental (M-01 a M-11).
 2. Revisar en el panel de Netlify el despliegue publicado, los envíos recibidos y la detección de formularios (TEC-09).
-3. Indicar cuándo empieza la auditoría WCAG 2.2 AA completa (incluida FUN-A11Y-07).
+3. Indicar cuándo empieza la auditoría WCAG 2.2 AA completa, incluida la validación final de FUN-A11Y-07 con NVDA.
 4. Recuperar el formulario cuando Funcasor aporte LEG-01 (con envío de prueba, TEC-03).
 5. Decisiones clínicas CLI-01, CLI-02 y CLI-04 con el equipo de logopedia.
 

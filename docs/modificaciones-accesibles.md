@@ -479,7 +479,15 @@ Las imágenes pendientes no se publican: esperan en `recursos/estimulos-pendient
 
 **Hallazgo (TEC-09).** Producción sirve `e7fd9d9` (M-08), con el formulario activo, en lugar de `main`. Al fusionar el PR 6 y publicar `main`, el formulario desaparece de producción. Quedan en el panel de Netlify la revisión de los envíos que pudiera haber y la desactivación de la detección de formularios.
 
-**Pendiente.** LEG-01, LEG-02, LEG-03, LEG-04, TEC-03, TEC-09, CLI-04, FUN-A11Y-07 y la auditoría formal WCAG 2.2 AA.
+**Pendiente tras M-10.** LEG-01, LEG-02, LEG-03, LEG-04, TEC-03, TEC-09, CLI-04, FUN-A11Y-07 y la auditoría formal WCAG 2.2 AA. M-11 resuelve después FUN-A11Y-07 técnicamente, a falta de validación final con NVDA.
+
+## M-11 · Nombres accesibles de Ling y Memoria auditiva
+
+- **Tarea:** FUN-A11Y-07 (WCAG 2.2, criterio 2.5.3 Etiqueta en el nombre).
+- **Archivo:** `public/script.js`.
+- **Cambio:** «Borrar último» conserva ese comienzo en su nombre accesible, y cada opción de Ling incluye en el mismo orden la letra, el fonema y el ejemplo que se ven en la tarjeta.
+- **No cambia:** lógica clínica, estímulos, respuestas, audio, niveles ni puntuaciones.
+- **Verificación local (11/12/2026):** axe-core sin infracciones; HTML CodeSniffer sin errores; objetivos de 24 px, foco, reflow a 320 px, texto al 200 % y movimiento reducido correctos. Los nueve juegos pasan la batería en modo normal, sin conexión y con fallo de audio; el reintento recupera el sonido. Queda pendiente la validación final con NVDA dentro de la auditoría formal.
 
 ## Modificaciones propuestas, no aplicadas
 
