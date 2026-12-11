@@ -212,7 +212,7 @@ const creditsHtml = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Créditos de las imágenes | Logopedia Funcasor</title>
   <meta name="description" content="Autoría y licencias de las fotografías e ilustraciones que se usan en los ejercicios de entrenamiento auditivo.">
-  <link rel="icon" href="images/funcasor.png" type="image/png">
+  <link rel="icon" href="images/favicon-funcasor-f.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>

@@ -3457,6 +3457,21 @@ h4 {
   white-space: normal;
 }
 
+.audio-setup {
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+.audio-setup summary {
+  cursor: pointer;
+  padding-block: 0.5rem;
+}
+
+#speech-rate {
+  max-inline-size: 7rem;
+  min-block-size: 44px;
+}
+
 .game-shell [hidden] {
   display: none;
 }

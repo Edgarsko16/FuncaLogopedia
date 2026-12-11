@@ -86,8 +86,10 @@ const url = process.env.FUNCAUDIO_URL || "http://127.0.0.1:5173/";
         memoryGameState.speakOnFlip = false;
         renderGame();
         const second = memoryGameState.cards.findIndex(card => card.word !== memoryGameState.cards[0].word);
-        flipMemoryCard(0);
-        flipMemoryCard(second);
+        // El arnés de plazos parte de pistas ya validadas en modo escucha.
+        // La reproducción y el reintento de esa modalidad tienen su propia batería.
+        revealMemoryCard(0);
+        revealMemoryCard(second);
         flipMemoryCard(memoryGameState.cards.findIndex((_, i) => i !== 0 && i !== second));
       }, mode);
       const cards = page.locator(".memory-card.is-flipped");

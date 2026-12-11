@@ -12,7 +12,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Logopedia Funcasor | Rehabilitación auditiva en Canarias">
   <meta name="twitter:description" content="Atención logopédica presencial y online en Tenerife, Gran Canaria y La Palma.">
-  <link rel="icon" href="images/funcasor.png" type="image/png">
+  <link rel="icon" href="images/favicon-funcasor-f.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
@@ -218,6 +218,22 @@
         <p class="game-instruction" id="game-instruction">Pulsa reproducir y decide si hay sonido o silencio.</p>
         <div class="listening-conditions" role="group" aria-labelledby="listening-conditions-title">
           <p class="listening-conditions-title" id="listening-conditions-title">Prepara la sesión</p>
+          <details class="audio-setup">
+            <summary>Comprobar sonido y voz</summary>
+            <div class="game-actions">
+              <button type="button" id="test-sound">Probar sonido</button>
+              <span id="sound-ready" role="status">Activación de audio pendiente.</span>
+              <span id="asset-ready" role="status">Preparando recursos de audio…</span>
+              <button type="button" id="retry-assets" hidden>Reintentar preparación</button>
+              <button type="button" id="test-voice">Probar voz</button>
+              <span id="voice-ready" role="status">Voz sin comprobar</span>
+              <span id="voice-catalog" role="status">Buscando voces en español…</span>
+              <label class="level-control">Voz en español <select id="spanish-voice"></select></label>
+              <label class="level-control">Velocidad de habla
+                <input id="speech-rate" type="number" min="0.5" max="1.2" step="0.01" value="0.82">
+              </label>
+            </div>
+          </details>
           <label class="level-control" id="advance-setting">Avance entre ejercicios
             <select id="advance-delay">
               <option value="manual">Manual</option>
@@ -261,6 +277,7 @@
         <div class="game-actions" id="round-continuation" hidden>
           <button type="button" id="next-exercise" hidden>Siguiente ejercicio</button>
           <button type="button" id="hide-memory-cards" hidden>Ocultar cartas</button>
+          <button type="button" id="retry-memory-voice" hidden>Repetir pista de la carta</button>
         </div>
         <div class="playback-tools"><label for="exercise-volume">Volumen del audio</label><input id="exercise-volume" type="range" min="0" max="100" value="70"><span id="playback-status" aria-live="polite">Audio detenido</span></div>
       </div>
