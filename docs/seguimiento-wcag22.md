@@ -101,7 +101,7 @@ Hay 55 criterios aplicables. El 4.1.1 Procesamiento queda obsoleto en WCAG 2.2. 
 | 1.4.5 Imágenes de texto | AA | Cumple | No se usan imágenes para presentar texto, salvo el logotipo como elemento de marca. |
 | 1.4.10 Reajuste del texto (reflow) | AA | Cumple | Sin desbordamiento horizontal a 320 px en portada y nueve juegos; tablas de créditos dentro de regiones desplazables y enfocables. |
 | 1.4.11 Contraste no textual | AA | Sin auditar | M-09: bordes de controles (#6b7785) y tarjetas (#818d99) de 3:1 o más; foco en #b82266. |
-| 1.4.12 Espaciado del texto | AA | Sin auditar | |
+| 1.4.12 Espaciado del texto | AA | En seguimiento | FUN-A11Y-10 corregida en M-13 y verificada automáticamente en seis anchos. Revisar visualmente el contenido de los controles nativos. |
 | 1.4.13 Contenido con hover o foco | AA | Sin auditar | |
 
 ### 2. Operable
@@ -111,7 +111,7 @@ Hay 55 criterios aplicables. El 4.1.1 Procesamiento queda obsoleto en WCAG 2.2. 
 | 2.1.1 Teclado | A | Cumple | Todos los controles son enlaces, botones o campos nativos. Baterías de juegos y cabecera completadas con teclado. |
 | 2.1.2 Sin trampas para el foco | A | Cumple | El recorrido entra y sale de todos los componentes; Escape cierra el menú y devuelve el foco. |
 | 2.1.4 Atajos de teclado de un solo carácter | A | No aplica | No se implementan atajos de teclado. |
-| 2.2.1 Tiempo ajustable | A | En seguimiento | FUN-A11Y-08: revisar avance automático y ocultación temporizada de cartas. |
+| 2.2.1 Tiempo ajustable | A | En seguimiento | M-14 ofrece avance sin límite y ocultación manual como ajustes independientes. Pruebas de plazos superadas. |
 | 2.2.2 Pausar, detener, ocultar | A | Cumple | No hay movimiento automático continuo. Las transiciones breves se anulan con `prefers-reduced-motion`. |
 | 2.3.1 Umbral de tres destellos o menos | A | Cumple | No hay destellos ni cambios luminosos rápidos. |
 | 2.4.1 Evitar bloques | A | Cumple | Primer enlace «Saltar al contenido» visible al foco; lleva al `<main tabindex="-1">`. |
@@ -153,6 +153,42 @@ Hay 55 criterios aplicables. El 4.1.1 Procesamiento queda obsoleto en WCAG 2.2. 
 |---|---|---|---|
 | 4.1.2 Nombre, función, valor | A | Sin auditar | Uso de `aria-pressed` en fases, islas y opciones, sincronizado entre la línea de tiempo y el selector. M-09.1: botón «Menú» con `aria-expanded` y `aria-controls`; `aria-current` en la sección visible. |
 | 4.1.3 Mensajes de estado | AA | Sin auditar | El feedback y las puntuaciones usan `aria-live`; los errores del formulario no son región viva y se anuncian al recibir el foco. |
+
+## Segunda pasada local (11/12/2026, `fcb4ff7`)
+
+Alcance: portada, créditos y panel de los nueve juegos. Se aplicó la [recomendación WCAG 2.2 del W3C](https://www.w3.org/TR/WCAG22/). Los resultados siguientes complementan la matriz. Los criterios con validación pendiente permanecen abiertos.
+
+| Criterios | Evidencia automatizada en Chrome | Revisión manual pendiente |
+|---|---|---|
+| 1.4.3 Contraste de texto | Axe, en Comprensión a 1280 px, no detectó infracciones en reposo, hover y foco del botón de reproducción, ni con feedback de acierto y reintento. Dejó elementos sin evaluar, entre ellos portada, fases y controles sobre fondos compuestos. Cálculo de colores sólidos: blanco sobre rosa normal 4,95:1 y en hover/foco 6,07:1. Feedback de acierto 5,53:1 y reintento 5,88:1. | Medir fondos compuestos y comprobar estados pulsados, seleccionados, visitados y deshabilitados en todos los controles. Los controles inactivos están exentos del mínimo, pero conviene comprobar su legibilidad. |
+| 1.4.11 Contraste no textual | Borde estándar sobre blanco: 4,56:1. Anillo de foco sobre blanco: 6,07:1. En `forced-colors` se aplicó un contorno sólido a la fase seleccionada. | Comprobar contraste con los fondos adyacentes reales y distinguir selección, foco, desactivación, iconos y marcas de las cartas. Probar temas de contraste nativos de Windows. |
+| 1.4.12 Espaciado de texto, relacionado con 1.4.10 | Se aplicaron los cuatro ajustes simultáneos: interlínea 1,5, margen inferior de párrafo 2 em, letras 0,12 em y palabras 0,16 em. A 320 px la portada llegó a 350 px de ancho en los nueve juegos con colores normales y forzados. El botón de reinicio y partes del panel quedaron fuera del ancho inicial. Créditos a 320 px y ambas páginas a 1280 px no desbordaron el documento. | FUN-A11Y-10, posible barrera. Confirmar pérdida o dificultad de uso en móvil real. Propuesta: permitir que la cabecera y los controles reduzcan su ancho y que sus etiquetas se ajusten, y repetir el recorrido completo antes de cerrar. |
+| 2.4.3, 2.4.7 y 2.4.11 Foco | Tab y Enter activaron «Saltar al contenido» en las dos páginas. Recorrido de la portada inicial a 320 y 1280 px, con 47 y 51 paradas respectivamente, en colores normales y forzados: todos los elementos tuvieron contorno o sombra computados. El comprobador del punto central solo señaló el enlace de salto y requiere revisión visual de su transición. | Activar una fase desplaza a juegos y conserva el foco en el botón de origen, confirmado en el navegador y en el código. Posible discontinuidad (2.4.3). Verificar Tab/Mayús+Tab y NVDA tras elegir fase, responder, cambiar nivel y reiniciar. Si se confirma, proponer mover el foco al encabezado del juego solo al activar una fase que desplaza la vista. |
+
+### FUN-A11Y-08. Tiempos y mensajes de estado
+
+**Prueba automatizada:** Chrome con reloj virtual detenido y llamadas a los manejadores existentes. En Detección, el mensaje seguía en el DOM a 2.199 ms y desapareció al llegar a 2.200 ms. En Memory, dos cartas distintas seguían visibles a 1.399 ms en imagen-palabra y a 1.999 ms en escucha. Se ocultaron al siguiente milisegundo. El mensaje «No son pareja» siguió en el DOM tras ocultarse las cartas.
+
+**Inspección manual del código:** `lockAnswerAndScheduleNext` regenera la ronda y `renderGame` vacía el feedback. Los reintentos permanecen hasta una interacción que los sustituye o borra. `#feedback` usa `aria-live="polite"`. La presencia del texto en el DOM permite medir su duración, pero no verifica su anuncio. Queda por escuchar con NVDA si se anuncian íntegramente los mensajes, incluidos los cambios de nivel, si compiten con la puntuación y la voz del ejercicio, y dónde queda el foco después de avanzar. 2.2.1 sigue en seguimiento y 4.1.3 queda pendiente de prueba con NVDA.
+
+**Valoración terapéutica para discutir con logopedia:** el intervalo posterior al acierto limita el tiempo para leer, escuchar y comentar el resultado. En Memory, el tiempo de exposición a las cartas también puede formar parte de la dificultad. Un límite fijo puede añadir una exigencia de velocidad a la tarea y afectar de forma distinta a personas con diferentes ritmos de procesamiento. Documentar si el tiempo es esencial para el objetivo de cada modalidad antes de aplicar una excepción de 2.2.1.
+
+**Propuesta para aprobación:** ofrecer «Siguiente ejercicio» con feedback persistente hasta la activación como primera opción a valorar. Si el profesional necesita un ritmo regular, permitir configurar el avance automático en sesión y ofrecer una modalidad sin límite de tiempo. Tratar Memory como ajuste independiente: valorar ocultación manual o duración configurable y validar cómo incide en la dificultad antes de elegir valores. Con NVDA, probar el anuncio completo sin interrupciones y el paso a la siguiente ronda con teclado, incluidas respuestas consecutivas y mensajes largos.
+
+## Verificación local de M-13 y M-14
+
+- **1.4.12, FUN-A11Y-10:** corrección comprobada en Chrome. Sin desbordamiento de página ni controles del panel fuera del viewport a 320, 390, 768, 1024, 1280 y 1920 px con los cuatro ajustes simultáneos en los nueve juegos. Se conservan arriba los resultados previos a la corrección.
+- **2.2.1 y 4.1.3, FUN-A11Y-08:** reloj virtual para los plazos de avance y ocultación, espera manual, persistencia en DOM, bloqueo de respuestas duplicadas y de la tercera carta. El anuncio completo, el orden respecto de la voz del ejercicio y la experiencia con NVDA quedan en seguimiento.
+- **2.4.3, 2.4.7 y 2.4.11:** activación de fase por teclado enfoca el título. El avance manual enfoca reproducción y la ocultación manual devuelve el foco a la segunda carta. Queda el recorrido manual completo con Tab/Mayús+Tab, zoom real, cabecera fija y NVDA.
+- **1.4.3 y 1.4.11:** el muestreo de axe en Memory, incluido hover, foco, desactivación y mensajes, no detectó infracciones. Dejó 54 nodos para inspección (fondos compuestos entre ellos). El estado seleccionado de Memory estaba presente en la vista, pero falta un inventario visual completo de estados y componentes. Los colores forzados se emularon en Chrome. Falta validar con los temas de contraste nativos de Windows.
+- **Regresión automatizada:** nueve juegos en modo normal, sin conexión simulada y con fallos de audio, con recuperación tras reintento. Los casos con voz sintética usan una simulación. 65 imágenes cargadas, sin saltos medidos (CLS 0), y fallback sin símbolos vacíos en los casos probados. Axe y HTML CodeSniffer sin infracciones ni errores en la batería general. Sus comprobaciones de tamaño de objetivo, foco, reflow, texto al 200 % y movimiento reducido tampoco reportaron incidencias.
+
+### Revisión de cierre del 11/12/2026
+
+- **Automatizada:** `temporizacion.cjs` pasó también al reprogramar el avance en plena espera, reiniciar Ling y cambiar de nivel en Comprensión. Se comprobó que la ronda nueva no se vuelve a regenerar cuando vence el plazo anterior. La batería de audio de los nueve juegos volvió a pasar en modo normal. Usa voz sintética simulada. La incidencia del 10/12 no tiene pasos de reproducción en los documentos revisados y queda pendiente en el dispositivo y la salida de audio de la sesión.
+- **Visual:** revisión de captura móvil del avance manual. La configuración, el feedback y la continuación son legibles y se organizan en una columna. La captura larga del elemento incluye la cabecera fija superpuesta por la posición de desplazamiento de la captura. El comportamiento de foco bajo la cabecera se verifica en navegación interactiva.
+- **Inventario para completar la inspección:** controles de navegación y juego en reposo, hover, foco, pulsación, selección y desactivación; enlaces visitados; reproducción y espera de respuesta; acierto, reintento y error de audio; cartas boca abajo, giradas, emparejadas y bloqueadas. Para los nodos pendientes de axe, recuperar su selector en la misma vista y estado, medir el peor fondo compuesto bajo el texto y comprobar bordes e indicadores contra el color adyacente. Registrar cociente y captura por estado. La revisión de los 54 nodos sigue abierta.
+- **Validación humana pendiente:** zoom real, recorrido completo con teclado, temas nativos y anuncios de NVDA según el [protocolo guiado](protocolo-nvda-alto-contraste.md). No se da por cerrada la conformidad.
 
 ## Plan de auditoría
 

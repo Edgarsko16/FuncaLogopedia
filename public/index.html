@@ -208,7 +208,7 @@
         <div class="game-header">
           <div>
             <p class="panel-kicker" id="game-kicker">Erber · Detección</p>
-            <h3 id="game-title">Presencia o ausencia de sonido</h3>
+            <h3 id="game-title" tabindex="-1">Presencia o ausencia de sonido</h3>
           </div>
           <button type="button" class="icon-button" id="reset-game" aria-label="Reiniciar ejercicio">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h7a5 5 0 1 1-4.6 7H7.2a7 7 0 1 0 1.6-7H5l3-3 3 3H7Z"/></svg>
@@ -217,7 +217,24 @@
         <p class="game-description" id="game-description">La persona aprende a advertir la presencia o ausencia de sonido.</p>
         <p class="game-instruction" id="game-instruction">Pulsa reproducir y decide si hay sonido o silencio.</p>
         <div class="listening-conditions" role="group" aria-labelledby="listening-conditions-title">
-          <p class="listening-conditions-title" id="listening-conditions-title">Condiciones de escucha</p>
+          <p class="listening-conditions-title" id="listening-conditions-title">Prepara la sesión</p>
+          <label class="level-control" id="advance-setting">Avance entre ejercicios
+            <select id="advance-delay">
+              <option value="manual">Manual</option>
+              <option value="2200">Automático · 2,2 s</option>
+              <option value="5000">Automático · 5 s</option>
+              <option value="10000">Automático · 10 s</option>
+            </select>
+          </label>
+          <label class="level-control" id="memory-exposure-setting" hidden>Ocultación de cartas
+            <select id="memory-exposure">
+              <option value="original">Tiempo original del modo</option>
+              <option value="3000">3 segundos</option>
+              <option value="5000">5 segundos</option>
+              <option value="10000">10 segundos</option>
+              <option value="manual">Manual</option>
+            </select>
+          </label>
           <label class="level-control">
             Ruido de fondo
             <select id="noise-level" aria-describedby="noise-note">
@@ -240,7 +257,11 @@
         </div>
         <div class="game-stage" id="game-stage"></div>
         <div class="game-actions" id="game-actions"></div>
-        <p class="feedback" id="feedback" aria-live="polite"></p>
+        <p class="feedback" id="feedback" aria-live="polite" aria-atomic="true"></p>
+        <div class="game-actions" id="round-continuation" hidden>
+          <button type="button" id="next-exercise" hidden>Siguiente ejercicio</button>
+          <button type="button" id="hide-memory-cards" hidden>Ocultar cartas</button>
+        </div>
         <div class="playback-tools"><label for="exercise-volume">Volumen del audio</label><input id="exercise-volume" type="range" min="0" max="100" value="70"><span id="playback-status" aria-live="polite">Audio detenido</span></div>
       </div>
     </section>

@@ -3,6 +3,10 @@
 Actualizado: 11/12/2026
 Fase: **versión experimental en desarrollo** (enfoque decidido el 10/12/2026, ver «Enfoque de desarrollo»). M-01 a M-11 están en la rama `integracion-local-remoto` (PR 6); M-11 está en el commit `b57a1b8`. M-12 está aplicada y verificada en local, aún sin commit. La auditoría WCAG 2.2 AA local está en curso. La validación clínica y los requisitos institucionales se abordarán de forma progresiva.
 
+M-12 quedó registrada en `fcb4ff7`, base de la [segunda pasada local WCAG](docs/seguimiento-wcag22.md#segunda-pasada-local-11122026-fcb4ff7). Se confirmó el comportamiento de los temporizadores (FUN-A11Y-08) y se detectó desbordamiento al ampliar el espaciado a 320 px (FUN-A11Y-10). Pendientes la revisión visual completa, el contraste nativo de Windows y NVDA. Las propuestas requieren aprobación antes de implementarse.
+
+M-13 (espaciado y foco) y M-14 (avance y ocultación configurables) recibieron aprobación técnica el 11/12/2026. El avance manual es el predeterminado. Memory conserva el tiempo original como opción inicial. `origin/main` avanzó a `43904ec` con M-01 a M-10. Netlify producción respondió 200, mostró la etiqueta experimental y no mostró los ajustes de M-14. La integración de M-11 a M-14 queda a la espera de aprobación final. Véanse la [verificación local](docs/seguimiento-wcag22.md#verificación-local-de-m-13-y-m-14) y el [protocolo de pruebas en Windows](docs/protocolo-nvda-alto-contraste.md).
+
 ## Enfoque de desarrollo (decidido el 10/12/2026)
 
 FUNCAUDIO es un proyecto experimental que el responsable desarrolla personalmente y usa como herramienta de apoyo en sus sesiones de logopedia. Cuando sea suficientemente maduro, se presentará oficialmente a Funcasor para su valoración.

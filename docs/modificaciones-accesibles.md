@@ -497,6 +497,23 @@ Las imágenes pendientes no se publican: esperan en `recursos/estimulos-pendient
 - **Cambio:** se elimina el `lang="en"` fijo de los enlaces a archivos originales. Los nombres propios de archivo pueden estar en distintos idiomas y se conservan completos para acreditar su procedencia, sin declarar un idioma incorrecto.
 - **Verificación local (11/12/2026):** banco válido (90 conceptos y 127 usos); página regenerada; axe-core sin infracciones; HTML CodeSniffer sin errores; objetivos, foco, reflow a 320 px, texto al 200 % y movimiento reducido correctos.
 
+## M-13 · Espaciado, foco y colores forzados
+
+Aprobación técnica del 11/12/2026. CSS registrado en `c1dcfc8`. El enfoque del título desde una fase comparte el código de transición de M-14.
+
+- FUN-A11Y-10. El panel puede reducir su ancho sin expandir la columna ni sacar controles del área visible. Las etiquetas y botones pueden redistribuirse. La cabecera de escritorio también permite el ajuste de texto bajo espaciado ampliado.
+- Las fases de Erber enfocan el título del ejercicio al llevar a la sección de juegos. En colores forzados, los selectores recuperan la flecha nativa y el foco usa un color del sistema.
+- Verificación en Chrome con seis anchos de 320 a 1920 px, los nueve juegos y los cuatro ajustes de 1.4.12 simultáneos, con y sin colores forzados. La comprobación de tema nativo y NVDA sigue pendiente.
+
+## M-14 · Avance entre ejercicios y exposición en Memory
+
+Aprobación técnica del 11/12/2026. La revisión de cierre verificó la cancelación al reiniciar, cambiar de nivel, cambiar de juego y sustituir un plazo pendiente.
+
+- FUN-A11Y-08. «Prepara la sesión» ofrece avance manual por defecto o automático a 2,2, 5 y 10 s. En manual el mensaje se mantiene hasta avanzar o iniciar otra acción pertinente. El botón «Siguiente ejercicio» lleva el foco a la reproducción de la nueva ronda.
+- Memory ofrece los plazos originales (1,4 s y 2 s en escucha), 3, 5 o 10 s, y ocultación manual. Se mantiene el bloqueo de la tercera carta hasta resolver la pareja. Las preferencias duran mientras la página está abierta.
+- Los temporizadores se cancelan al cambiar de ronda o juego. Cambiar una preferencia mientras hay una transición pendiente aplica el nuevo plazo desde el cambio. El anuncio de feedback con NVDA sigue pendiente.
+- Evidencia local en `recursos/m09-trabajo/temporizacion.cjs`. Las capturas se guardan bajo `recursos/m09-trabajo/capturas/m13-m14/`.
+
 ## Modificaciones propuestas, no aplicadas
 
 - **Apoyos visuales configurables en Detección** (CLI-01). Pendiente de decisión terapéutica.

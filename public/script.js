@@ -510,6 +510,23 @@ const islandPanel = document.querySelector("#island-panel");
 const rehabDetail = document.querySelector("#rehab-detail");
 const gameKicker = document.querySelector("#game-kicker");
 const gameTitle = document.querySelector("#game-title");
+const advanceDelay = document.querySelector("#advance-delay");
+const memoryExposure = document.querySelector("#memory-exposure");
+const continuation = document.querySelector("#round-continuation");
+const nextExercise = document.querySelector("#next-exercise");
+const hideMemoryCards = document.querySelector("#hide-memory-cards");
+let pendingMemoryCards = [];
+
+advanceDelay.addEventListener("change", scheduleAdvance);
+memoryExposure.addEventListener("change", scheduleMemoryHide);
+nextExercise.addEventListener("click", advanceRound);
+hideMemoryCards.addEventListener("click", concealMemoryCards);
+
+function updateContinuation() {
+  nextExercise.hidden = !answerLocked || advanceDelay.value !== "manual";
+  hideMemoryCards.hidden = !pendingMemoryCards.length || memoryExposure.value !== "manual";
+  continuation.hidden = nextExercise.hidden && hideMemoryCards.hidden;
+}
 const gameInstruction = document.querySelector("#game-instruction");
 const gameStage = document.querySelector("#game-stage");
 const gameActions = document.querySelector("#game-actions");
@@ -590,6 +607,7 @@ contactForm?.addEventListener("change", (event) => {
 document.querySelectorAll(".phase").forEach((button) => {
   button.addEventListener("click", () => {
     setGame(button.dataset.game);
+    gameTitle.focus({ preventScroll: true });
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.querySelector("#juegos").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
   });
@@ -654,6 +672,8 @@ function setGame(game) {
 }
 
 function renderGame() {
+  const active = document.activeElement;
+  const restoreFocus = gameActions.contains(active) || gameStage.contains(active);
   renderVersion += 1;
   clearAdvanceTimer();
   stopPlayback();
@@ -667,6 +687,9 @@ function renderGame() {
   currentRetryFeedback = retryFeedback;
   currentTaskLevel = null;
   clearMemoryFlipBackTimer();
+  document.querySelector("#advance-setting").hidden = currentGame === "memory";
+  document.querySelector("#memory-exposure-setting").hidden = currentGame !== "memory";
+  updateContinuation();
   setFeedback("");
 
   const renderers = {
@@ -682,6 +705,11 @@ function renderGame() {
   };
   renderers[currentGame]();
   updateGameControls();
+  if (restoreFocus) focusRoundStart();
+}
+
+function focusRoundStart() {
+  (gameActions.querySelector("[data-play]") || gameStage.querySelector("[data-memory-card]") || gameTitle).focus();
 }
 
 function renderDetection() {
@@ -1481,18 +1509,38 @@ function updateAuditoryMemoryControls() {
 }
 
 function lockAnswerAndScheduleNext() {
+  if (answerLocked) return;
+  const active = document.activeElement;
+  const moveFocus = gameActions.contains(active) || gameStage.contains(active);
   answerLocked = true;
   advanceExerciseLevel();
+  scheduleAdvance();
+  if (moveFocus) {
+    (nextExercise.hidden ? gameTitle : nextExercise).focus();
+  }
   updateGameControls();
+}
+
+function advanceRound() {
+  if (!answerLocked) return;
+  const active = document.activeElement;
+  const restoreFocus = continuation.contains(active) || active === gameTitle;
+  renderGame();
+  if (restoreFocus) focusRoundStart();
+}
+
+function scheduleAdvance() {
   clearAdvanceTimer();
+  updateContinuation();
+  if (!answerLocked || advanceDelay.value === "manual") return;
 
   const renderStamp = renderVersion;
   advanceTimer = window.setTimeout(() => {
     advanceTimer = null;
     if (renderStamp === renderVersion) {
-      renderGame();
+      advanceRound();
     }
-  }, 2200);
+  }, Number(advanceDelay.value));
 }
 
 function advanceExerciseLevel() {
@@ -2510,20 +2558,34 @@ function flipMemoryCard(index) {
   } else {
     state.locked = true;
     setFeedback("No son pareja. Recuerda dónde estaban y vuelve a intentarlo.", "retry");
-    const renderStamp = renderVersion;
-    state.flipBackTimer = window.setTimeout(() => {
-      state.flipBackTimer = null;
-      if (renderStamp !== renderVersion) {
-        return;
-      }
-      flippedIndexes.forEach((cardIndex) => {
-        state.cards[cardIndex].flipped = false;
-        updateMemoryCard(cardIndex);
-      });
-      state.locked = false;
-    }, state.mode === "listening" ? 2000 : 1400);
+    pendingMemoryCards = flippedIndexes;
+    scheduleMemoryHide();
   }
   updateMemoryScore();
+}
+
+function scheduleMemoryHide() {
+  window.clearTimeout(memoryGameState.flipBackTimer);
+  memoryGameState.flipBackTimer = null;
+  updateContinuation();
+  if (!pendingMemoryCards.length || memoryExposure.value === "manual") return;
+  const originalDelay = memoryGameState.mode === "listening" ? 2000 : 1400;
+  const delay = memoryExposure.value === "original" ? originalDelay : Number(memoryExposure.value);
+  memoryGameState.flipBackTimer = window.setTimeout(concealMemoryCards, delay);
+}
+
+function concealMemoryCards() {
+  if (!pendingMemoryCards.length) return;
+  const cards = pendingMemoryCards;
+  const restoreFocus = document.activeElement === hideMemoryCards;
+  pendingMemoryCards = [];
+  cards.forEach((index) => {
+    memoryGameState.cards[index].flipped = false;
+    updateMemoryCard(index);
+  });
+  memoryGameState.locked = false;
+  scheduleMemoryHide();
+  if (restoreFocus) gameStage.querySelector(`[data-memory-card="${cards[1]}"]`).focus();
 }
 
 function speakMemoryWord(word) {
@@ -2566,6 +2628,7 @@ function updateMemoryScore() {
 }
 
 function clearMemoryFlipBackTimer() {
+  pendingMemoryCards = [];
   if (memoryGameState.flipBackTimer !== null) {
     window.clearTimeout(memoryGameState.flipBackTimer);
     memoryGameState.flipBackTimer = null;
