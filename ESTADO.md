@@ -1,11 +1,13 @@
 # Estado del proyecto FUNCAUDIO
 
 Actualizado: 11/12/2026
-Fase: **versión experimental en desarrollo** (enfoque decidido el 10/12/2026, ver «Enfoque de desarrollo»). M-01 a M-11 están en la rama `integracion-local-remoto` (PR 6); M-11 está en el commit `b57a1b8`. M-12 está aplicada y verificada en local, aún sin commit. La auditoría WCAG 2.2 AA local está en curso. La validación clínica y los requisitos institucionales se abordarán de forma progresiva.
+Fase: **versión experimental en desarrollo**. M-01 a M-10 se integraron mediante el PR 6. El cierre técnico y la publicación de M-11 a M-16 y del favicon del [PR 7](https://github.com/Edgarsko16/FuncaLogopedia/pull/7) se aprobaron el 11/12/2026. La auditoría WCAG 2.2 AA, la validación con NVDA, la validación clínica y la comprobación acústica en el equipo de la sesión siguen abiertas.
 
 M-12 quedó registrada en `fcb4ff7`, base de la [segunda pasada local WCAG](docs/seguimiento-wcag22.md#segunda-pasada-local-11122026-fcb4ff7). Se confirmó el comportamiento de los temporizadores (FUN-A11Y-08) y se detectó desbordamiento al ampliar el espaciado a 320 px (FUN-A11Y-10). Pendientes la revisión visual completa, el contraste nativo de Windows y NVDA. Las propuestas requieren aprobación antes de implementarse.
 
 M-13 (espaciado y foco) y M-14 (avance y ocultación configurables) recibieron aprobación técnica el 11/12/2026. El avance manual es el predeterminado. Memory conserva el tiempo original como opción inicial. `origin/main` avanzó a `43904ec` con M-01 a M-10. Netlify producción respondió 200, mostró la etiqueta experimental y no mostró los ajustes de M-14. La integración de M-11 a M-14 queda a la espera de aprobación final. Véanse la [verificación local](docs/seguimiento-wcag22.md#verificación-local-de-m-13-y-m-14) y el [protocolo de pruebas en Windows](docs/protocolo-nvda-alto-contraste.md).
+
+M-15 incorpora precarga progresiva silenciosa, activación por gesto y reintentos sin puntuación. M-16 conserva las voces del dispositivo con preferencia por Helena, Laura y Pablo. Piper y Kokoro quedan como archivo del [piloto interno](recursos/m16-trabajo/README.md). El favicon usa la «F» de la cabecera. La causa del incidente del 10/12/2026 sigue abierta. El formulario continúa retirado y se mantiene el aviso experimental.
 
 ## Enfoque de desarrollo (decidido el 10/12/2026)
 
@@ -70,7 +72,7 @@ La web funciona con la nueva estructura en local y en la preview de Netlify. Ant
 | Elemento | Estado |
 |---|---|
 | Rama de trabajo | `integracion-local-remoto` |
-| Pull request | PR 6 hacia `main`: abierto, comprobaciones correctas, sin conflictos. Sin revisión ni fusión. **No se fusiona** mientras falte LEG-01 (ver más abajo). |
+| Pull requests | PR 6 integrado. PR 7 aprobado para integración y publicación experimental tras verificar la preview. LEG-01 sigue abierto para una eventual recuperación del formulario. |
 | Cambios M-01 a M-05 | Commit `43cd87f`, subido a `origin/integracion-local-remoto` el 02/12/2026. |
 | Resultados de la preview | Commit `a1441b1` (documentación), subido el 02/12/2026. Netlify: «Deploy Preview ready!» y tres comprobaciones neutrales. |
 | M-06 y estudio de estímulos | Commit `5563eb5`, subido el 02/12/2026. |
@@ -356,7 +358,7 @@ El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/segui
 
 ## Decisiones pendientes
 
-1. **Aprobar la fusión del PR 6** y la publicación en producción de la versión experimental (M-01 a M-12).
+1. Verificar la publicación autorizada del PR 7 y mantener la versión experimental sin formulario.
 2. Revisar en el panel de Netlify el despliegue publicado, los envíos recibidos y la detección de formularios (TEC-09).
 3. Indicar cuándo empieza la auditoría WCAG 2.2 AA completa, incluida la validación final de FUN-A11Y-07 con NVDA.
 4. Recuperar el formulario cuando Funcasor aporte LEG-01 (con envío de prueba, TEC-03).

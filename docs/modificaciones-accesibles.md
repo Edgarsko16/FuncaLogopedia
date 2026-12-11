@@ -514,6 +514,28 @@ Aprobación técnica del 11/12/2026. La revisión de cierre verificó la cancela
 - Los temporizadores se cancelan al cambiar de ronda o juego. Cambiar una preferencia mientras hay una transición pendiente aplica el nuevo plazo desde el cambio. El anuncio de feedback con NVDA sigue pendiente.
 - Evidencia local en `recursos/m09-trabajo/temporizacion.cjs`. Las capturas se guardan bajo `recursos/m09-trabajo/capturas/m13-m14/`.
 
+## M-15 · Fiabilidad de audio y preparación de sesión
+
+Aprobada para cierre técnico y publicación experimental el 11/12/2026.
+
+- Implementada localmente para revisión. AudioContext se inicia desde una interacción y debe estar en `running`. Una reproducción nueva invalida el intento anterior antes de preparar el audio. Una interrupción cancela sonido y ruido, y un fallo deja las respuestas deshabilitadas hasta repetir con éxito.
+- Memory de escucha conserva una sola carta pendiente, boca abajo y sin movimiento. La repetición de su pista usa la misma carta. El movimiento se registra con dos cartas cuyas pistas terminaron. Se mantienen los plazos configurados de M-14 una vez resuelta la pareja.
+- «Prepara la sesión» incluye pruebas voluntarias de sonido y voz, selección de voz española y velocidad inicial 0,82. La prueba completada solicita confirmar que se ha oído. Se prefiere una voz local y se refresca el catálogo con `voiceschanged`.
+- Baterías locales: nueve juegos en normal, sin conexión simulada y con fallo de recursos; suspensión, cierre, reintento, fallo del ruido, catálogo que se llena y recuperación de Memory en `audio-fiabilidad.cjs`; plazos, puntuación y espaciado en `temporizacion.cjs`; 65 imágenes con fallback; axe-core y HTML CodeSniffer. La voz en las pruebas funcionales está simulada. La causa de la incidencia real del 10/12 sigue abierta.
+
+## M-16 · Selección de voces del dispositivo
+
+Aprobada para cierre técnico y publicación experimental el 11/12/2026.
+
+- 19 estímulos reales, dos juegos de muestras pregeneradas (DaveFX y Dora) y comparación con el catálogo de voz del navegador. Se ejecuta localmente y sus WAV se excluyen de Git y de `public/`.
+- Decisión tras la escucha: mantener Helena, Laura y Pablo y el selector de voces españolas del dispositivo. Si faltan se informa en el panel. Si desaparece la voz seleccionada, se conserva su selección como no disponible y se pide reintentar con una elección expresa. El intento conserva la voz y la velocidad iniciales durante las secuencias. Se descartan Piper, Kokoro, grabaciones propias y servicios de pago. No se generará un banco externo en esta fase. El [piloto interno](../recursos/m16-trabajo/README.md) conserva la evidencia. Ling sigue con sus sonidos actuales.
+
+## Cierre local de M-15 · Precarga y favicon
+
+- Precarga silenciosa en dos colas asíncronas. Se priorizan murmullo, sonidos cortos y los buffers de Ling. Las peticiones comparten su promesa por URL y un fallo deja el recurso disponible para reintento. Los 12 originales suman 15.120.457 bytes y, en Chrome, sus buffers decodificados ocupan 43.983.000 bytes. El contexto offline no emite sonido ni desbloquea el contexto de salida.
+- «Empezar ejercicios» y los selectores de fase o juego intentan activar el audio con el gesto real. Se comparte `resume()` por contexto y se exige estado `running`. Preparación, activación, voz y prueba audible tienen estados separados. Si falla la lluvia se invalida el intento, sin sustituirla por otro ruido.
+- Favicon SVG en portada, créditos y su generador. Se reutilizó la geometría y los colores muestreados de la marca de cabecera, con base blanca y un nombre de recurso nuevo para independizarlo de la caché del icono anterior. La portada, la cabecera y Memory conservan sus gráficos.
+
 ## Modificaciones propuestas, no aplicadas
 
 - **Apoyos visuales configurables en Detección** (CLI-01). Pendiente de decisión terapéutica.
