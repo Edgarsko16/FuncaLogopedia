@@ -1,7 +1,7 @@
 # Registro de modificaciones
 
 Proyecto: FUNCAUDIO (Servicio de Logopedia de Funcasor)
-Actualizado: 10/12/2026
+Actualizado: 11/12/2026
 
 Cada modificación se identifica como `M-XX`, con numeración correlativa que no se reutiliza. Se enlaza con las incidencias `FUN-A11Y-XX` y con las tareas `TEC`, `LEG` y `CLI` de [`seguimiento-wcag22.md`](seguimiento-wcag22.md).
 
@@ -483,11 +483,19 @@ Las imágenes pendientes no se publican: esperan en `recursos/estimulos-pendient
 
 ## M-11 · Nombres accesibles de Ling y Memoria auditiva
 
+- **Estado:** aplicada, verificada y subida el 11/12/2026 (commit `b57a1b8`).
 - **Tarea:** FUN-A11Y-07 (WCAG 2.2, criterio 2.5.3 Etiqueta en el nombre).
 - **Archivo:** `public/script.js`.
 - **Cambio:** «Borrar último» conserva ese comienzo en su nombre accesible, y cada opción de Ling incluye en el mismo orden la letra, el fonema y el ejemplo que se ven en la tarjeta.
 - **No cambia:** lógica clínica, estímulos, respuestas, audio, niveles ni puntuaciones.
 - **Verificación local (11/12/2026):** axe-core sin infracciones; HTML CodeSniffer sin errores; objetivos de 24 px, foco, reflow a 320 px, texto al 200 % y movimiento reducido correctos. Los nueve juegos pasan la batería en modo normal, sin conexión y con fallo de audio; el reintento recupera el sonido. Queda pendiente la validación final con NVDA dentro de la auditoría formal.
+
+## M-12 · Idioma de los nombres de archivo en los créditos
+
+- **Tarea:** FUN-A11Y-09 (WCAG 2.2, criterio 3.1.2 Idioma de las partes).
+- **Archivos:** `tools/estimulos/generar-banco.mjs` y `public/creditos.html`.
+- **Cambio:** se elimina el `lang="en"` fijo de los enlaces a archivos originales. Los nombres propios de archivo pueden estar en distintos idiomas y se conservan completos para acreditar su procedencia, sin declarar un idioma incorrecto.
+- **Verificación local (11/12/2026):** banco válido (90 conceptos y 127 usos); página regenerada; axe-core sin infracciones; HTML CodeSniffer sin errores; objetivos, foco, reflow a 320 px, texto al 200 % y movimiento reducido correctos.
 
 ## Modificaciones propuestas, no aplicadas
 

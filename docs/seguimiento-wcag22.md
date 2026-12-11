@@ -2,8 +2,8 @@
 
 Proyecto: FUNCAUDIO (Servicio de Logopedia de Funcasor)
 Nivel objetivo: WCAG 2.2 AA
-Actualizado: 10/12/2026
-Estado: preparación. La auditoría completa no ha empezado, y este documento no acredita conformidad.
+Actualizado: 11/12/2026
+Estado: auditoría local en curso. Primera pasada formal de código, estructura y comportamiento completada; quedan las comprobaciones visuales, la preview y NVDA. Este documento no acredita todavía conformidad.
 
 ## Cómo se usa
 
@@ -34,8 +34,10 @@ Estado: preparación. La auditoría completa no ha empezado, y este documento no
 | FUN-A11Y-03 | Retirada: reclasificada como **TEC-01**. | — | — | — | — |
 | FUN-A11Y-04 | Retirada: reclasificada como **CLI-01**. | — | — | — | — |
 | FUN-A11Y-05 | Retirada: reclasificada como **CLI-02**. | — | — | — | — |
-| FUN-A11Y-06 | El campo «Correo o teléfono» declara `autocomplete="email"` pero admite también un teléfono. Posible incumplimiento, porque el propósito declarado no coincide del todo con el uso. Se confirmará en la auditoría. | 1.3.5 | Baja | Abierta, por confirmar | — |
+| FUN-A11Y-06 | El antiguo campo «Correo o teléfono» declaraba `autocomplete="email"` pero admitía también un teléfono. M-10 retiró el formulario y no quedan entradas de datos personales en la versión experimental. Se reabrirá al recuperar el formulario si conserva esa estructura. | 1.3.5 | Baja | Cerrada para la versión actual por M-10 | M-10 |
 | FUN-A11Y-07 | M-11 hace que los nombres accesibles de «Borrar último» y de las opciones de Ling empiecen por todo el texto visible. La batería preventiva de axe-core deja de detectar `label-content-name-mismatch` en la portada y los nueve juegos a 1280 y 390 px. | 2.5.3 | Media | Resuelta técnicamente el 11/12/2026; pendiente de validación final con NVDA | M-11 |
+| FUN-A11Y-08 | Tras una respuesta correcta, el ejercicio cambia automáticamente a los 2,2 s y retira el mensaje. En Memory, dos cartas que no forman pareja vuelven a ocultarse a los 1,4 s (2 s en modo de escucha). Confirmar si estos límites permiten percibir el contenido y el mensaje de estado, y ofrecer pausa, ampliación o avance manual si no son esenciales. | 2.2.1, 4.1.3 | Media | Abierta; requiere revisión funcional y con NVDA | — |
+| FUN-A11Y-09 | El generador asignaba `lang="en"` a todos los nombres de archivos extranjeros, aunque pertenecieran a idiomas diferentes. M-12 elimina esa declaración incorrecta: son nombres propios de archivo, cubiertos por la excepción del criterio, y se conservan completos para la trazabilidad de las licencias. | 3.1.2 | Baja | Resuelta y verificada en local el 11/12/2026 | M-12 |
 
 ## Tareas fuera de WCAG
 
@@ -81,23 +83,23 @@ Hay 55 criterios aplicables. El 4.1.1 Procesamiento queda obsoleto en WCAG 2.2. 
 
 | Criterio | Nivel | Estado | Observaciones previas |
 |---|---|---|---|
-| 1.1.1 Contenido no textual | A | Sin auditar | Imágenes con `alt`; la del mapa es decorativa (`alt=""`). Emojis de las opciones con `aria-hidden`. Ver CLI-01 y CLI-02. |
+| 1.1.1 Contenido no textual | A | Cumple | Logotipo informativo con alternativa; imágenes de estímulos, mapa, iconos y emojis decorativos con `alt=""` o `aria-hidden`; los controles conservan nombre textual. Los ejercicios sensoriales identifican el tipo de prueba. Ver CLI-01 y CLI-02 como mejoras clínicas. |
 | 1.2.1 Solo audio y solo vídeo (grabado) | A | Sin auditar | Ejercicios de solo audio con apoyos escritos opcionales. Valorar la excepción de prueba sensorial (CLI-01). |
-| 1.2.2 Subtítulos (grabado) | A | No aplica (provisional) | No hay vídeo. |
-| 1.2.3 Audiodescripción o alternativa multimedia (grabado) | A | No aplica (provisional) | No hay vídeo. |
-| 1.2.4 Subtítulos (en directo) | AA | No aplica (provisional) | No hay directo. |
-| 1.2.5 Audiodescripción (grabado) | AA | No aplica (provisional) | No hay vídeo. |
-| 1.3.1 Información y relaciones | A | Sin auditar | M-01 restablece la relación entre el campo y su error. Todas las referencias `aria-describedby` existen. |
-| 1.3.2 Secuencia significativa | A | Sin auditar | |
+| 1.2.2 Subtítulos (grabado) | A | No aplica | No hay vídeo ni multimedia sincronizada. |
+| 1.2.3 Audiodescripción o alternativa multimedia (grabado) | A | No aplica | No hay vídeo ni multimedia sincronizada. |
+| 1.2.4 Subtítulos (en directo) | AA | No aplica | No hay contenido en directo. |
+| 1.2.5 Audiodescripción (grabado) | AA | No aplica | No hay vídeo ni multimedia sincronizada. |
+| 1.3.1 Información y relaciones | A | Cumple | HTML semántico, encabezados, listas, tablas, etiquetas y grupos. Todas las referencias ARIA comprobadas existen; axe-core y HTML CodeSniffer no detectan errores. El formulario al que afectaba M-01 está retirado en M-10. |
+| 1.3.2 Secuencia significativa | A | Cumple | El orden del DOM mantiene la secuencia de lectura y de interacción; CSS no altera el orden significativo. |
 | 1.3.3 Características sensoriales | A | Sin auditar | |
-| 1.3.4 Orientación | AA | Sin auditar | |
-| 1.3.5 Identificar el propósito de la entrada | AA | Sin auditar | FUN-A11Y-06. |
-| 1.4.1 Uso del color | A | Sin auditar | |
-| 1.4.2 Control del audio | A | Sin auditar | No se ha visto audio automático; volumen ajustable; el audio se detiene al cambiar de juego. |
+| 1.3.4 Orientación | AA | Cumple | No hay bloqueo ni estilos condicionados a una orientación concreta. |
+| 1.3.5 Identificar el propósito de la entrada | AA | No aplica | La versión actual no recoge datos personales. FUN-A11Y-06 queda cerrada mientras el formulario esté retirado. |
+| 1.4.1 Uso del color | A | Cumple | Selección, estado, acierto y error se expresan también mediante texto, `aria-pressed`, bordes o iconos; el color no es el único indicador. |
+| 1.4.2 Control del audio | A | Cumple | Ningún audio comienza automáticamente; la persona lo inicia, puede repetirlo y ajustar el volumen. Cambiar o reiniciar el juego detiene el audio. |
 | 1.4.3 Contraste (mínimo) | AA | Sin auditar | M-09: contraste calculado de cada combinación nueva de texto (mínimo 4,95:1, blanco sobre el rosa de los botones); axe sin incidencias. Falta medir hover, foco y deshabilitado. |
-| 1.4.4 Cambio de tamaño del texto | AA | Sin auditar | M-09: con el texto al 200 % a 640 px no hay desbordamiento horizontal (comprobación automática). |
-| 1.4.5 Imágenes de texto | AA | Sin auditar | |
-| 1.4.10 Reajuste del texto (reflow) | AA | Sin auditar | M-09: sin desbordamiento horizontal a 320 px en la portada y los nueve juegos. |
+| 1.4.4 Cambio de tamaño del texto | AA | Cumple | Texto al 200 % a 640 px sin pérdida ni desbordamiento horizontal en portada, créditos y nueve juegos. |
+| 1.4.5 Imágenes de texto | AA | Cumple | No se usan imágenes para presentar texto, salvo el logotipo como elemento de marca. |
+| 1.4.10 Reajuste del texto (reflow) | AA | Cumple | Sin desbordamiento horizontal a 320 px en portada y nueve juegos; tablas de créditos dentro de regiones desplazables y enfocables. |
 | 1.4.11 Contraste no textual | AA | Sin auditar | M-09: bordes de controles (#6b7785) y tarjetas (#818d99) de 3:1 o más; foco en #b82266. |
 | 1.4.12 Espaciado del texto | AA | Sin auditar | |
 | 1.4.13 Contenido con hover o foco | AA | Sin auditar | |
@@ -106,44 +108,44 @@ Hay 55 criterios aplicables. El 4.1.1 Procesamiento queda obsoleto en WCAG 2.2. 
 
 | Criterio | Nivel | Estado | Observaciones previas |
 |---|---|---|---|
-| 2.1.1 Teclado | A | Sin auditar | Los controles son botones y campos nativos. |
-| 2.1.2 Sin trampas para el foco | A | Sin auditar | |
-| 2.1.4 Atajos de teclado de un solo carácter | A | Sin auditar | |
-| 2.2.1 Tiempo ajustable | A | Sin auditar | Revisar el avance automático tras responder y el volteo de cartas en Memory (unos 2 s). |
-| 2.2.2 Pausar, detener, ocultar | A | Sin auditar | M-09 retira el anillo con animación continua de la portada. Solo quedan giros breves en Memory, desactivados con movimiento reducido. |
-| 2.3.1 Umbral de tres destellos o menos | A | Sin auditar | |
-| 2.4.1 Evitar bloques | A | Sin auditar | Existe el enlace «Saltar al contenido» y `<main>` tiene `tabindex="-1"`. |
-| 2.4.2 Titulado de páginas | A | Sin auditar | Tiene `<title>`. |
+| 2.1.1 Teclado | A | Cumple | Todos los controles son enlaces, botones o campos nativos. Baterías de juegos y cabecera completadas con teclado. |
+| 2.1.2 Sin trampas para el foco | A | Cumple | El recorrido entra y sale de todos los componentes; Escape cierra el menú y devuelve el foco. |
+| 2.1.4 Atajos de teclado de un solo carácter | A | No aplica | No se implementan atajos de teclado. |
+| 2.2.1 Tiempo ajustable | A | En seguimiento | FUN-A11Y-08: revisar avance automático y ocultación temporizada de cartas. |
+| 2.2.2 Pausar, detener, ocultar | A | Cumple | No hay movimiento automático continuo. Las transiciones breves se anulan con `prefers-reduced-motion`. |
+| 2.3.1 Umbral de tres destellos o menos | A | Cumple | No hay destellos ni cambios luminosos rápidos. |
+| 2.4.1 Evitar bloques | A | Cumple | Primer enlace «Saltar al contenido» visible al foco; lleva al `<main tabindex="-1">`. |
+| 2.4.2 Titulado de páginas | A | Cumple | Inicio y créditos tienen títulos propios y descriptivos. |
 | 2.4.3 Orden del foco | A | Sin auditar | Al hacer clic en una fase se desplaza hasta los juegos; comprobar el foco. M-09.1: el menú desplegable no mueve el foco al abrirse; Tab entra en el panel y Escape devuelve el foco al botón. |
-| 2.4.4 Propósito de los enlaces (en contexto) | A | Sin auditar | |
+| 2.4.4 Propósito de los enlaces (en contexto) | A | Cumple | El texto o el contexto inmediato identifica el destino de cada enlace; correo y teléfono muestran el dato de destino. |
 | 2.4.5 Múltiples vías | AA | Sin auditar | Página única; valorar la excepción. |
 | 2.4.6 Encabezados y etiquetas | AA | Sin auditar | |
 | 2.4.7 Foco visible | AA | Sin auditar | |
 | 2.4.11 Foco no oculto (mínimo) | AA | Sin auditar | M-09: recorrido con tabulador a 1280 y 390 px sin elementos tapados por la cabecera fija. M-09.1: la cabecera flotante es fija a todos los anchos; recorrido con tabulador a 320, 390, 768, 1024, 1280 y 1920 px sin elementos tapados (`scroll-padding-top` de 76 o 70 px). |
-| 2.5.1 Gestos del puntero | A | Sin auditar | |
+| 2.5.1 Gestos del puntero | A | Cumple | No hay gestos multipunto ni dependientes de trayectorias. |
 | 2.5.2 Cancelación del puntero | A | Sin auditar | |
 | 2.5.3 Etiqueta en el nombre | A | Comprobación preventiva superada; auditoría formal pendiente | M-09 corrige el enlace de la marca y M-11 corrige Ling y «Borrar último» (FUN-A11Y-07). Axe-core no detecta infracciones. Revisar con NVDA los `aria-label` del mapa y de las cartas de Memory. |
-| 2.5.4 Activación mediante movimiento | A | No aplica (provisional) | No se ha detectado. |
-| 2.5.7 Movimientos de arrastre | AA | No aplica (provisional) | No se ha detectado arrastre. |
-| 2.5.8 Tamaño del objetivo (mínimo) | AA | Sin auditar | M-09: ningún objetivo menor de 24 px (la casilla de privacidad pasa de 22 a 24 px); los enlaces dentro de párrafos están exentos. |
+| 2.5.4 Activación mediante movimiento | A | No aplica | No se usa movimiento del dispositivo ni de la persona. |
+| 2.5.7 Movimientos de arrastre | AA | No aplica | No hay interacción mediante arrastre. |
+| 2.5.8 Tamaño del objetivo (mínimo) | AA | Cumple | La comprobación automatizada no encuentra objetivos menores de 24 × 24 CSS px, salvo enlaces en línea cubiertos por la excepción. |
 
 ### 3. Comprensible
 
 | Criterio | Nivel | Estado | Observaciones previas |
 |---|---|---|---|
-| 3.1.1 Idioma de la página | A | Sin auditar | `lang="es"`. |
-| 3.1.2 Idioma de las partes | AA | Sin auditar | |
-| 3.2.1 Al recibir el foco | A | Sin auditar | |
-| 3.2.2 Al recibir entradas | A | Sin auditar | |
-| 3.2.3 Navegación coherente | AA | Sin auditar | |
-| 3.2.4 Identificación coherente | AA | Sin auditar | |
-| 3.2.6 Ayuda coherente | A | Sin auditar | |
+| 3.1.1 Idioma de la página | A | Cumple | Las dos páginas declaran `lang="es"`. |
+| 3.1.2 Idioma de las partes | AA | Cumple | M-12 elimina declaraciones de idioma incorrectas en nombres propios de archivos de la página de créditos (FUN-A11Y-09). No hay otros cambios de idioma en el contenido editorial. |
+| 3.2.1 Al recibir el foco | A | Cumple | Ningún componente cambia el contexto por recibir foco. |
+| 3.2.2 Al recibir entradas | A | Cumple | Los cambios se producen al activar botones o seleccionar controles cuyo propósito es explícito; no hay envío ni navegación inesperada. |
+| 3.2.3 Navegación coherente | AA | Cumple | Cabecera, retorno y pie mantienen posición, orden y finalidad coherentes entre las dos páginas. |
+| 3.2.4 Identificación coherente | AA | Cumple | Los componentes repetidos conservan el mismo texto, icono y comportamiento. |
+| 3.2.6 Ayuda coherente | A | Cumple | Los datos de contacto y la ayuda para pedir cita aparecen en lugares coherentes; no hay mecanismo de ayuda flotante repetido. |
 | 3.3.1 Identificación de errores | A | En seguimiento | FUN-A11Y-01 resuelta con M-01; pendiente de la validación con NVDA. |
 | 3.3.2 Etiquetas o instrucciones | A | Sin auditar | Las etiquetas son visibles. LEG-01 afectará a las instrucciones del consentimiento cuando se incorpore. |
 | 3.3.3 Sugerencias ante errores | AA | En seguimiento | El mensaje del campo de contacto propone el formato (M-01). |
-| 3.3.4 Prevención de errores (legales, financieros, datos) | AA | Sin auditar | Valorar si aplica al envío de datos personales. |
-| 3.3.7 Entrada redundante | A | Sin auditar | |
-| 3.3.8 Autenticación accesible (mínimo) | AA | No aplica (provisional) | No hay autenticación. |
+| 3.3.4 Prevención de errores (legales, financieros, datos) | AA | No aplica | No hay envío de datos personales, transacciones ni modificación de datos persistentes. |
+| 3.3.7 Entrada redundante | A | No aplica | No se solicitan datos a la persona usuaria. |
+| 3.3.8 Autenticación accesible (mínimo) | AA | No aplica | No hay autenticación. |
 
 ### 4. Robusto
 

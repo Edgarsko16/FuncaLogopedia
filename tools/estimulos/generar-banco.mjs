@@ -190,7 +190,7 @@ const row = ({ c, cr }) => `
             <tr>
               <th scope="row">${esc(c.etiqueta)}</th>
               <td>${esc(cr.autor)}</td>
-              <td><a href="${esc(cr.url)}" lang="en">${esc(cr.titulo.replace(/^File:/, ""))}</a> (${esc(cr.fuente)})</td>
+              <td><a href="${esc(cr.url)}">${esc(cr.titulo.replace(/^File:/, ""))}</a> (${esc(cr.fuente)})</td>
               <td>${cr.urlLicencia ? `<a href="${esc(cr.urlLicencia)}">${esc(cr.licencia)}</a>` : esc(cr.licencia)}</td>
               <td>${esc(cr.modificaciones)}</td>
             </tr>`;
