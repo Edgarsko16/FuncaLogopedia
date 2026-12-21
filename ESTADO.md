@@ -1,11 +1,11 @@
 # Estado del proyecto FUNCAUDIO
 
-Actualizado: 11/12/2026
-Fase: **versión experimental en desarrollo**. M-01 a M-10 se integraron mediante el PR 6. El cierre técnico y la publicación de M-11 a M-16 y del favicon del [PR 7](https://github.com/Edgarsko16/FuncaLogopedia/pull/7) se aprobaron el 11/12/2026. La auditoría WCAG 2.2 AA, la validación con NVDA, la validación clínica y la comprobación acústica en el equipo de la sesión siguen abiertas.
+Actualizado: 21/12/2026
+Fase: **versión experimental en desarrollo**. M-01 a M-10 se integraron mediante el PR 6. M-11 a M-16 y el favicon del [PR 7](https://github.com/Edgarsko16/FuncaLogopedia/pull/7), aprobados el 11/12/2026, se fusionaron en `main` el 21/12/2026 (commit `fb6e209`) y están **publicados y verificados en producción** (ver [Producción](#producción-verificado-el-21122026)). La auditoría WCAG 2.2 AA, la validación con NVDA, la validación clínica y la comprobación acústica en el equipo de la sesión siguen abiertas.
 
 M-12 quedó registrada en `fcb4ff7`, base de la [segunda pasada local WCAG](docs/seguimiento-wcag22.md#segunda-pasada-local-11122026-fcb4ff7). Se confirmó el comportamiento de los temporizadores (FUN-A11Y-08) y se detectó desbordamiento al ampliar el espaciado a 320 px (FUN-A11Y-10). Pendientes la revisión visual completa, el contraste nativo de Windows y NVDA. Las propuestas requieren aprobación antes de implementarse.
 
-M-13 (espaciado y foco) y M-14 (avance y ocultación configurables) recibieron aprobación técnica el 11/12/2026. El avance manual es el predeterminado. Memory conserva el tiempo original como opción inicial. `origin/main` avanzó a `43904ec` con M-01 a M-10. Netlify producción respondió 200, mostró la etiqueta experimental y no mostró los ajustes de M-14. La integración de M-11 a M-14 queda a la espera de aprobación final. Véanse la [verificación local](docs/seguimiento-wcag22.md#verificación-local-de-m-13-y-m-14) y el [protocolo de pruebas en Windows](docs/protocolo-nvda-alto-contraste.md).
+M-13 (espaciado y foco) y M-14 (avance y ocultación configurables) recibieron aprobación técnica el 11/12/2026. El avance manual es el predeterminado. Memory conserva el tiempo original como opción inicial. El 11/12/2026 producción aún no mostraba los ajustes de M-14; el 21/12/2026 servía `7c8b169` (M-14) y, tras fusionar el PR 7, sirve `main` (`fb6e209`) con M-11 a M-16. Véanse la [verificación local](docs/seguimiento-wcag22.md#verificación-local-de-m-13-y-m-14) y el [protocolo de pruebas en Windows](docs/protocolo-nvda-alto-contraste.md).
 
 M-15 incorpora precarga progresiva silenciosa, activación por gesto y reintentos sin puntuación. M-16 conserva las voces del dispositivo con preferencia por Helena, Laura y Pablo. Piper y Kokoro quedan como archivo del [piloto interno](recursos/m16-trabajo/README.md). El favicon usa la «F» de la cabecera. La causa del incidente del 10/12/2026 sigue abierta. El formulario continúa retirado y se mantiene el aviso experimental.
 
@@ -72,7 +72,8 @@ La web funciona con la nueva estructura en local y en la preview de Netlify. Ant
 | Elemento | Estado |
 |---|---|
 | Rama de trabajo | `integracion-local-remoto` |
-| Pull requests | PR 6 integrado. PR 7 aprobado para integración y publicación experimental tras verificar la preview. LEG-01 sigue abierto para una eventual recuperación del formulario. |
+| Pull requests | PR 6 integrado. PR 7 integrado el 21/12/2026 (fusión `fb6e209`, punta `657a35f`) y publicado en producción. LEG-01 sigue abierto para una eventual recuperación del formulario. |
+| Producción | `main` en `fb6e209`, verificado el 21/12/2026 en https://funcasor-logopedia.netlify.app. |
 | Cambios M-01 a M-05 | Commit `43cd87f`, subido a `origin/integracion-local-remoto` el 02/12/2026. |
 | Resultados de la preview | Commit `a1441b1` (documentación), subido el 02/12/2026. Netlify: «Deploy Preview ready!» y tres comprobaciones neutrales. |
 | M-06 y estudio de estímulos | Commit `5563eb5`, subido el 02/12/2026. |
@@ -157,7 +158,33 @@ Preview del PR 6, commit `43cd87f`: https://deploy-preview-6--funcasor-logopedia
 
 El detalle está en M-05, en [`docs/modificaciones-accesibles.md`](docs/modificaciones-accesibles.md).
 
-## Producción (comprobado el 10/12/2026)
+## Producción (verificado el 21/12/2026)
+
+**Commit publicado:** `fb6e209` (fusión del PR 7 en `main`; contenido de `public/` idéntico a `657a35f`). https://funcasor-logopedia.netlify.app
+
+**Antes de fusionar.** Producción servía `7c8b169` (M-14): `script.js` de M-14, `styles.css` de M-13 e `index.html` idéntico salvo lo que añade Netlify. Tenía M-11 a M-14 y ningún formulario, pero no M-15, M-16 ni el favicon (seguía `images/funcasor.png`). Ese commit no estaba en `main`, así que llegó a producción por otra vía (despliegue de rama o publicado a mano); queda por confirmar en el panel (TEC-09).
+
+**Pruebas previas a la fusión**, contra la preview del PR 7 (`657a35f`, https://deploy-preview-7--funcasor-logopedia.netlify.app): PR sin conflictos y «Deploy Preview ready!»; `juegos.cjs` en los modos `online`, `offline` y `fallo`, y `precarga-audio.cjs`, `audio-fiabilidad.cjs` y `temporizacion.cjs`, correctos.
+
+**Despliegue.** El PR 7 se marcó como listo y se fusionó con commit de fusión el 21/12/2026. Netlify publicó `main` automáticamente en unos 20 s; no hizo falta tocar el panel.
+
+**Verificación en producción:**
+
+- **Archivos:** 93 de los 95 archivos de `public/` son idénticos byte a byte a `main`; `index.html` y `creditos.html` solo difieren por las URL limpias de Netlify (`/creditos`, `/#juegos`) y su comentario. `ESTADO.md`, `docs/`, `recursos/`, `datos/estimulos.json` y `sounds/README.md` devuelven 404.
+- **Nueve juegos** (`juegos.cjs`): correctos en los modos `online`, `offline` y `fallo`, sin imágenes rotas ni peticiones externas. En `fallo`, los únicos 15 errores de consola son los sonidos forzados a fallar: los juegos afectados bloquean la respuesta con aviso, sin sustituir el sonido, y el audio se recupera al restaurarlo.
+- **65 imágenes** (`imagenes.cjs` con la URL de producción): 65 de 65 cargadas, CLS 0 y emoji de respaldo si fallan.
+- **M-14** (`temporizacion.cjs` y navegador): avance entre ejercicios (manual, 2,2, 5 y 10 s) y ocultación de cartas de Memory (tiempo original, 3, 5, 10 s y manual); temporizadores, puntuación, bloqueo de cartas, foco y espaciado correctos.
+- **M-15** (`precarga-audio.cjs`, `audio-fiabilidad.cjs` y navegador): precarga lenta simulada, decodificación fallida y recuperación, uso sin red, recarga, suspensión y reintento de Memory correctos; 12 sonidos en caché. En el navegador, «Probar sonido» y «Probar voz» completan la prueba y el estado indica «Recursos de audio preparados».
+- **M-16** (navegador): selector «Voz en español» con «Automática · priorizar voz local», Helena, Laura y Pablo (locales en el equipo de la sesión); velocidad de habla de 0,5 a 1,2 (0,82 por defecto); cambio de voz a Laura y prueba de voz correctos. La comprobación acústica real sigue pendiente.
+- **Favicon:** `images/favicon-funcasor-f.svg`, 200, `image/svg+xml`.
+- **Formulario de cita:** ausente. Ningún `<form>`, ningún atributo de Netlify Forms y ningún campo fuera de los juegos. No se hizo ningún envío.
+- **Consola:** sin errores.
+
+No se cambió la lógica clínica.
+
+## Producción (comprobado el 10/12/2026; histórico)
+
+Superado por la verificación del 21/12/2026. Se conserva el hallazgo original:
 
 **Hallazgo.** La web de producción (https://funcasor-logopedia.netlify.app) **no sirve `main`**: su `styles.css` y su `script.js` coinciden con el commit `e7fd9d9` (M-08) de `integracion-local-remoto`. Por tanto, **producción tiene hoy el formulario «solicitud-cita» activo con Netlify Forms**, sin la información de privacidad de LEG-01. No se sabe cómo llegó ese despliegue a producción (por ejemplo, publicando a mano un despliegue de la preview en el panel de Netlify, o un cambio de la rama de producción); hay que revisarlo en el panel (TEC-09).
 
@@ -335,7 +362,7 @@ El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/segui
 
 - TEC-01: exposición pública de documentación. Resuelta con M-05 y verificada en la preview.
 - TEC-03: Netlify Forms. Aplazada mientras el formulario esté desactivado (M-10); se retoma al recuperarlo.
-- TEC-09: producción sirve `e7fd9d9` (M-08) con el formulario activo, no `main`. Revisar en el panel de Netlify la rama de producción, los envíos recibidos y desactivar la detección de formularios.
+- TEC-09: **parcialmente pendiente**. Lo publicado está resuelto: desde el 21/12/2026 producción sirve `main` (`fb6e209`), sin formulario, y Netlify publica `main` automáticamente. Antes había servido `e7fd9d9` (M-08, con el formulario activo, hasta al menos el 10/12/2026) y después `7c8b169` (M-14), ninguno de ellos en `main`. Sigue pendiente en el panel de Netlify: confirmar que la rama de producción es `main` y que no hay ramas adicionales publicadas, revisar si llegaron envíos de «solicitud-cita» mientras estuvo activo el formulario (datos personales: no se borra ninguno; se decide con Funcasor qué hacer con ellos) y desactivar la detección de formularios.
 - TEC-04: imágenes WebP o AVIF. Hecho para los estímulos (M-08 y M-08.1) y las fuentes WOFF2 (M-09); falta el logotipo y la portada.
 - TEC-05: resuelta; las imágenes no usadas se conservan en `recursos/` y el registro de licencias en `docs/licencias/`.
 - TEC-06: resuelta con M-06 (sustitución de los sonidos sin conexión).
@@ -358,8 +385,8 @@ El detalle y la trazabilidad están en [`docs/seguimiento-wcag22.md`](docs/segui
 
 ## Decisiones pendientes
 
-1. Verificar la publicación autorizada del PR 7 y mantener la versión experimental sin formulario.
-2. Revisar en el panel de Netlify el despliegue publicado, los envíos recibidos y la detección de formularios (TEC-09).
+1. Mantener la versión experimental sin formulario. La publicación del PR 7 quedó verificada el 21/12/2026.
+2. Revisar en el panel de Netlify la rama de producción, los envíos recibidos y la detección de formularios (TEC-09).
 3. Indicar cuándo empieza la auditoría WCAG 2.2 AA completa, incluida la validación final de FUN-A11Y-07 con NVDA.
 4. Recuperar el formulario cuando Funcasor aporte LEG-01 (con envío de prueba, TEC-03).
 5. Decisiones clínicas CLI-01, CLI-02 y CLI-04 con el equipo de logopedia.
