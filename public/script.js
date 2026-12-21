@@ -442,6 +442,9 @@ let masterGain = null;
 let volumeLevel = 0.7;
 let identificationShowText = true;
 let playbackTimers = [];
+let audioAttempt = 0;
+let pendingListeningCard = null;
+let audioTest = null;
 let playbackWaitCancels = [];
 let activeSources = [];
 let advanceTimer = null;
@@ -505,11 +508,49 @@ const lingBufferCache = {};
 let activeNoise = null;
 const lastSelections = {};
 const soundCache = {};
+let preloadContext;
+let preloadRunning = false;
+let audioResume;
+let voiceForAttempt;
 
 const islandPanel = document.querySelector("#island-panel");
 const rehabDetail = document.querySelector("#rehab-detail");
 const gameKicker = document.querySelector("#game-kicker");
 const gameTitle = document.querySelector("#game-title");
+const advanceDelay = document.querySelector("#advance-delay");
+const memoryExposure = document.querySelector("#memory-exposure");
+const continuation = document.querySelector("#round-continuation");
+const nextExercise = document.querySelector("#next-exercise");
+const hideMemoryCards = document.querySelector("#hide-memory-cards");
+const retryMemoryVoice = document.querySelector("#retry-memory-voice");
+const voiceSelect = document.querySelector("#spanish-voice");
+const speechRate = document.querySelector("#speech-rate");
+let spanishVoices = [];
+retryMemoryVoice.addEventListener("click", playListeningCard);
+document.querySelector("#test-sound").addEventListener("click", () => testSessionAudio("sound"));
+document.querySelector("#test-voice").addEventListener("click", () => testSessionAudio("voice"));
+document.querySelector("#retry-assets").addEventListener("click", preloadAudio);
+window.speechSynthesis?.addEventListener("voiceschanged", refreshVoices);
+voiceSelect.addEventListener("focus", refreshVoices);
+for (const control of [voiceSelect, speechRate]) {
+  control.addEventListener("change", () => {
+    document.querySelector("#voice-ready").textContent = "Voz sin comprobar";
+  });
+}
+refreshVoices();
+let pendingMemoryCards = [];
+
+advanceDelay.addEventListener("change", scheduleAdvance);
+memoryExposure.addEventListener("change", scheduleMemoryHide);
+nextExercise.addEventListener("click", advanceRound);
+hideMemoryCards.addEventListener("click", concealMemoryCards);
+
+function updateContinuation() {
+  nextExercise.hidden = !answerLocked || advanceDelay.value !== "manual";
+  hideMemoryCards.hidden = !pendingMemoryCards.length || memoryExposure.value !== "manual";
+  retryMemoryVoice.hidden = !pendingListeningCard?.failed;
+  continuation.hidden = nextExercise.hidden && hideMemoryCards.hidden && retryMemoryVoice.hidden;
+}
 const gameInstruction = document.querySelector("#game-instruction");
 const gameStage = document.querySelector("#game-stage");
 const gameActions = document.querySelector("#game-actions");
@@ -590,6 +631,7 @@ contactForm?.addEventListener("change", (event) => {
 document.querySelectorAll(".phase").forEach((button) => {
   button.addEventListener("click", () => {
     setGame(button.dataset.game);
+    gameTitle.focus({ preventScroll: true });
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.querySelector("#juegos").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
   });
@@ -600,12 +642,14 @@ document.querySelectorAll(".game-tab").forEach((button) => {
 });
 
 noiseLevelSelect.addEventListener("change", () => {
+  if (isStimulusPlaying || pendingListeningCard?.playing) interruptAudio();
   noiseSettings.level = noiseLevelSelect.value;
   stopBackgroundNoise(true);
   updateNoiseStatus();
 });
 
 noiseTypeSelect.addEventListener("change", () => {
+  if (isStimulusPlaying || pendingListeningCard?.playing) interruptAudio();
   noiseSettings.type = noiseTypeSelect.value;
   stopBackgroundNoise(true);
   updateNoiseStatus();
@@ -654,6 +698,9 @@ function setGame(game) {
 }
 
 function renderGame() {
+  pendingListeningCard = null;
+  const active = document.activeElement;
+  const restoreFocus = gameActions.contains(active) || gameStage.contains(active);
   renderVersion += 1;
   clearAdvanceTimer();
   stopPlayback();
@@ -667,6 +714,9 @@ function renderGame() {
   currentRetryFeedback = retryFeedback;
   currentTaskLevel = null;
   clearMemoryFlipBackTimer();
+  document.querySelector("#advance-setting").hidden = currentGame === "memory";
+  document.querySelector("#memory-exposure-setting").hidden = currentGame !== "memory";
+  updateContinuation();
   setFeedback("");
 
   const renderers = {
@@ -682,6 +732,11 @@ function renderGame() {
   };
   renderers[currentGame]();
   updateGameControls();
+  if (restoreFocus) focusRoundStart();
+}
+
+function focusRoundStart() {
+  (gameActions.querySelector("[data-play]") || gameStage.querySelector("[data-memory-card]") || gameTitle).focus();
 }
 
 function renderDetection() {
@@ -880,7 +935,7 @@ function renderAuditoryMemory() {
     ${auditoryMemoryState.mode === "numbers" ? auditoryMemoryNumberOrderControl() : ""}
     ${auditoryMemoryPauseControl()}
     ${playButton("Escuchar secuencia")}
-    <button type="button" data-memory-delete aria-label="Borrar el último elemento seleccionado">Borrar último</button>
+    <button type="button" data-memory-delete aria-label="Borrar último elemento seleccionado">Borrar último</button>
     <button type="button" data-memory-confirm>Confirmar secuencia</button>
     <button type="button" data-toggle-memory-text aria-pressed="${auditoryMemoryState.showText}">${auditoryMemoryState.showText ? "Ocultar apoyo textual" : "Activar apoyo textual"}</button>
     <span class="auditory-memory-score" id="auditory-memory-score" aria-live="polite">${auditoryMemoryScoreText()}</span>
@@ -1307,6 +1362,10 @@ function playCurrentStimulus(button) {
   }
   const renderStamp = renderVersion;
   stopPlayback();
+  const attempt = audioAttempt;
+  const current = () => attempt === audioAttempt && renderStamp === renderVersion;
+  voiceForAttempt = selectVoiceForAttempt();
+  hasPlayedStimulus = false;
   isStimulusPlaying = true;
   playbackStatus.textContent = "Reproduciendo audio";
   const detectionStatus = document.querySelector("#stimulus-status");
@@ -1317,11 +1376,14 @@ function playCurrentStimulus(button) {
   const playable = currentPlayable;
   // Con ruido activo, el ruido empieza un poco antes para que el estímulo quede dentro de él.
   const playWithConditions = async () => {
+    await prepareAudio();
+    if (!current()) return null;
     if (isNoiseEnabled()) {
       const noiseStarted = await startBackgroundNoise();
-      if (renderStamp !== renderVersion || !isStimulusPlaying) {
+      if (!current()) {
         return null;
       }
+      if (!noiseStarted) throw new Error("No se pudo preparar el ruido de fondo configurado.");
       if (noiseStarted) {
         const leadCompleted = await waitDuringPlayback(NOISE_LEAD_MS, renderStamp);
         if (!leadCompleted) {
@@ -1334,19 +1396,26 @@ function playCurrentStimulus(button) {
 
   playWithConditions()
     .then((duration) => {
-      if (renderStamp !== renderVersion) {
+      if (!current()) {
         return;
       }
       if (!Number.isFinite(duration) || duration < 0) {
-        stopBackgroundNoise();
-        isStimulusPlaying = false;
-        playbackStatus.textContent = "Audio detenido. Puedes intentarlo de nuevo.";
-        updateGameControls();
-        return;
+        throw new Error("El audio no se completó.");
       }
 
-      playbackTimers.push(window.setTimeout(() => {
-        if (renderStamp !== renderVersion) {
+      const context = audioContext;
+      const end = context.currentTime + duration / 1000;
+      function complete() {
+        if (!current()) {
+          return;
+        }
+        if (context.state !== "running") {
+          interruptAudio();
+          return;
+        }
+        const remaining = end - context.currentTime;
+        if (remaining > 0) {
+          playbackTimers.push(window.setTimeout(complete, Math.max(10, remaining * 1000)));
           return;
         }
         stopBackgroundNoise();
@@ -1357,20 +1426,21 @@ function playCurrentStimulus(button) {
         if (feedback.textContent === "Reproduciendo estímulo...") {
           setFeedback("Ahora selecciona tu respuesta.");
         }
-      }, duration));
+      }
+      playbackTimers.push(window.setTimeout(complete, duration));
     })
     .catch((error) => {
-      if (renderStamp !== renderVersion) {
+      if (!current()) {
         return;
       }
-      stopBackgroundNoise();
+      stopPlayback();
       isStimulusPlaying = false;
       playbackStatus.textContent = "No se pudo reproducir el audio. Puedes intentarlo de nuevo.";
       updateGameControls();
       // M-06: un fallo de carga se comunica; el estímulo no se cambia por otro.
       setFeedback(error instanceof AudioLoadError
         ? "No se ha podido cargar el sonido de este ejercicio y no se ha sustituido por otro. Vuelve a intentarlo o recarga la página."
-        : "No se ha podido reproducir el estímulo. Inténtalo de nuevo.", "retry");
+        : `${error.message || "No se ha podido reproducir el estímulo."} Vuelve a pulsar Reproducir.`, "retry");
     });
 }
 
@@ -1481,18 +1551,38 @@ function updateAuditoryMemoryControls() {
 }
 
 function lockAnswerAndScheduleNext() {
+  if (answerLocked) return;
+  const active = document.activeElement;
+  const moveFocus = gameActions.contains(active) || gameStage.contains(active);
   answerLocked = true;
   advanceExerciseLevel();
+  scheduleAdvance();
+  if (moveFocus) {
+    (nextExercise.hidden ? gameTitle : nextExercise).focus();
+  }
   updateGameControls();
+}
+
+function advanceRound() {
+  if (!answerLocked) return;
+  const active = document.activeElement;
+  const restoreFocus = continuation.contains(active) || active === gameTitle;
+  renderGame();
+  if (restoreFocus) focusRoundStart();
+}
+
+function scheduleAdvance() {
   clearAdvanceTimer();
+  updateContinuation();
+  if (!answerLocked || advanceDelay.value === "manual") return;
 
   const renderStamp = renderVersion;
   advanceTimer = window.setTimeout(() => {
     advanceTimer = null;
     if (renderStamp === renderVersion) {
-      renderGame();
+      advanceRound();
     }
-  }, 2200);
+  }, Number(advanceDelay.value));
 }
 
 function advanceExerciseLevel() {
@@ -1623,6 +1713,12 @@ function setFeedback(message, state = "") {
 }
 
 function stopPlayback() {
+  audioAttempt += 1;
+  voiceForAttempt = undefined;
+  if (audioTest) {
+    audioTest.textContent = "Prueba interrumpida. Puedes repetirla.";
+    audioTest = null;
+  }
   playbackTimers.forEach((timer) => window.clearTimeout(timer));
   playbackTimers = [];
   const pendingWaits = [...playbackWaitCancels];
@@ -1643,17 +1739,88 @@ function stopPlayback() {
 }
 
 function ensureAudio() {
-  if (!audioContext) {
+  if (!audioContext || audioContext.state === "closed") {
     audioContext = new (window.AudioContext || window.webkitAudioContext)();
     masterGain = audioContext.createGain();
     masterGain.gain.value = volumeLevel;
     masterGain.connect(audioContext.destination);
-  }
-  if (audioContext.state === "suspended") {
-    audioContext.resume();
+    const context = audioContext;
+    context.addEventListener("statechange", () => {
+      if (context !== audioContext) return;
+      if (context.state === "running") {
+        document.querySelector("#sound-ready").textContent = "Audio activado. Puedes comprobar la salida.";
+      } else {
+        interruptAudio();
+      }
+    });
   }
   return audioContext;
 }
+
+async function prepareAudio() {
+  const context = ensureAudio();
+  if (context.state === "running") return context;
+  if (audioResume?.context === context) return audioResume.promise;
+  const promise = resumeAudioContext(context);
+  audioResume = { context, promise };
+  try {
+    return await promise;
+  } finally {
+    if (audioResume?.promise === promise) audioResume = undefined;
+  }
+}
+
+async function resumeAudioContext(context) {
+  document.querySelector("#sound-ready").textContent = "Activando audio…";
+  let timeout;
+  try {
+    await Promise.race([
+      context.resume(),
+      new Promise((_, reject) => {
+        timeout = window.setTimeout(() => reject(new Error("El navegador no pudo iniciar el sonido a tiempo.")), 3000);
+      })
+    ]);
+    if (context.state !== "running") throw new Error("El sonido sigue suspendido o interrumpido.");
+    return context;
+  } catch (error) {
+    document.querySelector("#sound-ready").textContent = "Activación de audio pendiente. Puedes reintentar.";
+    throw error;
+  } finally {
+    window.clearTimeout(timeout);
+  }
+}
+
+function interruptAudio() {
+  const status = document.querySelector("#sound-ready");
+  if (audioContext?.state !== "running") {
+    status.textContent = "Activación de audio pendiente. Puedes reintentar.";
+  }
+  if (!isStimulusPlaying && !pendingListeningCard?.playing && !audioTest) return;
+  const activityInterrupted = isStimulusPlaying || pendingListeningCard?.playing;
+  stopPlayback();
+  if (!activityInterrupted) return;
+  if (pendingListeningCard) {
+    pendingListeningCard.playing = false;
+    pendingListeningCard.failed = true;
+    updateContinuation();
+  }
+  isStimulusPlaying = false;
+  hasPlayedStimulus = false;
+  playbackStatus.textContent = "Reproducción interrumpida";
+  setFeedback("El audio se interrumpió. Repite el estímulo.", "retry");
+  updateGameControls();
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) interruptAudio();
+});
+
+document.addEventListener("click", event => {
+  if (!event.isTrusted || !event.target.closest('.nav-cta, .game-tab, .phase')) return;
+  prepareAudio().catch(() => {
+    // La siguiente acción voluntaria puede volver a solicitar la activación.
+  });
+});
 
 function tone({ frequency = 520, start, duration = 0.35, type = "sine", volume = 0.18 }) {
   const context = ensureAudio();
@@ -1789,7 +1956,6 @@ async function playMinimalPairStimulus(exercise, playbackVersion) {
 
   // M-06: si la grabación falla, no se sustituye por la voz sintética; se informa del error.
   return playLocalStimulus(
-    `minimal-pair:${exercise.id}`,
     exercise.audioSrc,
     exercise.audioDuration || 8000,
     playbackVersion
@@ -1804,12 +1970,12 @@ function playEverydaySound(sound, playbackVersion) {
   if (!effect) {
     return Promise.reject(new AudioLoadError(`No hay archivo de audio para «${sound}».`));
   }
-  return playLocalStimulus(sound, effect.src, effect.duration, playbackVersion);
+  return playLocalStimulus(effect.src, effect.duration, playbackVersion);
 }
 
-async function playLocalStimulus(cacheKey, src, maximumDuration, playbackVersion) {
+async function playLocalStimulus(src, maximumDuration, playbackVersion) {
   try {
-    return await playLocalAudioBuffer(cacheKey, src, maximumDuration, playbackVersion);
+    return await playLocalAudioBuffer(src, maximumDuration, playbackVersion);
   } catch (error) {
     // Si la persona ya ha cambiado de ejercicio o ha detenido el audio, el fallo no se muestra.
     if (playbackVersion !== renderVersion || !isStimulusPlaying) {
@@ -1819,10 +1985,11 @@ async function playLocalStimulus(cacheKey, src, maximumDuration, playbackVersion
   }
 }
 
-async function playLocalAudioBuffer(cacheKey, src, maximumDuration, playbackVersion) {
+async function playLocalAudioBuffer(src, maximumDuration, playbackVersion) {
+  const attempt = audioAttempt;
   const context = ensureAudio();
-  const buffer = await loadLocalSound(cacheKey, src, context);
-  if (playbackVersion !== renderVersion || !isStimulusPlaying) {
+  const buffer = await loadLocalSound(src, preloadContext || context);
+  if (attempt !== audioAttempt || playbackVersion !== renderVersion || !isStimulusPlaying) {
     return null;
   }
 
@@ -1847,9 +2014,9 @@ class AudioLoadError extends Error {
   }
 }
 
-function loadLocalSound(cacheKey, src, context) {
-  if (!soundCache[cacheKey]) {
-    soundCache[cacheKey] = new Promise((resolve, reject) => {
+function loadLocalSound(src, context) {
+  if (!soundCache[src]) {
+    soundCache[src] = new Promise((resolve, reject) => {
       const request = new XMLHttpRequest();
       request.open("GET", src);
       request.responseType = "arraybuffer";
@@ -1860,38 +2027,105 @@ function loadLocalSound(cacheKey, src, context) {
           reject(new AudioLoadError(`No se pudo cargar ${src}`));
           return;
         }
-        context.decodeAudioData(request.response.slice(0)).then(resolve, () => reject(new AudioLoadError(`No se pudo decodificar ${src}`)));
+        context.decodeAudioData(request.response).then(resolve, () => reject(new AudioLoadError(`No se pudo decodificar ${src}`)));
       }, { once: true });
       request.addEventListener("error", () => reject(new AudioLoadError(`No se pudo cargar ${src}`)), { once: true });
       request.addEventListener("timeout", () => reject(new AudioLoadError(`Se agotó el tiempo de carga de ${src}`)), { once: true });
       request.send();
     }).catch((error) => {
-      delete soundCache[cacheKey];
+      delete soundCache[src];
       throw error;
     });
   }
-  return soundCache[cacheKey];
+  return soundCache[src];
 }
 
-function speak(text) {
+async function preloadAudio() {
+  if (preloadRunning) return;
+  const status = document.querySelector("#asset-ready");
+  const retry = document.querySelector("#retry-assets");
+  const started = performance.now();
+  const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (!Offline) {
+    status.textContent = "Los sonidos se prepararán al iniciar el ejercicio.";
+    return;
+  }
+  try {
+    preloadContext ||= new Offline(1, 1, 44100);
+  } catch {
+    status.textContent = "Los sonidos se prepararán al iniciar el ejercicio.";
+    return;
+  }
+  const keys = ["car", "dog", "bell", "phone", "motorcycle", "door", "birds", "applause", "water", "rain", "ambulance", "clock"];
+  preloadRunning = true;
+  retry.hidden = true;
+  status.dataset.ready = "pending";
+  status.textContent = "Preparando recursos de audio…";
+  const files = keys.map(key => everydaySoundFiles[key].src);
+  const jobs = [
+    () => getNoiseBuffer("babble", preloadContext),
+    ...files.slice(0, 4).map(src => () => loadLocalSound(src, preloadContext)),
+    ...["low", "high"].flatMap(voice => Object.keys(lingSounds).map(sound =>
+      () => getLingBuffer(sound, voice, preloadContext.sampleRate))),
+    ...files.slice(4).map(src => () => loadLocalSound(src, preloadContext)),
+    ...["pink", "rain"].map(type => () => getNoiseBuffer(type, preloadContext))
+  ];
+  let failures = 0;
+  async function worker() {
+    while (jobs.length) {
+      try {
+        await jobs.shift()();
+      } catch {
+        failures++;
+      }
+      await new Promise(resolve => window.setTimeout(resolve, 0));
+    }
+  }
+  await Promise.all([worker(), worker()]);
+  preloadRunning = false;
+  retry.hidden = failures === 0;
+  status.dataset.ready = String(failures === 0);
+  status.dataset.elapsed = String(Math.round(performance.now() - started));
+  status.textContent = failures
+    ? "Preparación parcial. Los recursos pendientes se reintentarán al usarlos."
+    : "Recursos de audio preparados.";
+}
+
+function selectVoiceForAttempt() {
+  if (!spanishVoices.length) refreshVoices();
+  const selected = voiceSelect.value;
+  return {
+    voice: selected ? spanishVoices.find(voice => voice.voiceURI === selected) : spanishVoices[0],
+    selected,
+    rate: Math.min(1.2, Math.max(0.5, Number(speechRate.value) || 0.82))
+  };
+}
+
+function speak(text, preferences = voiceForAttempt ||= selectVoiceForAttempt()) {
   if (!("speechSynthesis" in window)) {
     setFeedback("Este navegador no dispone de voz sintética. Prueba la actividad en Chrome o Edge.", "retry");
     return null;
   }
+  const { voice: spanishVoice, selected, rate } = preferences;
+  if (selected && (!spanishVoice || !spanishVoices.some(voice => voice.voiceURI === selected))) {
+    throw new Error("La voz seleccionada ya no está disponible. Elige otra voz y vuelve a probar.");
+  }
+  if (spanishVoice && !spanishVoices.some(voice => voice.voiceURI === spanishVoice.voiceURI)) {
+    throw new Error("La voz de este intento dejó de estar disponible. Vuelve a probar.");
+  }
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
-  const spanishVoice = window.speechSynthesis.getVoices().find((voice) => voice.lang.toLowerCase().startsWith("es"));
   if (spanishVoice) {
     utterance.voice = spanishVoice;
   }
-  utterance.lang = "es-ES";
-  utterance.rate = 0.82;
+  utterance.lang = spanishVoice?.lang || "es-ES";
+  utterance.rate = rate;
   utterance.pitch = 1;
   utterance.volume = volumeLevel;
   return new Promise((resolve, reject) => {
     let finished = false;
     let cancelSpeech = null;
-    const safetyDuration = Math.max(4000, text.length * 140);
+    const safetyDuration = Math.max(5000, text.length * 160 / utterance.rate);
     const safetyTimer = window.setTimeout(() => {
       window.speechSynthesis.cancel();
       fail(new Error("La voz del navegador no ha respondido a tiempo."));
@@ -1924,6 +2158,59 @@ function speak(text) {
     }, { once: true });
     window.speechSynthesis.speak(utterance);
   });
+}
+
+function refreshVoices() {
+  const selected = voiceSelect.value;
+  const preferred = voice => voice.localService && voice.lang.toLowerCase() === "es-es"
+    ? voice.name.match(/\b(Helena|Laura|Pablo)\b/i)?.[0]
+    : undefined;
+  const priority = voice => Number(Boolean(preferred(voice))) * 4
+    + Number(voice.localService) * 2 + Number(voice.lang.toLowerCase() === "es-es");
+  spanishVoices = (window.speechSynthesis?.getVoices() || [])
+    .filter(voice => /^es(?:-|$)/i.test(voice.lang))
+    .sort((a, b) => priority(b) - priority(a));
+  voiceSelect.replaceChildren(new Option("Automática · priorizar voz local", ""));
+  for (const voice of spanishVoices) {
+    const name = preferred(voice);
+    const label = name ? `${name} (español de España, local)`
+      : `${voice.name} (${voice.lang}, ${voice.localService ? "local" : "puede requerir conexión"})`;
+    voiceSelect.add(new Option(label, voice.voiceURI));
+  }
+  if (selected && !spanishVoices.some(voice => voice.voiceURI === selected)) {
+    voiceSelect.add(new Option("Voz seleccionada · no disponible", selected));
+  }
+  voiceSelect.value = selected;
+  const missing = ["Helena", "Laura", "Pablo"].filter(name => !spanishVoices.some(voice => preferred(voice) === name));
+  document.querySelector("#voice-catalog").textContent = spanishVoices.length
+    ? missing.length ? `Voces en español disponibles. No detectadas: ${missing.join(", ")}.`
+      : "Helena, Laura y Pablo disponibles en este dispositivo."
+    : "El navegador aún no ofrece voces en español. Helena, Laura y Pablo no se han detectado.";
+}
+
+async function testSessionAudio(kind) {
+  if (isStimulusPlaying || pendingListeningCard) return;
+  stopPlayback();
+  const attempt = audioAttempt;
+  const status = document.querySelector(`#${kind}-ready`);
+  status.textContent = "Comprobando…";
+  audioTest = status;
+  try {
+    if (kind === "voice") {
+      refreshVoices();
+      if (await speak("Esta es una prueba de voz.") === null) throw new Error("No se completó la prueba de voz.");
+    } else {
+      const context = await prepareAudio();
+      if (attempt !== audioAttempt) return;
+      tone({ start: context.currentTime });
+      await new Promise(resolve => window.setTimeout(resolve, 450));
+    }
+    if (attempt === audioAttempt) status.textContent = "Prueba completada. Confirma que se ha oído.";
+  } catch (error) {
+    if (attempt === audioAttempt) status.textContent = `${error.message} Puedes repetir la prueba.`;
+  } finally {
+    if (attempt === audioAttempt) audioTest = null;
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -1989,7 +2276,7 @@ function renderLing() {
 function lingOptionMarkup(key) {
   const sound = lingSounds[key];
   return `
-    <button type="button" class="ling-option" data-answer="${key}" aria-label="${sound.label}, como en ${sound.hint}">
+    <button type="button" class="ling-option" data-answer="${key}" aria-label="${sound.label} ${sound.phoneme} · ${sound.hint}">
       <span class="ling-symbol" aria-hidden="true">${stimulusMedia(sound)}</span>
       <strong>${sound.label}</strong>
       <small aria-hidden="true">${sound.phoneme} · ${sound.hint}</small>
@@ -2045,9 +2332,10 @@ function updateLingScore() {
 }
 
 async function playLingSound(sound, voice, playbackVersion) {
+  const attempt = audioAttempt;
   const context = ensureAudio();
-  const buffer = await getLingBuffer(sound, voice, context.sampleRate);
-  if (playbackVersion !== renderVersion || !isStimulusPlaying) {
+  const buffer = await getLingBuffer(sound, voice, preloadContext?.sampleRate || context.sampleRate);
+  if (attempt !== audioAttempt || playbackVersion !== renderVersion || !isStimulusPlaying) {
     return null;
   }
   const source = context.createBufferSource();
@@ -2172,7 +2460,9 @@ async function startBackgroundNoise() {
   if (activeNoise) {
     return true;
   }
-  const context = ensureAudio();
+  const attempt = audioAttempt;
+  const context = await prepareAudio();
+  if (attempt !== audioAttempt) return false;
   const token = {};
   activeNoise = { token, source: null, gain: null };
   let buffer;
@@ -2252,21 +2542,17 @@ function getNoiseBuffer(type, context) {
 // Todos los ruidos se normalizan a RMS 1 para que la ganancia fije la relación señal/ruido.
 async function createNoiseBuffer(type, context) {
   if (type === "rain") {
-    try {
-      const decoded = await loadLocalSound("noise-rain", "sounds/rain.wav", context);
-      const mono = context.createBuffer(1, decoded.length, decoded.sampleRate);
-      const output = mono.getChannelData(0);
-      for (let channel = 0; channel < decoded.numberOfChannels; channel += 1) {
-        const input = decoded.getChannelData(channel);
-        for (let index = 0; index < input.length; index += 1) {
-          output[index] += input[index] / decoded.numberOfChannels;
-        }
+    const decoded = await loadLocalSound(everydaySoundFiles.rain.src, preloadContext || context);
+    const mono = context.createBuffer(1, decoded.length, decoded.sampleRate);
+    const output = mono.getChannelData(0);
+    for (let channel = 0; channel < decoded.numberOfChannels; channel += 1) {
+      const input = decoded.getChannelData(channel);
+      for (let index = 0; index < input.length; index += 1) {
+        output[index] += input[index] / decoded.numberOfChannels;
       }
-      limitNoisePeaks(mono);
-      return mono;
-    } catch (error) {
-      return getNoiseBuffer("pink", context);
     }
+    limitNoisePeaks(mono);
+    return mono;
   }
   if (type === "babble") {
     return renderBabbleBuffer(context.sampleRate);
@@ -2477,13 +2763,60 @@ function updateMemoryCard(index) {
 function flipMemoryCard(index) {
   const state = memoryGameState;
   const card = state.cards[index];
-  if (!card || state.locked || card.matched || card.flipped) {
+  if (!card || state.locked || pendingListeningCard || card.matched || card.flipped) {
     return;
   }
+  if (state.mode === "listening") {
+    pendingListeningCard = { index, playing: false, failed: false };
+    playListeningCard();
+    return;
+  }
+  revealMemoryCard(index);
+}
+
+async function playListeningCard() {
+  const pending = pendingListeningCard;
+  if (!pending || pending.playing) return;
+  stopPlayback();
+  const attempt = audioAttempt;
+  voiceForAttempt = selectVoiceForAttempt();
+  const retryFocused = document.activeElement === retryMemoryVoice;
+  pending.playing = true;
+  pending.failed = false;
+  if (retryFocused) gameStage.querySelector(`[data-memory-card="${pending.index}"]`).focus();
+  updateContinuation();
+  setFeedback("Reproduciendo pista de la carta…");
+  try {
+    if (isNoiseEnabled()) {
+      if (!await startBackgroundNoise()) throw new Error("Ruido de fondo no disponible.");
+      await new Promise(resolve => window.setTimeout(resolve, 300));
+    }
+    if (attempt !== audioAttempt) return;
+    const word = memoryGameState.cards[pending.index].word;
+    if (await speak(auditoryMemoryWordVisuals[word].label) === null) throw new Error("Pista interrumpida.");
+    if (attempt !== audioAttempt) return;
+    pendingListeningCard = null;
+    revealMemoryCard(pending.index);
+  } catch {
+    if (attempt !== audioAttempt) return;
+    pending.failed = true;
+    setFeedback("No se completó la pista. Puedes repetirla sin sumar un movimiento.", "retry");
+  } finally {
+    if (attempt === audioAttempt) {
+      pending.playing = false;
+      stopBackgroundNoise();
+      updateContinuation();
+    }
+  }
+}
+
+function revealMemoryCard(index) {
+  const state = memoryGameState;
+  const card = state.cards[index];
   card.flipped = true;
   state.flipped.push(index);
   updateMemoryCard(index);
-  if (state.speakOnFlip || state.mode === "listening") {
+  if (state.mode !== "listening" && state.speakOnFlip) {
     speakMemoryWord(card.word);
   }
   if (state.flipped.length < 2) {
@@ -2510,27 +2843,43 @@ function flipMemoryCard(index) {
   } else {
     state.locked = true;
     setFeedback("No son pareja. Recuerda dónde estaban y vuelve a intentarlo.", "retry");
-    const renderStamp = renderVersion;
-    state.flipBackTimer = window.setTimeout(() => {
-      state.flipBackTimer = null;
-      if (renderStamp !== renderVersion) {
-        return;
-      }
-      flippedIndexes.forEach((cardIndex) => {
-        state.cards[cardIndex].flipped = false;
-        updateMemoryCard(cardIndex);
-      });
-      state.locked = false;
-    }, state.mode === "listening" ? 2000 : 1400);
+    pendingMemoryCards = flippedIndexes;
+    scheduleMemoryHide();
   }
   updateMemoryScore();
 }
 
+function scheduleMemoryHide() {
+  window.clearTimeout(memoryGameState.flipBackTimer);
+  memoryGameState.flipBackTimer = null;
+  updateContinuation();
+  if (!pendingMemoryCards.length || memoryExposure.value === "manual") return;
+  const originalDelay = memoryGameState.mode === "listening" ? 2000 : 1400;
+  const delay = memoryExposure.value === "original" ? originalDelay : Number(memoryExposure.value);
+  memoryGameState.flipBackTimer = window.setTimeout(concealMemoryCards, delay);
+}
+
+function concealMemoryCards() {
+  if (!pendingMemoryCards.length) return;
+  const cards = pendingMemoryCards;
+  const restoreFocus = document.activeElement === hideMemoryCards;
+  pendingMemoryCards = [];
+  cards.forEach((index) => {
+    memoryGameState.cards[index].flipped = false;
+    updateMemoryCard(index);
+  });
+  memoryGameState.locked = false;
+  scheduleMemoryHide();
+  if (restoreFocus) gameStage.querySelector(`[data-memory-card="${cards[1]}"]`).focus();
+}
+
 function speakMemoryWord(word) {
+  const preferences = selectVoiceForAttempt();
   const token = ++memoryGameState.speechToken;
   const renderStamp = renderVersion;
   const isCurrent = () => token === memoryGameState.speechToken && renderStamp === renderVersion;
   (async () => {
+    try {
     if (isNoiseEnabled()) {
       const noiseStarted = await startBackgroundNoise();
       if (!isCurrent()) {
@@ -2543,10 +2892,9 @@ function speakMemoryWord(word) {
         }
       }
     }
-    try {
-      await speak(auditoryMemoryWordVisuals[word].label);
+      await speak(auditoryMemoryWordVisuals[word].label, preferences);
     } catch (error) {
-      // Si la voz falla, el juego sigue siendo jugable con las imágenes.
+      if (isCurrent()) playbackStatus.textContent = "No se pudo reproducir la voz opcional de la carta.";
     }
     if (isCurrent()) {
       stopBackgroundNoise();
@@ -2566,6 +2914,7 @@ function updateMemoryScore() {
 }
 
 function clearMemoryFlipBackTimer() {
+  pendingMemoryCards = [];
   if (memoryGameState.flipBackTimer !== null) {
     window.clearTimeout(memoryGameState.flipBackTimer);
     memoryGameState.flipBackTimer = null;
@@ -2597,3 +2946,4 @@ function capitalize(text) {
 }
 
 setGame(currentGame);
+window.setTimeout(preloadAudio, 0);

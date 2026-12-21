@@ -1,0 +1,21 @@
+[
+  ["01", "Palabra", "Pez"],
+  ["02", "Palabra", "Perro"],
+  ["03", "Palabra", "Pelota"],
+  ["04", "Palabra", "Teléfono"],
+  ["05", "Palabra", "Motocicleta"],
+  ["06", "Par mínimo", "taza"],
+  ["07", "Par mínimo", "casa"],
+  ["08", "Par mínimo", "moto"],
+  ["09", "Par mínimo", "foto"],
+  ["10", "Número", "0"],
+  ["11", "Número", "5"],
+  ["12", "Número", "9"],
+  ["13", "Secuencia", "Perro. Coche"],
+  ["14", "Secuencia", "Pez. Pájaro. Barco"],
+  ["15", "Secuencia", "Perro. Coche. Teléfono. Reloj"],
+  ["16", "Instrucción", "Toca el círculo azul."],
+  ["17", "Instrucción", "Primero elige el perro y después el coche."],
+  ["18", "Instrucción", "Antes de tocar el cuadrado rojo, selecciona el teléfono; después toca la puerta."],
+  ["19", "Recorrido", "Cuando termine de hablar, recuerda y reproduce este recorrido: perro y finalmente reloj."]
+]
